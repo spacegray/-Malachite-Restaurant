@@ -2,7 +2,7 @@
 import { Picture, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { menu, tagLabels, type PhotoKey } from '../data/menu';
-import { spots, spotPhoto } from '../data/spotlight';
+import { spots, spotPhotos } from '../data/spotlight';
 import hearth from '../assets/photos/hearth-branzino.jpg';
 import cocktails from '../assets/photos/cocktails.jpg';
 import couple from '../assets/photos/couple-flutes.jpg';
@@ -25,10 +25,20 @@ const alts: Record<PhotoKey, string> = {
 };
 const price = (p: number | string | [number, number]) => (Array.isArray(p) ? `${p[0]} / ${p[1]}` : String(p));
 
-// The spotlight layer re-uses the first slideshow photo as an SVG image, cut out per drink.
-const spotSrc = (await getImage({ src: lounge, width: 1024, format: 'webp' })).src;
+// The spotlight layer re-uses each linked photo as an SVG image, cut out per drink.
+const spotSrcs: Partial<Record<PhotoKey, string>> = {};
+for (const key of Object.keys(spotPhotos) as PhotoKey[]) spotSrcs[key] = (await getImage({ src: photos[key], width: 1024, format: 'webp' })).src;
 const spotLabels: Record<string, string> = {};
-for (const tab of menu) for (const s of tab.sections) for (const item of s.items) if (item.spot) spotLabels[item.spot] = `${item.name} · ${price(item.price)}`;
+// Each slide is captioned with the menu section whose drinks it shows.
+const slideCaps: Partial<Record<PhotoKey, string>> = {};
+for (const tab of menu)
+  for (const s of tab.sections)
+    for (const item of s.items)
+      if (item.spot) {
+        spotLabels[item.spot] = `${item.name} · ${price(item.price)}`;
+        slideCaps[spots[item.spot].photo] = s.title;
+      }
+const spotMeta = Object.fromEntries(Object.entries(spots).map(([k, v]) => [k, { photo: v.photo, pan: v.pan ?? 0.5 }]));
 ---
 <section class="menu sec" id="menu" aria-labelledby="menu-title">
   <div class="grain" aria-hidden="true"></div>
@@ -74,30 +84,34 @@ for (const tab of menu) for (const s of tab.sections) for (const item of s.items
       </div>
 
       {tab.photos && tab.photos.length > 1 ? (
-        <div class="photo gf menu-photo carousel" data-carousel role="group" aria-roledescription="slideshow" aria-label={`${tab.label} photos`}>
-          {tab.photos.map((key, j) => (
-            <div class="slide" data-slide data-active={j === 0 ? '' : undefined} aria-hidden={j === 0 ? 'false' : 'true'}>
-              <Picture src={photos[key]} formats={['avif', 'webp']} widths={[480, 800, 1024]} sizes="(min-width: 64rem) 26vw, 92vw" alt={alts[key]} loading="lazy" />
-            </div>
-          ))}
-          <svg class="spot" viewBox={`0 0 ${spotPhoto.width} ${spotPhoto.height}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-            <defs>
-              {Object.entries(spots).map(([key, s]) => (
-                <clipPath id={`spot-${key}`}>{s.shapes.map((d) => <path d={d} />)}</clipPath>
-              ))}
-            </defs>
-            <rect class="spot-dim" width={spotPhoto.width} height={spotPhoto.height} />
-            {Object.keys(spots).map((key) => (
-              <image class="spot-cut" data-cut={key} data-href={spotSrc} width={spotPhoto.width} height={spotPhoto.height} clip-path={`url(#spot-${key})`} />
-            ))}
-          </svg>
+        <div class="photo gf menu-photo carousel" data-carousel data-spots={JSON.stringify(spotMeta)} role="group" aria-roledescription="slideshow" aria-label={`${tab.label} photos`}>
+          {tab.photos.map((key, j) => {
+            const sp = spotPhotos[key];
+            const here = Object.entries(spots).filter(([, v]) => v.photo === key);
+            return (
+              <div class="slide" data-slide={key} data-active={j === 0 ? '' : undefined} aria-hidden={j === 0 ? 'false' : 'true'}>
+                <div class:list={['frame', sp?.wide && 'wide']} data-frame style={sp?.wide ? `--ar:${(sp.width / sp.height).toFixed(4)}` : undefined}>
+                  <Picture src={photos[key]} formats={['avif', 'webp']} widths={[480, 800, 1024]} sizes={sp?.wide ? '(min-width: 64rem) 36vw, 92vw' : '(min-width: 64rem) 26vw, 92vw'} alt={alts[key]} loading="lazy" />
+                  {sp && here.length > 0 && (
+                    <svg class="spot" viewBox={`0 0 ${sp.width} ${sp.height}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                      <defs>
+                        {here.map(([k, v]) => <clipPath id={`spot-${k}`}>{v.shapes.map((d) => <path d={d} />)}</clipPath>)}
+                      </defs>
+                      <rect class="spot-dim" width={sp.width} height={sp.height} />
+                      {here.map(([k]) => <image class="spot-cut" data-cut={k} data-href={spotSrcs[key]} width={sp.width} height={sp.height} clip-path={`url(#spot-${k})`} />)}
+                    </svg>
+                  )}
+                </div>
+                <span class="cap" aria-hidden="true">{slideCaps[key] ?? tab.photoCaption}</span>
+              </div>
+            );
+          })}
           <p class="spot-tag" data-spot-tag aria-hidden="true" data-labels={JSON.stringify(spotLabels)}></p>
           <span class="car-dots" aria-hidden="true">{tab.photos.map((_, j) => <i class:list={[j === 0 && 'on']} data-dot></i>)}</span>
           <button type="button" class="car-pause" data-pause aria-pressed="false" aria-label="Pause slideshow">
             <svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" /><rect x="7.4" y="1.5" width="2.6" height="9" /></svg>
             <svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5 L10.5 6 L3 10.5 Z" /></svg>
           </button>
-          <span class="cap" aria-hidden="true">{tab.photoCaption}</span>
         </div>
       ) : (
         <div class="photo gf menu-photo">
@@ -151,11 +165,15 @@ for (const tab of menu) for (const s of tab.sections) for (const item of s.items
   /* Slideshow */
   .carousel .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
   .carousel .slide[data-active] { opacity: 1; }
-  .carousel .slide :global(picture), .carousel .slide :global(img) { display: block; width: 100%; height: 100%; }
+  .carousel .slide { container-type: size; overflow: hidden; }
+  .carousel .frame { position: absolute; inset: 0; }
+  /* A photo wider than the frame keeps its own shape and slides sideways to the highlighted drink. */
+  .carousel .frame.wide { inset: 0 auto; width: max(100cqw, 100cqh * var(--ar)); left: calc((100cqw - max(100cqw, 100cqh * var(--ar))) * var(--pan, .5)); transition: left .9s cubic-bezier(.4, 0, .2, 1); }
+  .carousel .frame :global(picture), .carousel .frame :global(img) { display: block; width: 100%; height: 100%; }
   .carousel:hover :global(img) { transform: none; }
   .spot { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
   .spot-dim { fill: #050403; opacity: 0; transition: opacity .5s ease; }
-  .carousel[data-spotting] .spot-dim { opacity: .74; }
+  .carousel[data-spotting] .slide[data-active] .spot-dim { opacity: .74; }
   .spot-cut { opacity: 0; transition: opacity .55s ease .08s; }
   .spot-cut[data-on] { opacity: 1; }
   .spot-tag { position: absolute; left: 44px; top: 14px; z-index: 6; margin: 0; padding: .42rem .6rem; background: var(--accent-hi); color: #17120a; font: 500 .62rem/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; opacity: 0; transform: translateY(-4px); transition: opacity .35s ease, transform .35s ease; }
@@ -221,6 +239,8 @@ for (const tab of menu) for (const s of tab.sections) for (const item of s.items
     const labels: Record<string, string> = JSON.parse(tag.dataset.labels || '{}');
     const pause = car.querySelector<HTMLButtonElement>('[data-pause]')!;
     const items = [...panel.querySelectorAll<HTMLElement>('[data-spot]')];
+    const meta: Record<string, { photo: string; pan: number }> = JSON.parse(car.dataset.spots || '{}');
+    const frames = [...car.querySelectorAll<HTMLElement>('[data-frame]')];
     const buttons = [...panel.querySelectorAll<HTMLButtonElement>('[data-spot-btn]')];
 
     let index = 0;
@@ -268,8 +288,15 @@ for (const tab of menu) for (const s of tab.sections) for (const item of s.items
       active = key;
       if (key) {
         loadCuts();
-        show(0);
+        const m = meta[key];
+        const n = slides.findIndex((s) => s.dataset.slide === m?.photo);
+        if (n >= 0) {
+          show(n);
+          slides[n].querySelector<HTMLElement>('[data-frame]')?.style.setProperty('--pan', String(m.pan));
+        }
         tag.textContent = labels[key] || '';
+      } else {
+        frames.forEach((f) => f.style.removeProperty('--pan'));
       }
       car.toggleAttribute('data-spotting', !!key);
       cuts.forEach((c) => c.toggleAttribute('data-on', c.dataset.cut === key));

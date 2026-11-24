@@ -21,7 +21,7 @@ export type MenuItem = {
 };
 
 export type PhotoKey = 'hearth-branzino' | 'cocktails' | 'couple-flutes' | 'crystal-cocktails' | 'lounge-cocktails';
-export type SpotKey = 'rose' | 'martini' | 'violet' | 'boulevardier';
+export type SpotKey = 'rose' | 'martini' | 'violet' | 'boulevardier' | 'old-fashioned' | 'saffron' | 'bianco' | 'amaro' | 'golden' | 'tonic';
 
 export type MenuSection = { title: string; note?: string; late?: boolean; items: MenuItem[] };
 
@@ -80,12 +80,12 @@ export const menu: MenuTab[] = [
     label: 'Cocktails',
     headline: ["Tonight's", 'pour.'],
     photo: 'lounge-cocktails',
-    photos: ['lounge-cocktails', 'cocktails', 'crystal-cocktails'],
+    photos: ['lounge-cocktails', 'crystal-cocktails', 'cocktails'],
     photoCaption: 'The crystal bar',
     sections: [
       {
         title: 'The crystal bar',
-        note: 'Hover or tap a drink to find it in the photo',
+        note: 'Hover or tap to find it in the photo',
         items: [
           { name: 'Black rose sour', description: 'Gin, hibiscus, rose, lemon, egg white', price: 18, spot: 'rose' },
           { name: 'Dirty olive martini', description: 'Gin or vodka, dry vermouth, olive brine, three olives', price: 19, spot: 'martini' },
@@ -95,18 +95,20 @@ export const menu: MenuTab[] = [
       },
       {
         title: 'Classics, our way',
+        note: 'Hover or tap to find it in the photo',
         items: [
-          { name: 'Saffron sour', description: 'Mezcal, saffron honey, lemon, egg white', price: 17 },
-          { name: 'Spritz rosso', description: 'Bitter red aperitivo, prosecco, blood orange', price: 15 },
-          { name: 'Negroni bianco', description: 'Gin, bianco vermouth, gentian', price: 16 },
+          { name: 'Fireside old fashioned', description: 'Bourbon, demerara, orange bitters, orange peel', price: 17, spot: 'old-fashioned' },
+          { name: 'Saffron sour', description: 'Mezcal, saffron honey, lemon, egg white', price: 17, spot: 'saffron' },
+          { name: 'Negroni bianco', description: 'Gin, bianco vermouth, gentian, served up with a lemon twist', price: 16, spot: 'bianco' },
         ],
       },
       {
         title: 'Zero proof and late',
+        note: 'Hover or tap to find it in the photo',
         items: [
-          { name: 'Hearth tonic', description: 'Smoked rosemary, citrus, tonic', price: 11, tags: ['0%'] },
-          { name: 'Garden spritz', description: 'Verjus, cucumber, mint, soda', price: 11, tags: ['0%'] },
-          { name: 'Midnight amaro flight', description: 'After 10 pm · three pours, orange peel', price: 24 },
+          { name: 'Midnight amaro', description: 'After 10 pm · amaro over one large cube, orange peel', price: 15, spot: 'amaro' },
+          { name: 'Golden hour', description: 'Verjus, honey, lemon, served up', price: 12, tags: ['0%'], spot: 'golden' },
+          { name: 'Hearth tonic', description: 'Smoked rosemary, blood orange, tonic', price: 11, tags: ['0%'], spot: 'tonic' },
         ],
       },
     ],

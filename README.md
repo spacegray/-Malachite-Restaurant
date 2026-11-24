@@ -54,11 +54,12 @@ Everything in the menu tabs comes from `src/data/menu.ts`: tabs, then sections, 
 
 ### Cocktail slideshow and drink spotlight
 
-The Cocktails tab shows a slideshow instead of one photo. In `menu.ts`, `photos: ['lounge-cocktails', 'cocktails', 'crystal-cocktails']` lists the slides, and the first slide is the spotlight photo.
+The Cocktails tab shows a slideshow instead of one photo. In `menu.ts`, `photos: ['lounge-cocktails', 'crystal-cocktails', 'cocktails']` lists the slides, one per column, and each slide is captioned with its column's title.
 
 - The slides crossfade every 5 seconds. They pause while the pointer is on the photo, when the pause button is pressed, or for visitors who prefer reduced motion.
-- Drinks with `spot: 'rose' | 'martini' | 'violet' | 'boulevardier'` are linked to the photo. Hovering, focusing or tapping one dims the photo and fades that drink back in, with a gold name-and-price label. Tapping again or pressing Esc clears it.
-- The cutouts are hand-traced SVG shapes in `src/data/spotlight.ts`, in the photo's own pixel coordinates (1536 × 2048). If you swap the photo, retrace them.
+- A drink with a `spot` key is linked to its photo. Hovering, focusing or tapping one switches to that photo, dims it and fades the drink back in, with a gold name-and-price label. Tapping again or pressing Esc clears it.
+- `src/data/spotlight.ts` lists each linked photo's pixel size and each drink's hand-traced SVG shapes in that photo's coordinates. If you swap a photo, retrace its drinks.
+- A photo wider than its frame (marked `wide`) slides sideways to the highlighted drink: `pan: 0` for the left edge, `0.5` for the centre, `1` for the right.
 - On phones, the slideshow sits above the list and stays in view while you scroll the drinks.
 
 ## Edit hours, contact details and events

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockup: one photo per cocktail column</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:ital,wght@1,400;1,600&family=Space+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root { --panel:#13110D; --text:#F4EEE3; --muted:#A69C8A; --gold:#C9A55B; --gold-hi:#E7CD8E; --flame:#F39A3D; --line:rgba(244,238,227,.12); }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #050403; color: var(--text); font-family: 'Space Grotesk', sans-serif; padding: 36px 40px; width: 1680px; }
+  h1 { font: 500 12px/1 'JetBrains Mono', monospace; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; }
+  .frames { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .frame { background: var(--panel); border: 1px solid var(--line); padding: 26px 28px 30px; }
+  .label { font: 500 11px/1 'JetBrains Mono', monospace; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+  .label b { color: var(--flame); font-weight: 500; }
+  .body { display: grid; grid-template-columns: 1fr 300px; gap: 26px; align-items: start; }
+  h3 { font: 500 10px/1 'Space Grotesk'; letter-spacing: .3em; text-transform: uppercase; color: var(--flame); margin: 4px 0 6px; }
+  .hint { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  ul { list-style: none; padding: 0; }
+  li { padding: 9px 10px; margin: 0 -10px; border-bottom: 1px solid rgba(244,238,227,.08); display: grid; grid-template-columns: 14px 1fr auto; gap: 8px; align-items: baseline; }
+  li .dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--gold); align-self: center; }
+  li .n { font-family: 'Archivo'; font-stretch: 112%; font-weight: 700; text-transform: uppercase; font-size: 13px; }
+  li .d { grid-column: 2 / 4; font-size: 11px; color: var(--muted); }
+  li .p { color: var(--gold-hi); font-size: 13px; }
+  li .new { font: 400 9px/1 'JetBrains Mono'; color: var(--flame); letter-spacing: .15em; margin-left: 6px; }
+  li.hot { background: linear-gradient(90deg, rgba(201,165,91,.16), transparent); }
+  li.hot .n { color: var(--gold-hi); }
+  li.hot .dot { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .dim { opacity: .35; }
+  .photo { position: relative; aspect-ratio: 3/4; overflow: hidden; border: 1px solid var(--line); }
+  .photo svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .tag { position: absolute; left: 14px; top: 14px; font: 500 10px/1 'JetBrains Mono'; letter-spacing: .18em; text-transform: uppercase; color: #1a1408; background: var(--gold-hi); padding: 6px 8px; }
+  .cap { position: absolute; left: 14px; bottom: 14px; font: 400 9px/1 'JetBrains Mono'; letter-spacing: .25em; text-transform: uppercase; color: var(--gold-hi); }
+  .note { margin-top: 14px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .note b { color: var(--text); font-weight: 500; }
+</style>
+</head>
+<body>
+<h1>Malachite · Cocktails tab · each column gets its photo (mockup)</h1>
+<div class="frames">
+
+  <!-- B: Classics -> crystal-cocktails -->
+  <section class="frame">
+    <p class="label"><b>B</b> Hover “Saffron sour” · Classics column → crystal photo</p>
+    <div class="body">
+      <div class="cols">
+        <div class="dim">
+          <h3>The crystal bar</h3>
+          <ul>
+            <li><span class="dot"></span><span class="n">Black rose sour</span><span class="p">18</span></li>
+            <li><span class="dot"></span><span class="n">Dirty olive martini</span><span class="p">19</span></li>
+            <li><span class="dot"></span><span class="n">Violet highball</span><span class="p">16</span></li>
+            <li><span class="dot"></span><span class="n">Ember boulevardier</span><span class="p">18</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Classics, our way</h3>
+          <p class="hint">Hover or tap to find it in the photo</p>
+          <ul>
+            <li><span class="dot"></span><span class="n">Fireside old fashioned<span class="new">RENAMED</span></span><span class="p">17</span><span class="d">Bourbon, demerara, orange bitters, orange peel</span></li>
+            <li class="hot"><span class="dot"></span><span class="n">Saffron sour</span><span class="p">17</span><span class="d">Mezcal, saffron honey, lemon, egg white</span></li>
+            <li><span class="dot"></span><span class="n">Negroni bianco</span><span class="p">16</span><span class="d">Gin, bianco vermouth, gentian, served up with a lemon twist</span></li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="photo">
+          <svg viewBox="0 0 1536 2048" preserveAspectRatio="xMidYMid slice">
+            <defs><clipPath id="sour"><path d="M526,1040 C526,975 990,975 990,1040 L985,1180 C970,1260 870,1290 800,1300 L790,1420 L800,1590 C880,1600 925,1625 925,1650 C925,1705 605,1705 605,1650 C605,1625 650,1600 730,1590 L740,1420 L730,1300 C660,1290 548,1260 540,1180 Z"/></clipPath></defs>
+            <image href="photos/crystal-cocktails.jpg" width="1536" height="2048"/>
+            <rect width="1536" height="2048" fill="#050403" opacity=".74"/>
+            <image href="photos/crystal-cocktails.jpg" width="1536" height="2048" clip-path="url(#sour)"/>
+          </svg>
+          <span class="tag">Saffron sour · 17</span>
+          <span class="cap">Classics, our way</span>
+        </div>
+        <p class="note"><b>All three pictured drinks are on the list.</b> The old fashioned replaces the spritz rosso, which isn't in this photo. The menu order follows the photo, left to right.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- C: Zero proof -> cocktails, panned right -->
+  <section class="frame">
+    <p class="label"><b>C</b> Hover “Hearth tonic” · Zero proof column → bar photo, slides right</p>
+    <div class="body">
+      <div class="cols">
+        <div class="dim">
+          <h3>Classics, our way</h3>
+          <ul>
+            <li><span class="dot"></span><span class="n">Fireside old fashioned</span><span class="p">17</span></li>
+            <li><span class="dot"></span><span class="n">Saffron sour</span><span class="p">17</span></li>
+            <li><span class="dot"></span><span class="n">Negroni bianco</span><span class="p">16</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Zero proof and late</h3>
+          <p class="hint">Hover or tap to find it in the photo</p>
+          <ul>
+            <li><span class="dot"></span><span class="n">Midnight amaro<span class="new">RENAMED</span></span><span class="p">15</span><span class="d">After 10 pm · amaro over one large cube, orange peel</span></li>
+            <li><span class="dot"></span><span class="n">Golden hour<span class="new">RENAMED</span></span><span class="p">12</span><span class="d">0% · Verjus, honey, lemon, served up</span></li>
+            <li class="hot"><span class="dot"></span><span class="n">Hearth tonic</span><span class="p">11</span><span class="d">0% · Smoked rosemary, blood orange, tonic</span></li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="photo">
+          <svg viewBox="0 0 1024 768" preserveAspectRatio="xMaxYMid slice">
+            <defs><clipPath id="tonic">
+              <path d="M668,170 C668,140 842,140 842,170 C846,280 830,370 760,392 L756,585 C800,590 832,600 832,612 C832,635 668,635 668,612 C668,600 700,590 742,585 L738,392 C680,370 662,280 668,170 Z"/>
+              <path d="M730,80 C745,40 775,25 800,60 C820,95 840,130 842,160 C820,200 800,205 780,190 C760,160 735,120 730,80 Z"/>
+            </clipPath></defs>
+            <image href="photos/cocktails.jpg" width="1024" height="768"/>
+            <rect width="1024" height="768" fill="#050403" opacity=".74"/>
+            <image href="photos/cocktails.jpg" width="1024" height="768" clip-path="url(#tonic)"/>
+          </svg>
+          <span class="tag">Hearth tonic · 11</span>
+          <span class="cap">Zero proof and late</span>
+        </div>
+        <p class="note"><b>This photo is wider than the frame</b>, so it slides to bring the hovered drink into view: left for the amaro, centre for the sour, right for the tonic. The two drinks that weren't pictured are renamed and rewritten to match.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
