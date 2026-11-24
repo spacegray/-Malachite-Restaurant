@@ -53,7 +53,8 @@ const actionLabel = { reserve: 'Reserve', 'walk-in': 'Walk in', free: 'Free' };
   .dark-h { font-size: clamp(3.6rem, 12vw, 10rem); line-height: .82; }
   .neon { font-size: .5em; margin-left: .2em; vertical-align: top; }
   .nights ul { margin-top: .5rem; }
-  .nights li { display: grid; grid-template-columns: 6.2rem 1fr auto; gap: 1rem; align-items: center; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+  .dark-head > * { min-width: 0; }
+  .nights li { display: grid; grid-template-columns: clamp(4.6rem, 22vw, 6.2rem) minmax(0, 1fr) auto; gap: clamp(.6rem, 3vw, 1rem); align-items: center; padding: .85rem 0; border-bottom: 1px solid var(--line); }
   .when { font-size: .68rem; color: var(--accent); text-transform: uppercase; }
   html[data-theme="riviera"] .when { color: var(--accent-lo); }
   .what { display: grid; }

@@ -1,7 +1,7 @@
 ---
 // The designer's brand sheet. It keeps its own fixed cream "paper" colours so it reads the same in every theme.
 import { Picture } from 'astro:assets';
-import vault from '../assets/photos/vault-room.jpg';
+import goldTile from '../assets/photos/gold-tile-detail.jpg';
 import { themes, typeSpecimens, contrastPairs } from '../data/themes';
 import ThemeSwitcher from './ThemeSwitcher.astro';
 interface Props { full?: boolean; headingLevel?: 'h1' | 'h2' }
@@ -57,7 +57,7 @@ const night = themes[0];
     {themes.map((t) => (
       <li class="th reveal">
         <div class:list={['mini', `mini-${t.id}`]} aria-hidden="true">
-          {t.id === 'night' && <Picture src={vault} formats={['avif', 'webp']} widths={[480]} alt="" class="mini-bg" loading="lazy" />}
+          {t.id === 'night' && <Picture src={goldTile} formats={['avif', 'webp']} widths={[480]} alt="" class="mini-bg" loading="lazy" />}
           <p class="mini-h">Dinner by firelight.<br /><span class="it">Drinks till late.</span></p>
         </div>
         <div class="meta">
@@ -120,7 +120,7 @@ const night = themes[0];
   .kit-head { display: grid; gap: 1.5rem; align-items: end; }
   .kit-h { font-size: clamp(3.2rem, 9vw, 7rem); }
   .kit-intro { max-width: 30rem; font-size: 1rem; line-height: 1.65; color: rgba(10,9,7,.78); }
-  .kgrid { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
+  .kgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
   .kcard { background: #fff; border: 1px solid rgba(10,9,7,.1); padding: 1.4rem; }
   .kh { font-size: .66rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-ink); font-weight: 700; margin-bottom: 1rem; }
   .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .75rem; }
@@ -128,13 +128,14 @@ const night = themes[0];
   .sw .ratio { background: #0A0907; color: #F4EEE3; }
   .sw b { display: block; font-size: .85rem; margin-top: .5rem; }
   .sw span { display: block; font: .66rem/1.4 var(--font-mono); color: rgba(10,9,7,.68); }
-  .logos { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .logos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem; }
+  @media (max-width: 25rem) { .logos { grid-template-columns: minmax(0, 1fr); } }
   .logos > div { height: 96px; display: flex; align-items: center; justify-content: center; gap: .7rem; }
   .lg-dark { background: #0A0907; color: #F4EEE3; font-family: var(--font-serif); letter-spacing: .5em; font-size: 1.05rem; }
   .lg-light { border: 1px solid rgba(10,9,7,.12); }
   .mono-m { font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 800; font-size: 2.6rem; line-height: 1; }
   .kit .gem { background: linear-gradient(135deg, #5cc9a4, #1E7A5E 45%, #0F3D2F); box-shadow: 0 0 0 1px #C9A55B; }
-  .tspec { display: grid; grid-template-columns: 84px 1fr; gap: 1rem; align-items: center; padding: .8rem 0; border-bottom: 1px solid rgba(10,9,7,.08); }
+  .tspec { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 1rem; align-items: center; padding: .8rem 0; border-bottom: 1px solid rgba(10,9,7,.08); }
   .tspec:last-child { border: 0; }
   .aa { font-size: 3.4rem; line-height: 1; }
   .aa.display { font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 800; }
@@ -183,5 +184,5 @@ const night = themes[0];
   .voice { display: grid; gap: .8rem; font-size: .9rem; color: rgba(10,9,7,.8); }
   .voice b { color: var(--ink); }
   @media (min-width: 48rem) { .themes { grid-template-columns: repeat(3, 1fr); } }
-  @media (min-width: 64rem) { .kit-head { grid-template-columns: 1fr auto; } .kgrid { grid-template-columns: 1.2fr 1fr; } }
+  @media (min-width: 64rem) { .kit-head { grid-template-columns: 1fr auto; } .kgrid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
 </style>

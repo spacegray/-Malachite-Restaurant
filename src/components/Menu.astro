@@ -3,23 +3,32 @@ import { Picture, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { menu, tagLabels, type PhotoKey } from '../data/menu';
 import { spots, spotPhotos } from '../data/spotlight';
-import hearth from '../assets/photos/hearth-branzino.jpg';
+import dinnerStart from '../assets/photos/dinner-start.jpg';
+import dinnerFire from '../assets/photos/dinner-fire.jpg';
+import dinnerLate from '../assets/photos/dinner-late.jpg';
 import cocktails from '../assets/photos/cocktails.jpg';
-import couple from '../assets/photos/couple-flutes.jpg';
 import crystal from '../assets/photos/crystal-cocktails.jpg';
 import lounge from '../assets/photos/lounge-cocktails.jpg';
+import wine from '../assets/photos/wine-pour.jpg';
+import dessert from '../assets/photos/dessert-spread.jpg';
 
 const photos: Record<PhotoKey, ImageMetadata> = {
-  'hearth-branzino': hearth,
+  'dinner-start': dinnerStart,
+  'dinner-fire': dinnerFire,
+  'dinner-late': dinnerLate,
   cocktails,
-  'couple-flutes': couple,
   'crystal-cocktails': crystal,
   'lounge-cocktails': lounge,
+  'wine-pour': wine,
+  'dessert-spread': dessert,
 };
 const alts: Record<PhotoKey, string> = {
-  'hearth-branzino': "A whole charred branzino on a black plate in front of the wood-fired oven.",
+  'dinner-start': 'Starters on black marble: torn hearth bread with whipped butter and smoked salt, charred octopus with saffron aioli and a blistered lemon, fanned white-fish crudo with orange and red chili, and red and golden beets on labneh with pistachio dukkah.',
+  'dinner-fire': 'Dishes from the oak fire: a glazed lamb shoulder on the bone with pomegranate seeds and herbs, a blistered pizza bianca with stracciatella, lemon and honey, and gnocchi in bright green herb oil under shaved pecorino, with embers glowing behind.',
+  'dinner-late': 'Late plates on a dark wood bar: a paper cone of fritto misto with lemon and aioli, a skillet of saffron rice with a crisp golden crust, and coal-blistered greens with garlic, chili and lemon.',
+  'wine-pour': 'Red wine being poured into a glass on a black marble bar, between a flute of sparkling wine and a glass of white, with a wall of bottles behind.',
+  'dessert-spread': 'Desserts on black marble: burnt honey semifreddo with almonds, olive oil cake with blood orange and cream, roasted figs with mascarpone and saba, and an affogato with espresso being poured.',
   cocktails: 'An old fashioned, a gold sour in a coupe and a ruby spritz on a black marble bar with candlelight.',
-  'couple-flutes': 'Two hands toasting with champagne flutes at a candlelit table.',
   'crystal-cocktails': 'An Old Fashioned in a cut-crystal rocks glass, a whiskey sour in a coupe and a dry martini on a black marble bar, in front of backlit quartz and citrine crystals, a brass candlestick and palm leaves.',
   'lounge-cocktails': 'Four cocktails on black marble: a burgundy sour in a cut-crystal coupe with rose petals, a dirty martini with three green olives, a violet highball with mint and a wine-red drink over ice with an orange twist, in front of smoky quartz, black tourmaline and an amethyst geode under pinpoint lights.',
 };
@@ -62,6 +71,7 @@ const spotMeta = Object.fromEntries(Object.entries(spots).map(([k, v]) => [k, { 
             <div class:list={['col', s.late && 'late']}>
               <h3>{s.title}</h3>
               {s.note && <p class="col-note">{s.note}</p>}
+              {s.items.some((item) => item.spot) && <p class="col-note">Hover or tap to find it in the photo</p>}
               <ul role="list">
                 {s.items.map((item) => (
                   <li class:list={['item', item.spot && 'spot-item']} data-spot={item.spot}>

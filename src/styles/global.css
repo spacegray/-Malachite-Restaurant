@@ -83,7 +83,7 @@ html[data-theme="riviera"] .num { color: var(--accent-lo); }
 .mono { font-family: var(--font-mono); }
 
 /* ---------- sections ---------- */
-:root { --nav-h: 70px; --gutter: clamp(1.25rem, 4vw, 3.5rem); }
+:root { --nav-h: 70px; --gutter: max(clamp(1.25rem, 4vw, 3.5rem), calc((100vw - 90rem) / 2)); }
 .sec { position: relative; padding: clamp(4.5rem, 9vw, 7.5rem) var(--gutter); }
 .sec-h { font-size: clamp(2.6rem, 6.2vw, 5.2rem); }
 .lead { font-size: 1.05rem; line-height: 1.7; margin-top: 1.5rem; max-width: 34rem; }

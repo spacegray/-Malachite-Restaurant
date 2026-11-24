@@ -1,6 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
-import crystal from '../assets/photos/crystal-cocktails.jpg';
+import banquette from '../assets/photos/room-banquette.jpg';
 import hearth from '../assets/photos/hearth-branzino.jpg';
 const details = [
   ['Under the vault', 'Take a table beneath the gold tile, where the whole room glows with the fire.'],
@@ -10,8 +10,8 @@ const details = [
 ---
 <section class="room sec" id="room" aria-labelledby="room-title">
   <div class="photo gf room-photo reveal">
-    <Picture src={crystal} formats={['avif', 'webp']} widths={[480, 768]} sizes="(min-width: 64rem) 26vw, 90vw" alt="An Old Fashioned in a cut-crystal rocks glass, a whiskey sour in a coupe and a dry martini on a black marble bar, in front of backlit quartz and citrine crystals, a brass candlestick and palm leaves." />
-    <span class="cap" aria-hidden="true">The crystal at the bar</span>
+    <Picture src={banquette} formats={['avif', 'webp']} widths={[480, 768, 1024]} sizes="(min-width: 64rem) 26vw, 90vw" alt="Dinner for two in a burgundy leather banquette: pasta, grilled fish, red wine and bread by a small brass candle, under an arch of gold mosaic tile with a low fire and an olive tree." />
+    <span class="cap" aria-hidden="true">A table under the vault</span>
   </div>
   <div class="reveal">
     <p class="num">N° 01 · The room</p>

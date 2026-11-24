@@ -1,4 +1,4 @@
-// Drink cutouts for the menu spotlight.
+// Dish and drink cutouts for the menu spotlight.
 // Each linked photo lists its pixel size; each drink names its photo and is traced by hand
 // in that photo's own pixel coordinates. If you replace a photo, retrace its drinks
 // (any SVG path works; several shapes per drink are combined).
@@ -8,12 +8,46 @@
 import type { PhotoKey, SpotKey } from './menu';
 
 export const spotPhotos: Partial<Record<PhotoKey, { width: number; height: number; wide?: boolean }>> = {
+  'dinner-start': { width: 1536, height: 2048 },
+  'dinner-fire': { width: 1536, height: 2048 },
+  'dinner-late': { width: 1536, height: 2048 },
   'lounge-cocktails': { width: 1536, height: 2048 },
   'crystal-cocktails': { width: 1536, height: 2048 },
   cocktails: { width: 1024, height: 768, wide: true },
 };
 
+const oval = (cx: number, cy: number, rx: number, ry: number) =>
+  `M${cx - rx},${cy} a${rx},${ry} 0 1,0 ${rx * 2},0 a${rx},${ry} 0 1,0 ${-rx * 2},0 Z`;
+
 export const spots: Record<SpotKey, { photo: PhotoKey; pan?: number; shapes: string[] }> = {
+  // Dinner · To start · dinner-start.jpg
+  bread: {
+    photo: 'dinner-start',
+    shapes: [
+      'M10,300 C40,180 220,120 390,130 L460,380 C560,340 680,420 692,560 C700,700 640,790 520,805 C380,815 200,805 120,770 C80,700 75,560 90,520 C20,500 0,420 10,300 Z',
+      oval(530, 925, 182, 150), // cultured butter
+    ],
+  },
+  octopus: { photo: 'dinner-start', shapes: [oval(1145, 688, 395, 318)] },
+  crudo: { photo: 'dinner-start', shapes: [oval(370, 1425, 390, 335)] },
+  beets: { photo: 'dinner-start', shapes: [oval(1150, 1385, 390, 375)] },
+
+  // Dinner · From the oak fire · dinner-fire.jpg
+  lamb: { photo: 'dinner-fire', shapes: [oval(440, 660, 445, 345), 'M700,420 L820,340 L870,370 L760,470 Z'] },
+  pizza: { photo: 'dinner-fire', shapes: [oval(440, 1495, 465, 430)] },
+  gnocchi: { photo: 'dinner-fire', shapes: [oval(1120, 995, 420, 360)] },
+
+  // Dinner · Late · dinner-late.jpg
+  fritto: {
+    photo: 'dinner-late',
+    shapes: [
+      'M60,240 C60,210 110,205 140,230 L200,300 C300,280 560,420 630,560 L560,860 L580,1320 C580,1420 200,1460 200,1360 L240,940 L150,860 L80,560 Z',
+      oval(175, 1460, 165, 110), // aioli
+    ],
+  },
+  greens: { photo: 'dinner-late', shapes: [oval(1090, 1555, 425, 205), oval(1050, 1340, 250, 110)] },
+  rice: { photo: 'dinner-late', shapes: [oval(1010, 900, 445, 220)] },
+
   // The crystal bar · lounge-cocktails.jpg
   rose: {
     photo: 'lounge-cocktails',

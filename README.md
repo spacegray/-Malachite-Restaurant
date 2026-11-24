@@ -52,13 +52,14 @@ Everything in the menu tabs comes from `src/data/menu.ts`: tabs, then sections, 
 - **New tab:** add an object to `menu` with an `id`, `label`, `headline: ['Bold words', 'italic.']`, `photo` (one of the four keys listed in the type) and `sections`.
 - Run `npm run dev` and the page updates as you save.
 
-### Cocktail slideshow and drink spotlight
+### Menu slideshows and the dish spotlight
 
-The Cocktails tab shows a slideshow instead of one photo. In `menu.ts`, `photos: ['lounge-cocktails', 'crystal-cocktails', 'cocktails']` lists the slides, one per column, and each slide is captioned with its column's title.
+The Dinner and Cocktails tabs show a slideshow instead of one photo, with one photo per column. In `menu.ts`, `photos: [...]` lists the slides in column order, and each slide is captioned with its column's title. Wine and Dessert have one photo each.
 
 - The slides crossfade every 5 seconds. They pause while the pointer is on the photo, when the pause button is pressed, or for visitors who prefer reduced motion.
-- A drink with a `spot` key is linked to its photo. Hovering, focusing or tapping one switches to that photo, dims it and fades the drink back in, with a gold name-and-price label. Tapping again or pressing Esc clears it.
-- `src/data/spotlight.ts` lists each linked photo's pixel size and each drink's hand-traced SVG shapes in that photo's coordinates. If you swap a photo, retrace its drinks.
+- A dish or drink with a `spot` key is linked to its photo. Hovering, focusing or tapping one switches to that photo, dims it and fades the item back in, with a gold name-and-price label. Tapping again or pressing Esc clears it. Columns with linked items show a short "Hover or tap" hint automatically.
+- `src/data/spotlight.ts` lists each linked photo's pixel size and each item's hand-traced SVG shapes in that photo's coordinates (`oval()` is a shortcut for plates). If you swap a photo, retrace its items.
+- **Every photo appears in one place only.** When you add a section photo, use a new image rather than one shown elsewhere on the page.
 - A photo wider than its frame (marked `wide`) slides sideways to the highlighted drink: `pan: 0` for the left edge, `0.5` for the centre, `1` for the right.
 - On phones, the slideshow sits above the list and stays in view while you scroll the drinks.
 
@@ -127,6 +128,14 @@ The site is static, so any static host works.
 
 4. **Any other host:** upload the contents of `dist/`.
 
+## Screen sizes
+
+- **Phones held upright** get a tall photo of the vault room (`vault-room-tall.jpg`) with the text on its dark lower part, and today's status as one line. The Tonight card is hidden. Phones turned sideways get the same treatment with a smaller headline.
+- **Tablets** show the Tonight card above the headline.
+- **Laptops (1024 px and up)** put the headline on the left and the Tonight card beside it at the bottom right. The top-bar status and Brand kit link appear from 1280 px, so the bar never wraps.
+- **Very wide screens:** `--gutter` in `global.css` grows so text, menus and grids stay in a centred 1440 px column, while photos and backgrounds still run edge to edge.
+- Checked at 320, 390, 768, 1024, 1280, 1440, 1920 and 2560 px wide and on a phone in landscape (844 × 390).
+
 ## Accessibility and performance
 
 - There's a skip link, and the page uses landmarks with one `h1`. The menu tabs follow the ARIA tablist pattern, and the calendar is a keyboard grid. The dialog uses native `<dialog>` focus handling, closes with Esc, and returns focus to the button that opened it.
@@ -146,7 +155,7 @@ src/lib/         availability.ts (seeded slots) · bookings.ts (localStorage, .i
 src/components/  Hero · Room (room + chef) · Menu · AfterDark · ReserveSection · BookingWidget · ReserveDialog
                  PrivateDining · Visit · BrandKit · ThemeSwitcher · Nav · Footer
 src/pages/       index.astro · brand.astro · host.astro
-src/assets/photos/   nine AI-generated photos (see credits)
+src/assets/photos/   AI-generated photos, each used once (see credits)
 design/          approved mockups (v1 emerald, v2, v3) and the build plan; not part of the site
 ```
 
