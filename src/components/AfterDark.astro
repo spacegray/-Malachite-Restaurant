@@ -5,9 +5,17 @@ import groupFocus from '../assets/photos/group-focus.jpg';
 import couple from '../assets/photos/couple-flutes.jpg';
 import hands from '../assets/photos/hands-cheers.jpg';
 import bar from '../assets/photos/bar-crystal.jpg';
+import bottles from '../assets/photos/bottle-service.jpg';
+import dj from '../assets/photos/dj-vinyl.jpg';
+
+// The big lounge tile rotates through these. Each photo appears only here.
+const lounge = [
+  { src: groupFocus, cap: 'The lounge · Friday', pos: '50% 50%', alt: 'Four friends laughing over martinis, a coupe and champagne in a candlelit leather booth; two in focus, two softly blurred.' },
+  { src: bottles, cap: 'Bottles to the booth · Saturday', pos: '50% 40%', alt: 'A smiling server in a black dress brings a champagne bottle topped with a sparkler to an emerald velvet booth, where guests in suits raise their coupes to her; a brass ice bucket of bottles sits on the black marble table.' },
+  { src: dj, cap: 'Vinyl in the lounge · Thursdays', pos: '50% 55%', alt: 'A DJ in headphones, head bowed, cues a record on turntables set into a black marble booth under a brass globe chandelier, while guests dance around him with their arms raised and champagne in hand.' },
+];
 
 const tiles = [
-  { src: groupFocus, cls: 'tall big', cap: 'The lounge · Friday', alt: 'Four friends laughing over martinis, a coupe and champagne in a candlelit leather booth; two in focus, two softly blurred.' },
   { src: couple, cls: 'tall', cap: 'Champagne by the glass', alt: 'A couple toasting with champagne flutes, faces softly out of focus behind the glasses.' },
   { src: hands, cls: '', cap: 'Ember old fashioned', alt: 'Two hands clinking cut-crystal glasses of amber cocktails over a black bar.' },
   { src: bar, cls: '', cap: 'The crystal bar', alt: 'A black stone bar with gold stools, backlit bottle shelves, a glowing quartz crystal and a brass ring chandelier, framed by palm leaves.' },
@@ -38,6 +46,22 @@ const actionLabel = { reserve: 'Reserve', 'walk-in': 'Walk in', free: 'Free' };
     </div>
   </div>
   <div class="bento">
+    <figure class="photo gf reveal tall big lounge" data-lounge role="group" aria-roledescription="carousel" aria-label="Nights in the lounge">
+      {lounge.map((l, i) => (
+        <div class:list={['slide', { on: i === 0 }]} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${lounge.length}`} aria-hidden={i === 0 ? undefined : 'true'} data-cap={l.cap} style={`--pos:${l.pos}`}>
+          <Picture src={l.src} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 64rem) 36vw, 92vw" alt={l.alt} loading="lazy" />
+        </div>
+      ))}
+      <figcaption class="cap" data-lounge-cap>{lounge[0].cap}</figcaption>
+      <div class="ctl">
+        {lounge.map((l, i) => (
+          <button type="button" class:list={['bar', { on: i === 0 }]} data-go={i} aria-label={`Show photo ${i + 1}: ${l.cap}`}><i></i></button>
+        ))}
+        <span class="count mono" aria-hidden="true"><span data-lounge-n>01</span> / {String(lounge.length).padStart(2, '0')}</span>
+        <button type="button" class="arw" data-step="-1" aria-label="Previous photo">‹</button>
+        <button type="button" class="arw" data-step="1" aria-label="Next photo">›</button>
+      </div>
+    </figure>
     {tiles.map((t) => (
       <figure class:list={['photo gf reveal', t.cls]}>
         <Picture src={t.src} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 64rem) 36vw, 92vw" alt={t.alt} loading="lazy" />
@@ -46,6 +70,52 @@ const actionLabel = { reserve: 'Reserve', 'walk-in': 'Walk in', free: 'Free' };
     ))}
   </div>
 </section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-lounge]');
+  if (root) {
+    const slides = [...root.querySelectorAll<HTMLElement>('.slide')];
+    const bars = [...root.querySelectorAll<HTMLButtonElement>('.bar')];
+    const cap = root.querySelector<HTMLElement>('[data-lounge-cap]')!;
+    const num = root.querySelector<HTMLElement>('[data-lounge-n]')!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    let cur = 0;
+    const show = (n: number, manual = false) => {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => { s.classList.toggle('on', i === cur); if (i === cur) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); });
+      bars.forEach((b, i) => {
+        b.classList.toggle('done', i < cur);
+        b.classList.remove('on'); void b.offsetWidth; // restart the fill
+        b.classList.toggle('on', i === cur);
+      });
+      cap.textContent = slides[cur].dataset.cap ?? '';
+      cap.setAttribute('aria-live', manual ? 'polite' : 'off');
+      num.textContent = String(cur + 1).padStart(2, '0');
+    };
+    // The active bar's fill animation is the timer, so pausing the animation pauses the carousel.
+    bars.forEach((b) => b.addEventListener('animationend', () => { if (!still.matches && b.classList.contains('on')) show(cur + 1); }));
+    root.querySelectorAll<HTMLButtonElement>('[data-go]').forEach((b) => b.addEventListener('click', () => show(+b.dataset.go!, true)));
+    root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => show(cur + +b.dataset.step!, true)));
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { show(cur + 1, true); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { show(cur - 1, true); e.preventDefault(); }
+    });
+    const hold = (on: boolean) => root.classList.toggle('paused', on);
+    root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold(true); });
+    root.addEventListener('pointerleave', () => hold(root.contains(document.activeElement)));
+    root.addEventListener('focusin', () => hold(true));
+    root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget as Node)) hold(root.matches(':hover')); });
+    let x0: number | null = null;
+    root.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+    root.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1), true);
+    });
+    // Only run while it's on screen.
+    new IntersectionObserver(([en]) => root.classList.toggle('away', !en.isIntersecting)).observe(root);
+  }
+</script>
 
 <style>
   .dark { background: var(--bg); }
@@ -71,6 +141,40 @@ const actionLabel = { reserve: 'Reserve', 'walk-in': 'Walk in', free: 'Free' };
     .bento { grid-template-columns: 1.25fr .8fr .95fr; grid-template-rows: repeat(2, minmax(220px, 300px)); }
     .bento .photo { aspect-ratio: auto; }
     .bento .tall { grid-row: 1 / 3; }
+  }
+  /* Lounge carousel */
+  .lounge { --dur: 6.5s; touch-action: pan-y; }
+  .lounge .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; }
+  .lounge .slide.on { opacity: 1; z-index: 1; }
+  .lounge :global(picture) { display: block; height: 100%; }
+  .lounge :global(img) { object-position: var(--pos); }
+  .lounge:hover :global(img) { transform: none; }
+  .lounge .slide.on :global(picture) { animation: push calc(var(--dur) + 1.4s) linear both; }
+  @keyframes push { from { transform: scale(1); } to { transform: scale(1.06); } }
+  :global(html.js) .lounge::after { display: none; }
+  .lounge .cap { z-index: 6; }
+  .ctl { display: none; }
+  :global(html.js) .lounge .ctl { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 6; display: flex; align-items: center; gap: 6px; }
+  :global(html.js) .lounge .cap { bottom: 52px; transition: opacity .4s; }
+  :global(html.js) .lounge::before { z-index: 5; }
+  :global(html.js) .lounge .slide::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, rgba(5, 4, 3, .82)); pointer-events: none; }
+  .bar { flex: 1; height: 28px; padding: 0; background: none; border: 0; cursor: pointer; position: relative; }
+  .bar::before, .bar i { content: ""; position: absolute; left: 0; right: 0; top: 13px; height: 2px; }
+  .bar::before { background: rgba(244, 238, 227, .25); }
+  .bar i { right: auto; width: 0; background: #F1D597; }
+  .bar.done i { width: 100%; }
+  .bar.on i { animation: fill var(--dur) linear forwards; box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 80%, transparent); }
+  @keyframes fill { from { width: 0; } to { width: 100%; } }
+  .lounge.paused .bar.on i, .lounge.paused .slide.on :global(picture),
+  .lounge.away .bar.on i, .lounge.away .slide.on :global(picture) { animation-play-state: paused; }
+  .count { font-size: .58rem; letter-spacing: .16em; color: #F1D597; margin: 0 4px 0 6px; white-space: nowrap; }
+  .arw { width: 34px; height: 34px; flex: none; display: grid; place-items: center; background: rgba(5, 4, 3, .45); border: 1px solid color-mix(in srgb, #F1D597 50%, transparent); color: #F1D597; font-size: 1rem; line-height: 1; cursor: pointer; }
+  .arw:hover, .arw:focus-visible { border-color: #F1D597; background: rgba(5, 4, 3, .7); }
+  .bar:focus-visible, .arw:focus-visible { outline: 1px solid #F1D597; outline-offset: 2px; }
+  @media (max-width: 29.99rem) { .arw { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .lounge .slide.on :global(picture) { animation: none; }
+    .bar.on i { animation: none; width: 100%; }
   }
   @media (min-width: 64rem) { .dark-head { grid-template-columns: 1fr minmax(320px, 27rem); } }
 </style>

@@ -24,7 +24,7 @@ npm run preview    # serves dist/ locally
 | 01 | The room | `src/components/Room.astro` |
 | 02 | The chef (fictional, labeled) | `src/components/Room.astro` |
 | 03 | Menu: Dinner / Cocktails / Wine / Dessert tabs | **`src/data/menu.ts`** |
-| 04 | After dark: nights list and photo grid | **`src/data/events.ts`** |
+| 04 | After dark: nights list, a lounge photo carousel and photo grid | **`src/data/events.ts`**; carousel photos in the `lounge` list in `src/components/AfterDark.astro` |
 | 05 | Reservations: calendar, times, details, confirmation (demo) | `src/lib/availability.ts`, `src/lib/booking-widget.ts` |
 | 06 | Private dining inquiry (validated, demo) | `src/components/PrivateDining.astro` |
 | 07 | Visit: hours, live open/closed status, sample address, illustrated map | **`src/data/site.ts`** |
@@ -62,6 +62,10 @@ The Dinner and Cocktails tabs show a slideshow instead of one photo, with one ph
 - **Every photo appears in one place only.** When you add a section photo, use a new image rather than one shown elsewhere on the page.
 - A photo wider than its frame (marked `wide`) slides sideways to the highlighted drink: `pan: 0` for the left edge, `0.5` for the centre, `1` for the right.
 - On phones, the slideshow sits above the list and stays in view while you scroll the drinks.
+
+### After dark lounge carousel
+
+The large lounge photo rotates through three photos (the lounge, bottle service, the DJ), crossfading every 6.5 seconds with a slow push-in. It pauses on hover or keyboard focus and while off screen, and stays on the first photo for visitors who have turned on reduced motion. Visitors can use the gold bars, the arrows, the arrow keys or a swipe. To change the photos or captions, edit the `lounge` list at the top of `src/components/AfterDark.astro`; `pos` sets which part of each photo stays in frame.
 
 ## Edit hours, contact details and events
 

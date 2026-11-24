@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockup: After Dark lounge carousel</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:ital,wght@1,400;1,600&family=Space+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#050403; --panel:#13110D; --text:#F4EEE3; --muted:#A69C8A; --gold:#C9A55B; --gold-hi:#E7CD8E; --flame:#F39A3D; --line:rgba(244,238,227,.12); }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #000; color: var(--text); font-family: 'Space Grotesk', sans-serif; padding: 36px 40px; width: 1680px; }
+  h1 { font: 500 12px/1 'JetBrains Mono', monospace; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; }
+  .label { font: 500 11px/1 'JetBrains Mono', monospace; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+  .label b { color: var(--flame); font-weight: 500; }
+  .row { display: grid; grid-template-columns: 1fr 380px; gap: 28px; align-items: start; }
+  .frame { background: var(--bg); border: 1px solid var(--line); padding: 30px 32px 34px; }
+
+  /* section bento, matching the live layout */
+  .bento { display: grid; grid-template-columns: 1.25fr .8fr .95fr; grid-template-rows: repeat(2, 290px); gap: 12px; }
+  .ph { position: relative; overflow: hidden; border: 1px solid rgba(201,165,91,.35); }
+  .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tall { grid-row: 1 / 3; }
+  .cap { position: absolute; left: 14px; bottom: 14px; font: 400 9px/1 'JetBrains Mono'; letter-spacing: .25em; text-transform: uppercase; color: var(--gold-hi); text-shadow: 0 1px 6px #000; }
+
+  /* carousel tile */
+  .car { position: relative; }
+  .car .shade { position: absolute; inset: auto 0 0 0; height: 38%; background: linear-gradient(transparent, rgba(5,4,3,.85)); }
+  .car .cap { bottom: 46px; font-size: 10px; }
+  .ctl { position: absolute; left: 14px; right: 14px; bottom: 16px; display: flex; gap: 6px; align-items: center; }
+  .bar { flex: 1; height: 2px; background: rgba(244,238,227,.22); position: relative; }
+  .bar i { position: absolute; inset: 0 auto 0 0; background: var(--gold-hi); }
+  .bar.done i { width: 100%; } .bar.on i { width: 55%; box-shadow: 0 0 8px var(--gold); }
+  .arw { width: 30px; height: 30px; border: 1px solid rgba(231,205,142,.5); display: grid; place-items: center; color: var(--gold-hi); font-size: 13px; background: rgba(5,4,3,.4); }
+  .count { font: 400 9px/1 'JetBrains Mono'; color: var(--gold-hi); letter-spacing: .2em; margin-left: 4px; }
+  .pin { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: var(--flame); color: #1a1408; font: 700 11px/22px 'JetBrains Mono'; text-align: center; box-shadow: 0 0 0 3px rgba(243,154,61,.3); }
+
+  /* filmstrip of the three slides */
+  .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 26px; }
+  .strip figure { position: relative; aspect-ratio: 3/4; overflow: hidden; border: 1px solid var(--line); }
+  .strip figure.cur { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+  .strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .strip figcaption { position: absolute; left: 10px; bottom: 10px; right: 10px; font: 400 8.5px/1.4 'JetBrains Mono'; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-hi); text-shadow: 0 1px 6px #000; }
+  .strip .n { position: absolute; left: 10px; top: 10px; font: 500 9px/1 'JetBrains Mono'; color: #1a1408; background: var(--gold-hi); padding: 5px 6px; letter-spacing: .15em; }
+
+  /* phone */
+  .phone { width: 380px; border: 1px solid var(--line); background: var(--bg); padding: 22px 18px 26px; border-radius: 26px; }
+  .phone .num { font: 500 10px/1 'JetBrains Mono'; letter-spacing: .25em; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+  .phone h2 { font-family: 'Archivo'; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 54px; line-height: .82; }
+  .phone h2 .o { color: transparent; -webkit-text-stroke: 1.5px var(--text); }
+  .phone .car { aspect-ratio: 3/4; margin-top: 20px; }
+  .phone .mini { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .phone .mini .ph { aspect-ratio: 4/3; }
+  .notes { margin-top: 16px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .notes b { color: var(--text); font-weight: 500; }
+  .notes li { margin: 6px 0 0 16px; }
+  .key { margin-top: 18px; display: grid; gap: 8px; font-size: 12px; color: var(--muted); }
+  .key div { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+  .key .pin { position: static; }
+</style>
+</head>
+<body>
+<h1>Malachite · After dark · the lounge tile becomes a three-photo carousel (mockup)</h1>
+
+<div class="row">
+  <div>
+    <p class="label"><b>Desktop 1440</b> · slide 2 of 3 showing · the other three tiles stay as they are</p>
+    <section class="frame">
+      <div class="bento">
+        <div class="ph tall car">
+          <img src="photos/bottle-service.jpg" style="object-position: 50% 40%">
+          <div class="shade"></div>
+          <span class="cap">Bottles to the booth · Saturday</span>
+          <div class="ctl">
+            <span class="bar done"><i></i></span><span class="bar on"><i></i></span><span class="bar"><i></i></span>
+            <span class="count">02 / 03</span>
+            <span class="arw">‹</span><span class="arw">›</span>
+          </div>
+          <span class="pin" style="left: 10px; bottom: 66px;">1</span>
+          <span class="pin" style="right: 88px; bottom: 2px; top:auto;">2</span>
+        </div>
+        <div class="ph tall"><img src="photos/couple-flutes.jpg"><span class="cap">Champagne by the glass</span></div>
+        <div class="ph"><img src="photos/hands-cheers.jpg"><span class="cap">Ember old fashioned</span></div>
+        <div class="ph"><img src="photos/bar-crystal.jpg"><span class="cap">The crystal bar</span></div>
+      </div>
+
+      <div class="strip">
+        <figure><span class="n">01</span><img src="photos/group-focus.jpg"><figcaption>The lounge · Friday<br>(today's photo, stays first)</figcaption></figure>
+        <figure class="cur"><span class="n">02 · new</span><img src="photos/bottle-service.jpg" style="object-position: 50% 40%"><figcaption>Bottles to the booth · Saturday</figcaption></figure>
+        <figure><span class="n">03 · new</span><img src="photos/dj-vinyl.jpg" style="object-position: 50% 55%"><figcaption>Vinyl in the lounge · Thursdays</figcaption></figure>
+      </div>
+    </section>
+  </div>
+
+  <div>
+    <p class="label"><b>Phone 390</b> · slide 3 showing</p>
+    <div class="phone">
+      <p class="num">N° 04 · After dark</p>
+      <h2>After<br><span class="o">dark</span></h2>
+      <div class="ph car">
+        <img src="photos/dj-vinyl.jpg" style="object-position: 50% 55%">
+        <div class="shade"></div>
+        <span class="cap">Vinyl in the lounge · Thursdays</span>
+        <div class="ctl">
+          <span class="bar done"><i></i></span><span class="bar done"><i></i></span><span class="bar on"><i></i></span>
+          <span class="count">03 / 03</span>
+        </div>
+      </div>
+      <div class="mini">
+        <div class="ph"><img src="photos/hands-cheers.jpg"></div>
+        <div class="ph"><img src="photos/bar-crystal.jpg"></div>
+      </div>
+    </div>
+    <div class="key">
+      <div><span class="pin">1</span><span><b style="color:var(--text);font-weight:500">Caption changes with the photo.</b> The DJ slide ties to the "Vinyl in the lounge" night already listed beside it.</span></div>
+      <div><span class="pin">2</span><span><b style="color:var(--text);font-weight:500">Thin gold progress bars, a counter, and arrows.</b> Same gold line style as the rest of the site, no dots or bright buttons.</span></div>
+    </div>
+    <ul class="notes">
+      <li><b>Crossfade every 6 seconds</b>, with a slow push-in on each photo.</li>
+      <li><b>Pauses</b> on hover or focus, and stays still for people who've turned on reduced motion.</li>
+      <li><b>Swipe</b> on phones; arrow keys work too.</li>
+      <li><b>No repeats:</b> both new photos appear only here.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
