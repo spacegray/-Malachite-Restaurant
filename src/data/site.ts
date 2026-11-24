@@ -3,7 +3,7 @@
 
 export const site = {
   name: 'Malachite',
-  tagline: 'Coastal fire, slow table.',
+  tagline: 'Wood-fired kitchen and cocktail lounge in Little Italy, San Diego',
   description:
     'Malachite is a concept demo: a fictional wood-fired Mediterranean kitchen and cocktail bar in Little Italy, San Diego, designed and built by Ayla Basha. Not a real restaurant; no real bookings are made.',
   cuisine: ['Mediterranean', 'Wood-fired', 'Cocktail bar'],

@@ -40,7 +40,7 @@ export const menu: MenuTab[] = [
   {
     id: 'dinner',
     label: 'Dinner',
-    headline: ["Tonight's", 'fire.'],
+    headline: ["Tonight's", 'table.'],
     photo: 'hearth-branzino',
     photoCaption: 'Whole branzino · oak fire',
     sections: [
