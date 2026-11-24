@@ -1,0 +1,64 @@
+---
+import { site, hoursRows } from '../data/site';
+const rows = hoursRows();
+const a = site.address;
+---
+<section class="visit sec" id="visit" aria-labelledby="visit-title">
+  <div class="reveal">
+    <p class="num">N° 07 · Visit</p>
+    <h2 id="visit-title" class="disp sec-h">Find <span class="it goldtext">the glow.</span></h2>
+    <p class="live mt-6" data-live>Open tonight</p>
+  </div>
+  <div class="visit-grid reveal">
+    <div>
+      <h3 class="eyebrow mb-3">Hours</h3>
+      <table class="hours">
+        <caption class="sr-only">Opening hours (sample)</caption>
+        <thead class="sr-only"><tr><th scope="col">Days</th><th scope="col">Kitchen</th><th scope="col">Bar</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr><th scope="row">{r.days}</th><td>{r.kitchen}</td><td class="muted">{r.bar}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="text-xs muted mt-3">Kitchen hours, then bar. Sample hours for a fictional restaurant.</p>
+    </div>
+    <div>
+      <h3 class="eyebrow mb-3">Find us</h3>
+      <address class="not-italic leading-relaxed">
+        {a.street}<br />{a.neighborhood}, {a.city}, {a.region} {a.postalCode}<br />
+        <a href={`tel:${site.phoneE164}`}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a>
+      </address>
+      <p class="sample">Sample address, phone and email. There is no real location.</p>
+      <svg class="map" viewBox="0 0 420 220" role="img" aria-label="Illustrated street grid with a glowing marker. Not a real map.">
+        <defs>
+          <radialGradient id="glow"><stop offset="0" stop-color="var(--hot-2)" stop-opacity=".55" /><stop offset="1" stop-color="var(--hot-2)" stop-opacity="0" /></radialGradient>
+        </defs>
+        <g stroke="var(--line)" stroke-width="1">
+          <path d="M0 40H420M0 95H420M0 150H420M0 200H420" />
+          <path d="M60 0V220M140 0V220M225 0V220M300 0V220M375 0V220" />
+        </g>
+        <path d="M390 0C370 70 410 120 380 220" stroke="var(--accent)" stroke-opacity=".6" fill="none" stroke-width="1.5" />
+        <path d="M0 120L420 70" stroke="var(--accent)" stroke-opacity=".35" fill="none" stroke-dasharray="4 6" />
+        <circle cx="182" cy="122" r="40" fill="url(#glow)" />
+        <circle cx="182" cy="122" r="6" fill="var(--hot-2)" />
+        <circle cx="182" cy="122" r="14" fill="none" stroke="var(--hot-2)" stroke-opacity=".5" />
+        <text x="196" y="112" fill="var(--accent-hi)" font-size="11" font-family="JetBrains Mono, monospace" letter-spacing="2">MALACHITE</text>
+        <text x="392" y="210" fill="var(--muted)" font-size="9" font-family="JetBrains Mono, monospace" text-anchor="end">BAY →</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+  .visit { display: grid; gap: 3rem; background: var(--bg); border-top: 1px solid var(--line); }
+  .visit-grid { display: grid; gap: 3rem; }
+  .hours { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  .hours th, .hours td { text-align: left; padding: .7rem .5rem .7rem 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+  .hours th { font-family: var(--font-display); font-stretch: calc(var(--display-stretch) - 12%); text-transform: var(--display-case); font-weight: 700; font-size: .85rem; width: 7rem; }
+  address a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+  .sample { color: var(--hot-2); font-size: .8rem; margin-top: .5rem; }
+  html[data-theme="riviera"] .sample { color: var(--accent-lo); }
+  .map { width: 100%; max-width: 460px; margin-top: 1.5rem; height: auto; }
+  @media (min-width: 64rem) { .visit { grid-template-columns: .9fr 1.1fr; } .visit-grid { grid-template-columns: 1fr 1fr; } }
+</style>

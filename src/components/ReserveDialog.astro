@@ -1,0 +1,71 @@
+---
+import BookingWidget from './BookingWidget.astro';
+---
+<dialog class="reserve-dialog" aria-labelledby="dlg-title" data-reserve-dialog>
+  <div class="dlg-head">
+    <div>
+      <p class="eyebrow">Reservations · demo</p>
+      <h2 id="dlg-title" class="disp dlg-title">Book <span class="it goldtext">the fire.</span></h2>
+    </div>
+    <button type="button" class="dlg-close" data-close aria-label="Close reservations">×</button>
+  </div>
+  <BookingWidget id="bw-dialog" variant="dialog" />
+</dialog>
+
+<style>
+  .reserve-dialog { width: min(560px, 100vw); max-height: 100dvh; margin: auto; padding: 0; border: 1px solid var(--line); background: var(--panel); color: var(--text); overflow: auto; overscroll-behavior: contain; }
+  .reserve-dialog::backdrop { background: rgba(5, 4, 3, .72); backdrop-filter: blur(6px); }
+  .reserve-dialog[open] { animation: dlg-in .35s cubic-bezier(.2,.7,.2,1); }
+  @keyframes dlg-in { from { opacity: 0; transform: translateY(18px); } }
+  @media (max-width: 47.99rem) {
+    .reserve-dialog { width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh; border: 0; }
+  }
+  .dlg-head { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding: 1.25rem 1.25rem 1rem; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .dlg-title { font-size: 2rem; margin-top: .4rem; }
+  .dlg-title .it { font-size: 2.3rem; }
+  .dlg-close { width: 44px; height: 44px; flex: none; background: none; border: 1px solid var(--line); color: var(--text); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+  .reserve-dialog :global(.bw) { padding: 1.25rem; }
+</style>
+
+<script>
+  import { controllerFor } from '../lib/booking-widget';
+  const dlg = document.querySelector<HTMLDialogElement>('[data-reserve-dialog]')!;
+  const widget = () => controllerFor(dlg.querySelector('[data-booking]'));
+  let opener: HTMLElement | null = null;
+
+  const open = (opts: { date?: string; view?: 'book' | 'mine' }, from: HTMLElement) => {
+    opener = from;
+    widget()?.open(opts);
+    if (!dlg.open) dlg.showModal();
+    document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(() => (opts.view === 'mine' ? dlg.querySelector<HTMLElement>('.p-mine .bw-h') : dlg.querySelector<HTMLElement>('.p-date .bw-h'))?.focus());
+  };
+
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const r = t.closest<HTMLElement>('[data-reserve]');
+    if (r) {
+      e.preventDefault();
+      open({ date: r.dataset.date }, r);
+      return;
+    }
+    const m = t.closest<HTMLElement>('[data-my-bookings]');
+    if (m) {
+      e.preventDefault();
+      open({ view: 'mine' }, m);
+    }
+  });
+
+  dlg.querySelector('[data-close]')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => {
+    if (e.target === dlg) dlg.close(); // backdrop click
+    if ((e.target as HTMLElement).closest('[data-close-dialog]')) {
+      opener = null; // let the link scroll to its target instead of jumping back
+      dlg.close();
+    }
+  });
+  dlg.addEventListener('close', () => {
+    document.documentElement.style.overflow = '';
+    opener?.focus();
+  });
+</script>

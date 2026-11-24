@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import ReserveDialog from '../components/ReserveDialog.astro';
+import { site, hours } from '../data/site';
+import { themeCss } from '../data/themes';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  /** Restaurant JSON-LD: on for the home page only. */
+  schema?: boolean;
+  chrome?: boolean;
+}
+const { title = `${site.name} · ${site.tagline} (concept demo)`, description = site.description, noindex = false, schema = false, chrome = true } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.jpg', Astro.site);
+
+const pad = (m: number) => `${String(Math.floor((m % 1440) / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+const dayIds = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const restaurantLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: `${site.name} (concept demo)`,
+  description: `${site.description} Address, phone and hours are sample data.`,
+  url: Astro.site?.toString(),
+  image: ogImage.toString(),
+  servesCuisine: site.cuisine,
+  priceRange: site.priceRange,
+  acceptsReservations: true,
+  hasMenu: new URL('/#menu', Astro.site).toString(),
+  telephone: site.phoneE164,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${site.address.street} (sample address)`,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  },
+  openingHoursSpecification: hours.flatMap((h, i) =>
+    h ? [{ '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${dayIds[i]}`, opens: pad(h.kitchen[0]), closes: pad(h.bar) }] : [],
+  ),
+  creator: { '@type': 'Person', name: site.designer.name, url: site.designer.url },
+};
+---
+<!doctype html>
+<html lang="en" data-theme="night">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0A0907" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style is:inline set:html={themeCss}></style>
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var t = localStorage.getItem('malachite.theme');
+          if (t === 'emerald' || t === 'riviera' || t === 'night') d.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(restaurantLd)} />}
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-accent focus:px-4 focus:py-3 focus:text-bg">Skip to content</a>
+    <p class="ribbon"><b>Concept demo</b> · Malachite is a fictional restaurant designed by Ayla Basha · photos are AI-generated · no real bookings are made</p>
+    {chrome && <Nav />}
+    <main id="main">
+      <slot />
+    </main>
+    {chrome && <Footer />}
+    {chrome && <ReserveDialog />}
+    <script>
+      import { initReveal, initLive } from '../lib/ui';
+      initReveal();
+      initLive();
+    </script>
+  </body>
+</html>

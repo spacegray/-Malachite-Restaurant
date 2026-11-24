@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /host
+Sitemap: https://malachite-demo-sigma.vercel.app/sitemap-index.xml

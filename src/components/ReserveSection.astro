@@ -1,0 +1,22 @@
+---
+import BookingWidget from './BookingWidget.astro';
+---
+<section class="reserve sec" id="reserve" aria-labelledby="reserve-title">
+  <div class="reserve-head reveal">
+    <div>
+      <p class="num">N° 05 · Reservations (demo)</p>
+      <h2 id="reserve-title" class="disp sec-h">Book <span class="it goldtext">the fire.</span></h2>
+    </div>
+    <p class="muted text-sm reserve-note">Demo only: availability is simulated, and bookings are saved in this browser. Nothing is sent to a restaurant. <a href="/host">See how a host would track them →</a></p>
+  </div>
+  <BookingWidget id="bw-inline" variant="inline" />
+</section>
+
+<style>
+  .reserve { background: radial-gradient(50% 70% at 0% 100%, color-mix(in srgb, var(--accent) 12%, transparent), transparent), var(--panel); }
+  .reserve-head { display: grid; gap: 1.5rem; margin-bottom: 2rem; align-items: end; }
+  .reserve-note { max-width: 22rem; }
+  .reserve-note a { color: var(--accent-hi); }
+  html[data-theme="riviera"] .reserve-note a { color: var(--accent); }
+  @media (min-width: 64rem) { .reserve-head { grid-template-columns: 1fr auto; } .reserve-note { text-align: right; } }
+</style>

@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Malachite mockup v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,200..600;1,9..144,200..600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0A0907;--char:#14110D;--char2:#1C1813;--gold:#C9A55B;--gold-hi:#F1D597;--gold-lo:#8A6A2E;--ember:#E2622B;--flame:#F39A3D;--cream:#F4EEE3;--mal:#1E7A5E;--mal-lo:#0F3D2F;--ink:#17181D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1800px;background:#D9D9DF;font-family:'Space Grotesk',sans-serif;color:var(--ink);padding:40px}
+.bh{display:flex;justify-content:space-between;align-items:end;margin-bottom:26px}.bh h1{font-size:28px;font-weight:500}.bh p{font-family:'JetBrains Mono';font-size:12px;opacity:.6}
+.label{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px;opacity:.7}
+.frame{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(20,20,40,.55);background:var(--black);color:var(--cream)}
+.chrome{height:28px;background:#e9e9ee;display:flex;align-items:center;gap:6px;padding:0 12px}
+.chrome i{width:9px;height:9px;border-radius:50%;background:#C9C9D1;display:block}.chrome span{margin-left:12px;font-family:'JetBrains Mono';font-size:10px;color:var(--ink);opacity:.5}
+.ann{position:absolute;z-index:30;font-family:'JetBrains Mono';font-size:10.5px;background:#fff;color:var(--ink);border-radius:6px;padding:6px 9px;line-height:1.45;max-width:260px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.ann:before{content:attr(data-n);display:inline-block;background:var(--ember);color:#fff;border-radius:50%;width:16px;height:16px;text-align:center;line-height:16px;margin-right:6px;font-size:9.5px}
+.grain{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:overlay;opacity:.18;pointer-events:none;z-index:2}
+/* type */
+.disp{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.025em;line-height:.86}
+.it{font-family:'Fraunces',serif;font-style:italic;font-weight:300;text-transform:none;letter-spacing:-.02em}
+.serif{font-family:'Fraunces',serif;font-weight:300}
+.mono{font-family:'JetBrains Mono'}
+.eyebrow{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.goldtext{background:linear-gradient(100deg,var(--gold-lo),var(--gold-hi) 35%,var(--gold) 55%,var(--gold-hi) 75%,var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.outline{color:transparent;-webkit-text-stroke:1.2px var(--gold)}
+.btn{display:inline-block;padding:15px 26px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:700}
+.btn.gold{background:linear-gradient(100deg,#a9843f,#f1d597 45%,#c9a55b 70%,#a9843f);color:var(--black)}
+.btn.line{color:var(--cream);box-shadow:inset 0 0 0 1px rgba(201,165,91,.6)}
+.hair{height:1px;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold-hi) 50%,var(--gold) 80%,transparent)}
+.photo{position:relative;overflow:hidden;background:#000}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.gf{position:relative}
+.gf:before,.gf:after{content:'';position:absolute;width:26px;height:26px;z-index:5;pointer-events:none}
+.gf:before{left:10px;top:10px;border-left:1px solid var(--gold-hi);border-top:1px solid var(--gold-hi)}
+.gf:after{right:10px;bottom:10px;border-right:1px solid var(--gold-hi);border-bottom:1px solid var(--gold-hi)}
+.cap{position:absolute;left:14px;bottom:12px;z-index:6;font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-hi);text-shadow:0 1px 6px #000}
+.ribbon{background:var(--black);border-bottom:1px solid rgba(201,165,91,.25);color:var(--gold);font-size:10px;letter-spacing:.14em;text-align:center;padding:7px;font-family:'JetBrains Mono';text-transform:uppercase}
+.ribbon b{color:var(--flame);font-weight:500}
+.row{display:grid;grid-template-columns:1260px 1fr;gap:28px;align-items:start}
+.pad{padding:0 56px}
+.live{display:inline-flex;align-items:center;gap:8px;color:var(--flame);font-size:11px;letter-spacing:.2em;text-transform:uppercase}.live:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--flame);box-shadow:0 0 10px 2px rgba(243,154,61,.8)}
+/* nav + hero */
+.hero{position:relative;height:760px}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,7,.75) 0,rgba(10,9,7,.05) 26%,rgba(10,9,7,.15) 50%,rgba(10,9,7,.92) 84%,#0A0907)}
+.nav{position:absolute;z-index:10;left:0;right:0;top:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px 56px}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
+.logo{font-family:'Fraunces';font-weight:400;font-size:20px;letter-spacing:.55em;display:flex;align-items:center;gap:12px}
+.gem{width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,#5cc9a4,var(--mal) 45%,var(--mal-lo));box-shadow:0 0 0 1px var(--gold-hi),0 0 8px rgba(92,201,164,.6);display:block}
+.nav .r{display:flex;justify-content:flex-end;gap:20px;align-items:center}
+.hero .copy{position:absolute;z-index:8;left:56px;right:56px;bottom:70px}
+.hero .rescard{position:absolute;z-index:8;right:56px;top:150px;width:290px}
+.hero h2{font-size:108px;white-space:nowrap}
+.hero h2 .it{font-size:124px;line-height:.8}
+.rescard{border:1px solid rgba(241,213,151,.55);background:rgba(10,9,7,.55);backdrop-filter:blur(10px);padding:20px}
+.rescard .row2{display:flex;justify-content:space-between;font-size:13px;padding:9px 0;border-bottom:1px solid rgba(244,238,227,.12)}
+.rescard .row2 span:first-child{color:rgba(244,238,227,.55);font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding-top:2px}
+.ticker{position:relative;z-index:4;display:flex;gap:44px;white-space:nowrap;overflow:hidden;padding:16px 56px;border-top:1px solid rgba(201,165,91,.35);border-bottom:1px solid rgba(201,165,91,.35);background:var(--black);align-items:center}
+.ticker .disp{font-size:22px;letter-spacing:0}
+.ticker .it{font-size:24px;color:var(--gold-hi)}
+.ticker i{width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--gold);display:block;flex:none}
+/* intro */
+.intro{position:relative;display:grid;grid-template-columns:330px 1fr 360px;gap:44px;padding:90px 56px 80px;align-items:center;background:radial-gradient(40% 60% at 85% 70%,rgba(226,98,43,.18),transparent),var(--black)}
+.intro h3{font-size:70px}
+.intro p{font-size:16px;line-height:1.7;color:rgba(244,238,227,.72);margin-top:24px;max-width:430px}
+.num{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.2em;color:var(--gold);margin-bottom:18px;display:flex;gap:12px;align-items:center}
+.num:after{content:'';flex:1;height:1px;background:rgba(201,165,91,.35)}
+/* menu */
+.menu{position:relative;display:grid;grid-template-columns:1fr 360px;gap:48px;background:var(--char);padding:80px 56px}
+.menu h3{font-size:84px}
+.tabs{display:flex;gap:2px;margin:30px 0 30px;border-bottom:1px solid rgba(201,165,91,.25)}
+.tabs span{padding:13px 20px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:rgba(244,238,227,.45);font-weight:500}
+.tabs span.on{color:var(--black);background:linear-gradient(100deg,#a9843f,#f1d597 50%,#c9a55b)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.cols h4{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--flame);margin-bottom:8px;font-weight:500}
+.item{padding:14px 0;border-bottom:1px solid rgba(244,238,227,.09)}
+.item .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.item .t span{font-family:'Archivo';font-stretch:112%;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.01em}
+.item .t b{font-weight:400;font-size:14px;color:var(--gold-hi)}
+.item .d{font-size:12.5px;color:rgba(244,238,227,.55);margin-top:5px;line-height:1.45}
+.tag{font-family:'JetBrains Mono';font-size:9px;color:var(--mal);background:rgba(30,122,94,.15);border:1px solid rgba(92,201,164,.35);padding:1px 4px;margin-left:6px;vertical-align:middle;font-weight:400}
+/* after dark */
+.dark{position:relative;padding:90px 56px 90px;background:var(--black)}
+.dark h3{font-size:150px;line-height:.82}
+.bento{display:grid;grid-template-columns:1.25fr .8fr .95fr;grid-template-rows:300px 300px;gap:14px;margin-top:40px}
+.nights{position:absolute;right:56px;top:96px;width:400px}
+.nights .n{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(201,165,91,.22)}
+.nights .n b{font-family:'JetBrains Mono';font-weight:400;font-size:11px;color:var(--gold)}
+.nights .n span{font-family:'Archivo';font-stretch:112%;font-weight:700;text-transform:uppercase;font-size:14px}
+.nights .n em{font-style:normal;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--flame)}
+.neon{font-family:'Fraunces';font-style:italic;font-weight:300;color:#ffdcae;text-shadow:0 0 6px rgba(243,154,61,.95),0 0 24px rgba(226,98,43,.75)}
+/* reserve */
+.reserve{position:relative;padding:90px 56px;background:radial-gradient(50% 70% at 0% 100%,rgba(201,165,91,.12),transparent),var(--char)}
+.reserve h3{font-size:96px}
+.steps{display:flex;gap:26px;margin:26px 0 34px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(244,238,227,.4)}
+.steps span.on{color:var(--gold-hi)}.steps span.done{color:var(--cream)}
+.rgrid{display:grid;grid-template-columns:1.15fr 1fr .95fr;gap:22px}
+.panel{border:1px solid rgba(201,165,91,.25);padding:22px;background:rgba(10,9,7,.5)}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cal-h .disp{font-size:22px;letter-spacing:0}
+.cal-h .arr{display:flex;gap:6px}.cal-h .arr span{width:30px;height:30px;border:1px solid rgba(201,165,91,.4);display:grid;place-items:center;font-size:12px;color:var(--gold)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .dow{font-size:9.5px;letter-spacing:.18em;color:rgba(244,238,227,.4);padding:4px 0 8px}
+.cal .d{position:relative;height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;border:1px solid rgba(244,238,227,.07)}
+.cal .d:after{content:'';position:absolute;bottom:6px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold)}
+.cal .d.few:after{background:var(--flame);box-shadow:0 0 6px var(--flame)}
+.cal .d.full{color:rgba(244,238,227,.3);text-decoration:line-through}.cal .d.full:after{display:none}
+.cal .d.closed{color:rgba(244,238,227,.18);border-color:transparent}.cal .d.closed:after{display:none}
+.cal .d.sel{background:linear-gradient(135deg,#a9843f,#f1d597 50%,#c9a55b);color:var(--black);font-weight:700;border-color:transparent}.cal .d.sel:after{background:var(--black)}
+.cal .d.ev:before{content:'✦';position:absolute;top:3px;right:5px;font-size:8px;color:var(--flame)}
+.cal .d.e{border-color:transparent}.cal .d.e:after{display:none}
+.legend{display:flex;gap:16px;margin-top:14px;font-size:10.5px;color:rgba(244,238,227,.55)}
+.legend i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{border:1px solid rgba(201,165,91,.35);padding:11px 0;text-align:center;font-size:13.5px}
+.slot small{display:block;font-size:9px;letter-spacing:.16em;color:rgba(244,238,227,.45);text-transform:uppercase;margin-top:2px}
+.slot.on{background:linear-gradient(100deg,#a9843f,#f1d597 50%,#c9a55b);color:var(--black);font-weight:700;border-color:transparent}.slot.on small{color:rgba(10,9,7,.6)}
+.slot.off{opacity:.22;text-decoration:line-through}
+.slot.late{border-color:rgba(243,154,61,.55);color:var(--flame)}
+.field{border-bottom:1px solid rgba(201,165,91,.45);padding:9px 0;font-size:14px}
+.field small{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,238,227,.5);margin-bottom:4px}
+.ticket{border:1px solid var(--gold-hi);padding:22px;background:linear-gradient(180deg,rgba(201,165,91,.12),rgba(10,9,7,.4));position:relative}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;font-size:14px;margin-top:14px}
+.ticket dt{color:rgba(244,238,227,.5);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;padding-top:3px}
+.note{font-size:11.5px;color:rgba(244,238,227,.6);line-height:1.55}
+/* private */
+.private{position:relative;height:520px}
+.private .bg{position:absolute;inset:0}.private .bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.private .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,9,7,.15) 30%,rgba(10,9,7,.92) 62%)}
+.private .box{position:absolute;right:56px;top:70px;width:430px;z-index:5}
+/* brand kit */
+.kit{position:relative;padding:90px 56px 80px;background:var(--cream);color:var(--black)}
+.kit h3{font-size:110px}
+.kit .sub{display:flex;justify-content:space-between;align-items:end}
+.kgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;margin-top:40px}
+.kcard{background:#fff;border:1px solid rgba(10,9,7,.1);padding:22px}
+.kcard h5{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#765A22;margin-bottom:16px;font-weight:700}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sw div i{display:block;height:74px;border:1px solid rgba(10,9,7,.08)}
+.sw div b{display:block;font-size:12.5px;margin-top:8px;font-weight:700}
+.sw div span{display:block;font-family:'JetBrains Mono';font-size:10px;opacity:.6}
+.tspec{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(10,9,7,.08)}
+.tspec .aa{font-size:62px;line-height:1}
+.tspec b{display:block;font-size:14px}.tspec span{font-size:11.5px;opacity:.6}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.th{border:1px solid rgba(10,9,7,.12);background:#fff}
+.th .mini{height:170px;position:relative;overflow:hidden;padding:16px}
+.th .mini .bar{height:5px;width:46%;margin-top:8px}
+.th .meta{padding:12px 14px}.th .meta b{font-size:14px}.th .meta p{font-size:11.5px;opacity:.65;margin-top:2px}
+.th .chips{display:flex;gap:4px;margin-top:8px}.th .chips i{width:18px;height:18px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.1)}
+.logos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.logos div{height:96px;display:flex;align-items:center;justify-content:center;gap:10px}
+footer.f{padding:40px 56px;display:flex;justify-content:space-between;font-size:11.5px;color:rgba(244,238,227,.55);border-top:1px solid rgba(201,165,91,.25);line-height:1.7}
+/* phones */
+.phone{width:390px;border-radius:44px;background:#000;padding:12px;box-shadow:0 30px 60px -30px rgba(20,20,40,.6)}
+.phone .scr{border-radius:34px;overflow:hidden;height:820px;position:relative;background:var(--black);color:var(--cream)}
+.sticky{position:absolute;left:14px;right:14px;bottom:14px;z-index:9;display:flex;gap:8px}
+.sticky .btn{flex:1;text-align:center;padding:17px 0}
+/* lower panels */
+.lower{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;margin-top:40px}
+.host{border-radius:14px;overflow:hidden;background:var(--char);color:var(--cream);box-shadow:0 30px 60px -30px rgba(20,20,40,.55)}
+.host .top{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid rgba(201,165,91,.25)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid rgba(201,165,91,.15)}
+.kpis div{padding:16px 22px;border-right:1px solid rgba(201,165,91,.15)}
+.kpis b{display:block;font-family:'Archivo';font-stretch:125%;font-weight:800;font-size:30px}
+.kpis span{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,238,227,.5)}
+.bars{display:flex;align-items:end;gap:6px;height:90px;padding:0 22px;margin-top:16px}
+.bars i{flex:1;background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));display:block}
+.bars i.late{background:linear-gradient(180deg,var(--flame),#7a3014)}
+.blab{display:flex;gap:6px;padding:6px 22px 0;font-family:'JetBrains Mono';font-size:8.5px;color:rgba(244,238,227,.4)}.blab span{flex:1;text-align:center}
+table.rs{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:16px}
+table.rs th{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,238,227,.45);text-align:left;padding:8px 22px;font-weight:500;border-bottom:1px solid rgba(201,165,91,.2)}
+table.rs td{padding:10px 22px;border-bottom:1px solid rgba(244,238,227,.06)}
+.st{font-family:'JetBrains Mono';font-size:9.5px;padding:2px 7px;border:1px solid}
+.st.b{color:var(--gold-hi);border-color:rgba(241,213,151,.5)}.st.s{color:#5cc9a4;border-color:rgba(92,201,164,.5)}.st.n{color:var(--flame);border-color:rgba(243,154,61,.5)}.st.c{color:rgba(244,238,227,.4);border-color:rgba(244,238,227,.2)}
+.planbox{border-radius:14px;background:#fff;padding:24px 26px;box-shadow:0 24px 50px -30px rgba(20,20,40,.4)}
+.planbox h4{font-size:20px;font-weight:500;margin-bottom:4px}
+.pcols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
+.pcol h5{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.flowbox{border:1px solid rgba(10,9,7,.14);border-radius:8px;padding:9px 11px;font-size:12px;line-height:1.45;margin-bottom:6px;background:#fafaf7}
+.flowbox b{display:block;font-size:12.5px}
+.arrow{text-align:center;font-size:11px;opacity:.4;margin:-2px 0 4px}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+
+<div class="bh"><h1>Malachite v3: bold type, photography, reservations calendar, brand kit · mockup for approval</h1><p>static mockup, not production code · photos AI-generated for this concept · 2026-11-23</p></div>
+
+<div class="row">
+ <!-- ================= DESKTOP ================= -->
+ <div>
+  <div class="label">A. Desktop 1440 (shown at 1260), the full one-page scroll</div>
+  <div class="frame">
+   <div class="chrome"><i></i><i></i><i></i><span>malachite-demo.vercel.app</span></div>
+   <div class="ribbon"><b>Concept demo</b> · Malachite is a fictional restaurant designed by Ayla Basha · photos are AI-generated · no real bookings are made</div>
+
+   <!-- HERO -->
+   <section class="hero">
+    <div class="bg"><img src="photos/vault-room.jpg" alt=""></div><div class="shade"></div>
+    <svg class="grain"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+    <div class="nav"><ul><li>Menu</li><li>After dark</li><li>Private</li><li>Visit</li></ul><div class="logo"><i class="gem"></i>MALACHITE<i class="gem"></i></div><div class="r"><span class="live">Open till 1 am</span><span class="btn gold" style="padding:12px 18px">Reserve</span></div></div>
+    <div class="copy">
+     <div>
+      <div class="eyebrow" style="margin-bottom:22px">Wood-fired kitchen · Cocktail bar · Little Italy, San Diego</div>
+      <h2 class="disp">Coastal fire,<br><span class="it goldtext">slow</span> table.</h2>
+     </div>
+    </div>
+     <div class="rescard">
+      <div class="eyebrow" style="font-size:9.5px">Tonight</div>
+      <div class="row2" style="margin-top:6px"><span>Kitchen</span><span>5 pm – 11 pm</span></div>
+      <div class="row2"><span>Bar</span><span>till 1 am</span></div>
+      <div class="row2" style="border:0"><span>Next table</span><span style="color:var(--gold-hi)">7:30 · 2 guests</span></div>
+      <span class="btn gold" style="display:block;text-align:center;margin-top:10px">Reserve a table</span>
+     </div>
+    <div class="ann" data-n="1" style="left:56px;top:96px">The bold display face is Archivo Expanded ExtraBold, set against Fraunces light italic. Full-bleed "vault" photo, a glass reservation card with a gold hairline, and a slow push-in on scroll. With reduced motion the photo stays still.</div>
+   </section>
+   <div class="ticker"><span class="disp">Whole fish over oak</span><i></i><span class="it">late kitchen Fri–Sat</span><i></i><span class="disp">Hearth bread at the bar</span><i></i><span class="it">vinyl in the lounge</span><i></i><span class="disp">The vault room</span><i></i><span class="it">amaro after midnight</span></div>
+
+   <!-- INTRO -->
+   <section class="intro">
+    <div class="photo gf" style="height:440px"><img src="photos/crystal-leaf.jpg" alt=""><span class="cap">The crystal at the bar</span></div>
+    <div>
+     <div class="num">N° 01 · The room</div>
+     <h3 class="disp">A room built<br>around <span class="it goldtext">the fire.</span></h3>
+     <p>Gold tile that catches the oven light, palms against black stone, and a backlit crystal over the bar. Dinner comes off the oak, and the bar stays lit long after.</p>
+     <div style="margin-top:28px;display:flex;gap:12px"><span class="btn line">Our story</span></div>
+    </div>
+    <div class="photo gf" style="height:360px;margin-top:80px"><img src="photos/hearth-branzino.jpg" alt=""><span class="cap">Whole branzino · oak fire</span></div>
+   </section>
+
+   <!-- MENU -->
+   <section class="menu">
+    <svg class="grain"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+    <div style="position:relative;z-index:3">
+     <div class="num">N° 02 · The menu <span style="opacity:.6">(sample menu, edit in src/data/menu.ts)</span></div>
+     <h3 class="disp">Tonight's <span class="it goldtext">pour.</span></h3>
+     <div class="tabs"><span>Dinner</span><span class="on">Cocktails</span><span>Wine</span><span>Dessert</span></div>
+     <div class="cols">
+      <div><h4>Signatures</h4>
+       <div class="item"><div class="t"><span>Malachite gimlet</span><b>17</b></div><div class="d">Gin, green chartreuse, lime, basil</div></div>
+       <div class="item"><div class="t"><span>Ember old fashioned</span><b>18</b></div><div class="d">Oak-smoked bourbon, demerara, orange</div></div>
+       <div class="item"><div class="t"><span>Saffron sour</span><b>17</b></div><div class="d">Mezcal, saffron honey, lemon, egg white</div></div>
+      </div>
+      <div><h4>Classics, our way</h4>
+       <div class="item"><div class="t"><span>Gold leaf martini</span><b>19</b></div><div class="d">Gin or vodka, dry vermouth, olive brine</div></div>
+       <div class="item"><div class="t"><span>Spritz rosso</span><b>15</b></div><div class="d">Bitter red aperitivo, prosecco, blood orange</div></div>
+       <div class="item"><div class="t"><span>Negroni bianco</span><b>16</b></div><div class="d">Gin, bianco vermouth, gentian</div></div>
+      </div>
+      <div><h4>Zero proof</h4>
+       <div class="item"><div class="t"><span>Hearth tonic <span class="tag">0%</span></span><b>11</b></div><div class="d">Smoked rosemary, citrus, tonic</div></div>
+       <div class="item"><div class="t"><span>Garden spritz <span class="tag">0%</span></span><b>11</b></div><div class="d">Verjus, cucumber, mint, soda</div></div>
+       <div class="item"><div class="t"><span>Midnight amaro flight</span><b>24</b></div><div class="d">After 10 pm · three pours, orange peel</div></div>
+      </div>
+     </div>
+    </div>
+    <div class="photo gf" style="height:520px;z-index:3"><img src="photos/cocktails.jpg" alt=""><span class="cap">Signatures · after 5 pm</span></div>
+    <div class="ann" data-n="2" style="left:56px;bottom:24px">Four tabs (Dinner, Cocktails, Wine, Dessert) from one data file. A gold-filled active tab, uppercase item names in the display face, and a green "0%" tag for zero-proof drinks.</div>
+   </section>
+
+   <!-- AFTER DARK -->
+   <section class="dark">
+    <div class="num" style="max-width:520px">N° 03 · After dark</div>
+    <h3 class="disp">After<br><span class="outline">dark</span><span class="neon" style="font-size:80px;letter-spacing:0;margin-left:14px;text-transform:none">late</span></h3>
+    <div class="nights">
+     <div class="eyebrow" style="margin-bottom:6px">Nights (sample dates)</div>
+     <div class="n"><b>EVERY THU</b><span>Vinyl in the lounge</span><em>Free</em></div>
+     <div class="n"><b>FRI DEC 11</b><span>Winemaker supper</span><em>Reserve</em></div>
+     <div class="n"><b>FRI–SAT</b><span>Late kitchen till 12</span><em>Walk in</em></div>
+     <div class="n"><b>THU DEC 31</b><span>New Year's at the fire</span><em>Reserve</em></div>
+    </div>
+    <div class="bento">
+     <div class="photo gf" style="grid-row:1/3"><img src="photos/group-focus.jpg" alt=""><span class="cap">The lounge · Friday</span></div>
+     <div class="photo" style="grid-row:1/3"><img src="photos/couple-flutes.jpg" alt=""><span class="cap">Champagne by the glass</span></div>
+     <div class="photo"><img src="photos/hands-cheers.jpg" alt=""><span class="cap">Ember old fashioned</span></div>
+     <div class="photo gf"><img src="photos/bar-crystal.jpg" alt="" style="object-position:center 35%"><span class="cap">The crystal bar</span></div>
+    </div>
+    <div class="ann" data-n="3" style="right:56px;bottom:30px">The photos fade in and settle on scroll. Each nights row has "Reserve" or "Walk in", and Reserve opens the calendar on that date.</div>
+   </section>
+
+   <!-- RESERVE -->
+   <section class="reserve">
+    <div style="display:flex;justify-content:space-between;align-items:end">
+     <div><div class="num" style="width:520px">N° 04 · Reservations (demo)</div><h3 class="disp">Book <span class="it goldtext">the fire.</span></h3></div>
+     <div class="note" style="max-width:300px;text-align:right">Demo only: availability is simulated and bookings are saved in this browser. Nothing is sent to a restaurant.</div>
+    </div>
+    <div class="steps"><span class="done">01 Date ✓</span><span class="on">02 Time</span><span>03 Details</span><span>04 Confirmed</span></div>
+    <div class="rgrid">
+     <div class="panel">
+      <div class="cal-h"><span class="disp">December 2026</span><div class="arr"><span>←</span><span>→</span></div></div>
+      <div class="cal">
+       <span class="dow">MO</span><span class="dow">TU</span><span class="dow">WE</span><span class="dow">TH</span><span class="dow">FR</span><span class="dow">SA</span><span class="dow">SU</span>
+       <span class="d e"></span><span class="d closed">1</span><span class="d">2</span><span class="d">3</span><span class="d sel">4</span><span class="d few">5</span><span class="d">6</span>
+       <span class="d closed">7</span><span class="d closed">8</span><span class="d">9</span><span class="d">10</span><span class="d few ev">11</span><span class="d full">12</span><span class="d">13</span>
+       <span class="d closed">14</span><span class="d closed">15</span><span class="d">16</span><span class="d">17</span><span class="d few">18</span><span class="d few">19</span><span class="d">20</span>
+       <span class="d closed">21</span><span class="d closed">22</span><span class="d">23</span><span class="d few">24</span><span class="d closed">25</span><span class="d">26</span><span class="d">27</span>
+       <span class="d closed">28</span><span class="d closed">29</span><span class="d">30</span><span class="d full ev">31</span><span class="d e"></span><span class="d e"></span><span class="d e"></span>
+      </div>
+      <div class="legend"><span><i style="background:var(--gold)"></i>Open</span><span><i style="background:var(--flame)"></i>Few left</span><span style="text-decoration:line-through">Full</span><span><span style="color:var(--flame)">✦</span> Event</span><span style="opacity:.5">Mon–Tue closed</span></div>
+     </div>
+     <div class="panel">
+      <div class="eyebrow" style="margin-bottom:6px">Friday, December 4</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px"><div class="field"><small>Guests</small>2 ▾</div><div class="field"><small>Seating</small>Hearth counter ▾</div></div>
+      <div class="slots">
+       <span class="slot">5:30<small>Dining</small></span><span class="slot off">6:00<small>Full</small></span><span class="slot">6:30<small>Dining</small></span>
+       <span class="slot off">7:00<small>Full</small></span><span class="slot on">7:30<small>Counter</small></span><span class="slot">8:00<small>Dining</small></span>
+       <span class="slot off">8:30<small>Full</small></span><span class="slot">9:00<small>Dining</small></span><span class="slot late">10:30<small>Bar</small></span>
+       <span class="slot late">11:00<small>Bar</small></span><span class="slot off">11:30<small>Full</small></span><span class="slot late">12:00<small>Bar</small></span>
+      </div>
+      <div class="note" style="margin-top:14px">Slots are a radio group you can use with the keyboard. Times from 10:30 on are bar seats only. Parties of 7 or more get a link to private dining instead.</div>
+     </div>
+     <div class="ticket">
+      <div class="eyebrow" style="font-size:9.5px">Your table · step 4 preview</div>
+      <div class="disp" style="font-size:30px;margin-top:10px">See you<br><span class="it goldtext" style="font-size:36px">by the fire.</span></div>
+      <dl><dt>Guests</dt><dd>2 · hearth counter</dd><dt>When</dt><dd>Fri, Dec 4 · 7:30 pm</dd><dt>Ref</dt><dd class="mono" style="color:var(--gold-hi)">MAL-4K7Q</dd></dl>
+      <div style="display:flex;gap:8px;margin-top:18px"><span class="btn gold" style="padding:11px 14px;font-size:10px">Add to calendar</span><span class="btn line" style="padding:11px 14px;font-size:10px">My bookings</span></div>
+      <div class="note" style="margin-top:14px"><b style="color:var(--flame)">Demo:</b> nothing was sent. "Add to calendar" downloads a real .ics file, and "My bookings" lists and cancels bookings saved in this browser.</div>
+     </div>
+    </div>
+    <div class="ann" data-n="4" style="left:56px;bottom:24px">The new calendar uses a keyboard grid (arrow keys, Page Up/Down for month). Availability is simulated from a seed per date, so it's the same on every visit, and event nights are marked.</div>
+   </section>
+
+   <!-- PRIVATE -->
+   <section class="private">
+    <div class="bg"><img src="photos/group-booth.jpg" alt=""></div><div class="shade"></div>
+    <div class="box">
+     <div class="num">N° 05 · Private dining</div>
+     <h3 class="disp" style="font-size:64px">The <span class="it goldtext">vault</span> room</h3>
+     <p class="note" style="font-size:14px;margin:16px 0 18px;color:rgba(244,238,227,.75)">Birthdays, rehearsal dinners and launches for 12–30 guests, with set menus from the fire and a private bar.</p>
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div class="field"><small>Guests</small>18</div><div class="field"><small>Occasion</small>Birthday ▾</div><div class="field"><small>Preferred date</small>Sat, Jan 16</div><div class="field"><small>Email</small>you@example.com</div></div>
+     <span class="btn gold" style="margin-top:20px">Send inquiry (demo)</span>
+    </div>
+   </section>
+
+   <!-- BRAND KIT -->
+   <section class="kit">
+    <div class="sub">
+     <div><div class="num" style="width:560px;color:#765A22">N° 06 · Designed by Ayla Basha</div><h3 class="disp">Brand <span class="it" style="color:var(--gold-lo)">kit</span></h3></div>
+     <p style="max-width:420px;font-size:15px;line-height:1.65;opacity:.75">Every site I build starts with a small system: colours, type, logo and components. Here is Malachite's, plus two other directions for the same restaurant, to show how one brand can be tailored.</p>
+    </div>
+    <div class="kgrid">
+     <div class="kcard">
+      <h5>Colour</h5>
+      <div class="sw">
+       <div><i style="background:#0A0907"></i><b>Night</b><span>#0A0907 · background</span></div>
+       <div><i style="background:#14110D"></i><b>Charcoal</b><span>#14110D · panels</span></div>
+       <div><i style="background:linear-gradient(100deg,#8A6A2E,#F1D597 45%,#C9A55B)"></i><b>Gold</b><span>#C9A55B → #F1D597</span></div>
+       <div><i style="background:#F4EEE3"></i><b>Cream</b><span>#F4EEE3 · text</span></div>
+       <div><i style="background:#E2622B"></i><b>Ember</b><span>#E2622B · late night</span></div>
+       <div><i style="background:#F39A3D"></i><b>Flame</b><span>#F39A3D · live status</span></div>
+       <div><i style="background:linear-gradient(135deg,#5cc9a4,#1E7A5E 45%,#0F3D2F)"></i><b>Malachite</b><span>#1E7A5E · gem, leaf</span></div>
+       <div><i style="background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#0A0907">AAA 17.2:1</i><b>Contrast</b><span>cream on night</span></div>
+      </div>
+      <h5 style="margin-top:26px">Logo</h5>
+      <div class="logos">
+       <div style="background:var(--black);color:var(--cream)"><i class="gem"></i><span style="font-family:'Fraunces';letter-spacing:.55em;font-size:18px">MALACHITE</span></div>
+       <div style="background:var(--cream);border:1px solid rgba(10,9,7,.1)"><span class="disp" style="font-size:44px;color:var(--black)">M<span class="it" style="color:var(--gold-lo)">a</span></span><i class="gem" style="width:12px;height:12px"></i></div>
+      </div>
+     </div>
+     <div class="kcard">
+      <h5>Type</h5>
+      <div class="tspec"><span class="aa disp">Aa</span><div><b>Archivo Expanded · ExtraBold</b><span>Display and headlines, uppercase, tight tracking · 64–190 px</span></div></div>
+      <div class="tspec"><span class="aa it" style="color:var(--gold-lo)">Aa</span><div><b>Fraunces · Light italic</b><span>The accent word in every headline · the "soft" voice</span></div></div>
+      <div class="tspec" style="border:0"><span class="aa" style="font-weight:400">Aa</span><div><b>Space Grotesk · 400 / 500</b><span>Body, labels and the booking interface · tracked caps for eyebrows</span></div></div>
+      <h5 style="margin-top:18px">Components</h5>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="btn gold" style="padding:11px 16px;font-size:10px">Reserve</span><span class="btn" style="padding:11px 16px;font-size:10px;box-shadow:inset 0 0 0 1px #0A0907">Menu</span><span class="slot" style="border-color:rgba(10,9,7,.3);padding:8px 14px">7:30</span><span class="slot on" style="padding:8px 14px">8:00</span><span class="tag" style="font-size:10px">0%</span><span class="live" style="color:var(--ember)">Open till 1 am</span></div>
+     </div>
+    </div>
+    <div class="themes">
+     <div class="th"><div class="mini" style="background:linear-gradient(180deg,rgba(10,9,7,.2),#0A0907),url(photos/vault-room.jpg) center/cover;color:var(--cream)"><div class="disp" style="font-size:30px;margin-top:66px">Coastal fire,<br><span class="it goldtext">slow</span> table.</div></div><div class="meta"><b>Night gold · this site</b><p>Nightlife, fire and gold. Bold expanded type.</p><div class="chips"><i style="background:#0A0907"></i><i style="background:#C9A55B"></i><i style="background:#E2622B"></i><i style="background:#F4EEE3"></i></div></div></div>
+     <div class="th"><div class="mini" style="background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 30px,rgba(0,0,0,.14) 30px 54px,transparent 54px 80px),linear-gradient(#0f4a3a,#0b3a2e);color:#F4EEE3"><div class="serif" style="font-size:32px;line-height:1;margin-top:60px">Coastal fire,<br><em style="color:#C9A55B">slow</em> table.</div></div><div class="meta"><b>Emerald velvet</b><p>Candlelit and classic. Serif-led, oxblood accents.</p><div class="chips"><i style="background:#0b3a2e"></i><i style="background:#C9A55B"></i><i style="background:#6B1E23"></i><i style="background:#F4EEE3"></i></div></div></div>
+     <div class="th"><div class="mini" style="background:radial-gradient(60% 80% at 80% 20%,#f3c9a2,transparent),#F6EFE4;color:#3B2A20"><div style="font-family:'Archivo';font-stretch:100%;font-weight:600;font-size:30px;line-height:1;margin-top:60px;letter-spacing:-.02em">Coastal fire,<br><span class="it" style="color:#B5562E">slow</span> table.</div></div><div class="meta"><b>Riviera day</b><p>Brunch and terrace. Sun-washed, terracotta and olive.</p><div class="chips"><i style="background:#F6EFE4"></i><i style="background:#B5562E"></i><i style="background:#6E7B4A"></i><i style="background:#3B2A20"></i></div></div></div>
+    </div>
+    <div class="ann" data-n="5" style="right:56px;bottom:290px">The brand kit lives on the site itself, with a fuller /brand page. A theme switcher lets visitors flip the whole demo between the three themes, which shows the personalization service live.</div>
+   </section>
+
+   <footer class="f">
+    <div><div class="logo" style="font-size:15px;color:var(--cream)"><i class="gem"></i>MALACHITE</div><div style="margin-top:10px">1200 Example Ave · Little Italy, San Diego · (619) 555-0142<br><span style="color:var(--flame)">Sample address and phone. This restaurant does not exist.</span></div></div>
+    <div style="text-align:right">Concept demo designed and built by Ayla Basha<br>Photography AI-generated for this concept · no real people or venue</div>
+   </footer>
+  </div>
+ </div>
+
+ <!-- ================= PHONES ================= -->
+ <div>
+  <div class="label">B. Mobile 390: hero</div>
+  <div class="phone"><div class="scr">
+   <div class="ribbon" style="font-size:8.5px;position:relative;z-index:9"><b>Concept demo</b> · fictional restaurant</div>
+   <div style="position:absolute;inset:0"><img src="photos/vault-room.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:62% center"></div>
+   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,7,.7),rgba(10,9,7,.05) 30%,rgba(10,9,7,.4) 55%,#0A0907 82%)"></div>
+   <div style="position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 22px"><div class="logo" style="font-size:14px;letter-spacing:.45em;gap:8px"><i class="gem" style="width:7px;height:7px"></i>MALACHITE</div><span style="width:22px;height:9px;border-top:1px solid #fff;border-bottom:1px solid #fff"></span></div>
+   <div style="position:absolute;z-index:5;left:22px;right:22px;bottom:110px">
+    <span class="live" style="font-size:9.5px">Open till 1 am</span>
+    <h2 class="disp" style="font-size:48px;margin-top:14px">Coastal<br>fire,<br><span class="it goldtext" style="font-size:58px">slow</span><br>table.</h2>
+   </div>
+   <div class="sticky"><span class="btn gold">Reserve</span><span class="btn line" style="background:rgba(10,9,7,.85)">Menu</span></div>
+  </div></div>
+
+  <div class="label" style="margin-top:30px">C. Mobile 390: calendar step</div>
+  <div class="phone"><div class="scr" style="background:var(--char)">
+   <div style="padding:22px 20px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow" style="font-size:9.5px">Reserve · 01 Date</span><span style="font-size:20px;opacity:.6">×</span></div>
+    <div class="disp" style="font-size:34px;margin:14px 0 4px">Book<br><span class="it goldtext" style="font-size:40px">the fire.</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 16px"><div class="field"><small>Guests</small>2 ▾</div><div class="field"><small>Seating</small>Any ▾</div></div>
+    <div class="cal-h"><span class="disp" style="font-size:17px">Dec 2026</span><div class="arr"><span>←</span><span>→</span></div></div>
+    <div class="cal" style="gap:3px">
+     <span class="dow">M</span><span class="dow">T</span><span class="dow">W</span><span class="dow">T</span><span class="dow">F</span><span class="dow">S</span><span class="dow">S</span>
+     <span class="d e"></span><span class="d closed">1</span><span class="d">2</span><span class="d">3</span><span class="d sel">4</span><span class="d few">5</span><span class="d">6</span>
+     <span class="d closed">7</span><span class="d closed">8</span><span class="d">9</span><span class="d">10</span><span class="d few ev">11</span><span class="d full">12</span><span class="d">13</span>
+     <span class="d closed">14</span><span class="d closed">15</span><span class="d">16</span><span class="d">17</span><span class="d few">18</span><span class="d few">19</span><span class="d">20</span>
+     <span class="d closed">21</span><span class="d closed">22</span><span class="d">23</span><span class="d few">24</span><span class="d closed">25</span><span class="d">26</span><span class="d">27</span>
+     <span class="d closed">28</span><span class="d closed">29</span><span class="d">30</span><span class="d full ev">31</span><span class="d e"></span><span class="d e"></span><span class="d e"></span>
+    </div>
+    <div class="legend" style="font-size:9.5px;gap:10px"><span><i style="background:var(--gold)"></i>Open</span><span><i style="background:var(--flame)"></i>Few left</span><span><span style="color:var(--flame)">✦</span> Event</span></div>
+   </div>
+   <div class="sticky"><span class="btn gold">Fri, Dec 4 · see times →</span></div>
+  </div></div>
+  <div style="margin-top:14px;font-size:12px;line-height:1.55;opacity:.75;max-width:390px">On phones, booking opens as a full-screen sheet. Calendar cells are 44px tap targets, and the gold bar at the bottom always shows the next step.</div>
+ </div>
+</div>
+
+<!-- ================= LOWER: tracking ================= -->
+<div class="label" style="margin-top:40px">D. Tracking reservations: the demo "host stand" page and the long-term plan</div>
+<div class="lower" style="margin-top:0">
+ <div class="host">
+  <div class="top"><div style="display:flex;gap:14px;align-items:center"><div class="logo" style="font-size:13px;letter-spacing:.4em;gap:8px"><i class="gem" style="width:7px;height:7px"></i>HOST STAND</div><span class="mono" style="font-size:10px;color:var(--flame);border:1px solid rgba(243,154,61,.5);padding:2px 6px">DEMO · SAMPLE DATA</span></div><div style="display:flex;gap:8px;align-items:center;font-size:12px"><span style="opacity:.6">‹</span><b>Fri, Dec 4</b><span style="opacity:.6">›</span>&nbsp;&nbsp;<span class="btn line" style="padding:8px 12px;font-size:9.5px">Export CSV</span><span class="btn line" style="padding:8px 12px;font-size:9.5px">Reset demo</span></div></div>
+  <div class="kpis"><div><b>38</b><span>Covers booked</span></div><div><b>14</b><span>Reservations</span></div><div><b class="goldtext">3</b><span>From you, this browser</span></div><div style="border:0"><b style="color:var(--flame)">1</b><span>No-show</span></div></div>
+  <div class="bars"><i style="height:30%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:85%"></i><i style="height:60%"></i><i style="height:40%"></i><i style="height:25%"></i><i class="late" style="height:35%"></i><i class="late" style="height:28%"></i><i class="late" style="height:15%"></i></div>
+  <div class="blab"><span>5:30</span><span>6</span><span>6:30</span><span>7</span><span>7:30</span><span>8</span><span>8:30</span><span>9</span><span>10:30</span><span>11</span><span>12</span></div>
+  <table class="rs">
+   <tr><th>Time</th><th>Guest</th><th>Party</th><th>Seating</th><th>Status</th><th>Source</th></tr>
+   <tr><td>6:30</td><td>R. Alvarez</td><td>4</td><td>Dining room</td><td><span class="st s">Seated</span></td><td style="opacity:.6">Sample</td></tr>
+   <tr><td>7:30</td><td style="color:var(--gold-hi)">Jordan (you)</td><td>2</td><td>Hearth counter</td><td><span class="st b">Booked</span></td><td style="color:var(--gold-hi)">This browser</td></tr>
+   <tr><td>8:00</td><td>M. Okafor</td><td>6</td><td>Dining room</td><td><span class="st b">Booked</span></td><td style="opacity:.6">Sample</td></tr>
+   <tr><td>8:00</td><td>S. Lindqvist</td><td>2</td><td>Dining room</td><td><span class="st n">No-show</span></td><td style="opacity:.6">Sample</td></tr>
+   <tr><td>10:30</td><td>T. Nguyen</td><td>3</td><td>Bar</td><td><span class="st c">Cancelled</span></td><td style="opacity:.6">Sample</td></tr>
+  </table>
+  <div class="note" style="padding:14px 22px 18px">An unlinked /host page. It mixes seeded sample bookings with the ones you made in this browser (localStorage). You can change a status, export a CSV or reset everything. Nothing leaves the device.</div>
+ </div>
+ <div class="planbox">
+  <h4>How reservations are tracked</h4>
+  <p style="font-size:13px;opacity:.7;line-height:1.55">The demo proves the guest flow and the host view with no backend. For a real restaurant, the same interface connects to a booking system.</p>
+  <div class="pcols">
+   <div class="pcol">
+    <h5 style="color:#8a6a2e">Now · in the demo</h5>
+    <div class="flowbox"><b>1. Availability</b>Opening hours from site.ts, plus seeded "booked" slots per date, so it looks real and stays consistent.</div><div class="arrow">↓</div>
+    <div class="flowbox"><b>2. Booking saved in the browser</b>localStorage holds a reference, date, time, party and seating. No names leave the device.</div><div class="arrow">↓</div>
+    <div class="flowbox"><b>3. Guest view</b>"My bookings" can view or cancel, and "Add to calendar" downloads a real .ics file.</div><div class="arrow">↓</div>
+    <div class="flowbox"><b>4. Host view (/host)</b>Covers by time, status changes, CSV export and reset, all labeled sample data.</div>
+    <div class="flowbox" style="background:#fff7ea"><b>Optional: analytics</b>Cookie-free page analytics (Vercel or Plausible) count "booking started" and "booking finished" events with no personal data, to show the funnel.</div>
+   </div>
+   <div class="pcol">
+    <h5 style="color:#1E7A5E">Later · a real restaurant</h5>
+    <div class="flowbox"><b>Path A: a booking platform (most common)</b>Connect OpenTable, Resy, Tock or SevenRooms through their widget or API. The platform handles tables, reminders, no-shows and Reserve with Google. The site keeps its own design and sends tagged traffic to analytics.</div>
+    <div class="flowbox"><b>Path B: custom, owned by the restaurant</b>Astro server routes on Vercel with a Postgres database (Supabase or Neon): tables, shifts, reservations and guests.
+     <div class="opt" style="font-size:11.5px;margin-top:6px"><span>• Email confirmations (Resend)</span><span>• SMS reminders (Twilio)</span><span>• Staff login for /host</span><span>• Deposits for large parties (Stripe)</span><span>• Calendar and CSV exports</span><span>• Data-retention and privacy policy</span></div></div>
+    <div class="flowbox"><b>Measure</b>Bookings by day and source, covers per shift, no-show and cancellation rates, and inquiry-to-event conversion for private dining.</div>
+    <div class="note" style="color:#555;margin-top:6px">I'd recommend Path A for most clients and Path B when they want to own their guest data or avoid per-cover fees.</div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- ================= REFS ================= -->
+<div class="label" style="margin-top:40px">E. Photography and references</div>
+<div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:22px">
+ <div style="background:#fff;border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:repeat(9,1fr);gap:6px;align-items:end">
+  <img src="photos/vault-room.jpg" style="width:100%;height:70px;object-fit:cover"><img src="photos/bar-crystal.jpg" style="width:100%;height:70px;object-fit:cover"><img src="photos/crystal-leaf.jpg" style="width:100%;height:70px;object-fit:cover"><img src="photos/hearth-branzino.jpg" style="width:100%;height:70px;object-fit:cover"><img src="photos/cocktails.jpg" style="width:100%;height:70px;object-fit:cover"><img src="photos/hands-cheers.jpg" style="width:100%;height:70px;object-fit:cover"><img src="photos/couple-flutes.jpg" style="width:100%;height:70px;object-fit:cover"><img src="photos/group-focus.jpg" style="width:100%;height:70px;object-fit:cover"><img src="photos/group-booth.jpg" style="width:100%;height:70px;object-fit:cover">
+  <div style="grid-column:1/-1;font-size:12px;line-height:1.5;opacity:.75;margin-top:6px">Nine photos, AI-generated for this concept. They show no real people and no real venue, and the site says so in the ribbon and footer. On the site they're served as responsive AVIF/WebP through Astro's image pipeline. For a real client they'd be swapped for an actual photo shoot.</div>
+ </div>
+ <div style="background:#fff;border-radius:14px;padding:16px 18px;font-size:12.5px;line-height:1.55"><b style="font-size:14px;font-weight:500">Starlite (mood only)</b><br><span style="color:#1d6b3f">Taken:</span> the glowing gold-mosaic vault, the chandelier and warm low light.<br><span style="color:#8a2a1f">Not copied:</span> its name, logo, layout or photos.</div>
+ <div style="background:#fff;border-radius:14px;padding:16px 18px;font-size:12.5px;line-height:1.55"><b style="font-size:14px;font-weight:500">Amalfi Llama and Little Italy (mood only)</b><br><span style="color:#1d6b3f">Taken:</span> the black frontage, spaced wordmark, wood fire, late bars and a little neon.<br><span style="color:#8a2a1f">Not copied:</span> names, menus, signage or photos.</div>
+</div>
+</body>
+</html>

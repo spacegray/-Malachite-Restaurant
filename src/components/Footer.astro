@@ -1,0 +1,39 @@
+---
+import { site } from '../data/site';
+import ThemeSwitcher from './ThemeSwitcher.astro';
+const a = site.address;
+---
+<footer class="footer">
+  <div class="grid gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
+    <div>
+      <a href="/" class="inline-flex items-center gap-3 no-underline" style="font-family:var(--font-serif);letter-spacing:.5em;color:var(--text)"><i class="gem" aria-hidden="true"></i>MALACHITE</a>
+      <p class="mt-4 text-sm muted">{a.street} · {a.neighborhood}, {a.city}<br />{site.phone} · {site.email}</p>
+      <p class="mt-2 text-sm" style="color:var(--hot-2)">Sample address, phone and email. This restaurant does not exist.</p>
+    </div>
+    <div>
+      <p class="eyebrow mb-3">Demo</p>
+      <ul class="grid gap-2 text-sm" role="list">
+        <li><button type="button" class="link" data-reserve>Book a table</button></li>
+        <li><button type="button" class="link" data-my-bookings>My bookings (this browser)</button></li>
+        <li><a class="link" href="/host">Host stand: tracking demo</a></li>
+        <li><a class="link" href="/brand">Brand kit</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow mb-3">Theme</p>
+      <ThemeSwitcher compact />
+    </div>
+  </div>
+  <div class="hairline my-8"></div>
+  <div class="flex flex-col gap-2 text-xs muted md:flex-row md:justify-between">
+    <p>Concept demo designed and built by <a class="link" href={site.designer.url}>{site.designer.name}</a>.</p>
+    <p>Photography AI-generated for this concept: no real people or venue.</p>
+  </div>
+</footer>
+
+<style>
+  .footer { padding: 4rem clamp(1.25rem, 4vw, 3.5rem) 6.5rem; border-top: 1px solid var(--line); background: var(--bg); }
+  @media (min-width: 48rem) { .footer { padding-bottom: 3rem; } }
+  .link { color: var(--text); background: none; border: 0; padding: .35rem 0; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; min-height: 32px; text-align: left; }
+  .link:hover { text-decoration-color: var(--accent-hi); }
+</style>

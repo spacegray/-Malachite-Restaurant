@@ -1,0 +1,54 @@
+---
+import { Picture } from 'astro:assets';
+import crystal from '../assets/photos/crystal-cocktails.jpg';
+import hearth from '../assets/photos/hearth-branzino.jpg';
+const details = [
+  ['Gold-tile vault', 'Thousands of small tiles that catch the oven light.'],
+  ['One oak fire', 'Bread, fish and lamb all come off the same hearth.'],
+  ['The crystal bar', 'Backlit quartz and citrine over black stone, palms on either side.'],
+];
+---
+<section class="room sec" id="room" aria-labelledby="room-title">
+  <div class="photo gf room-photo reveal">
+    <Picture src={crystal} formats={['avif', 'webp']} widths={[480, 768]} sizes="(min-width: 64rem) 26vw, 90vw" alt="An Old Fashioned in a cut-crystal rocks glass, a whiskey sour in a coupe and a dry martini on a black marble bar, in front of backlit quartz and citrine crystals, a brass candlestick and palm leaves." />
+    <span class="cap" aria-hidden="true">The crystal at the bar</span>
+  </div>
+  <div class="reveal">
+    <p class="num">N° 01 · The room</p>
+    <h2 id="room-title" class="disp sec-h">A room built<br />around <span class="it goldtext">the fire.</span></h2>
+    <p class="lead muted">Gold tile that catches the oven light, palms against black stone, and a backlit crystal over the bar. Dinner comes off the oak, and the bar stays lit long after.</p>
+    <ul class="details" role="list">
+      {details.map(([t, d]) => <li><b>{t}</b><span class="muted">{d}</span></li>)}
+    </ul>
+  </div>
+</section>
+
+<section class="chef sec" id="chef" aria-labelledby="chef-title">
+  <div class="photo gf chef-photo reveal">
+    <Picture src={hearth} formats={['avif', 'webp']} widths={[640, 1024]} sizes="(min-width: 64rem) 46vw, 92vw" alt="A chef's hands setting down a whole charred branzino with lemon and herbs in front of a roaring wood-fired oven." />
+    <span class="cap" aria-hidden="true">Whole branzino · oak fire</span>
+  </div>
+  <div class="reveal">
+    <p class="num">N° 02 · The chef</p>
+    <h2 id="chef-title" class="disp sec-h">Cook it slowly,<br /><span class="it goldtext">serve it warm.</span></h2>
+    <p class="lead muted">Chef Noor Castellan built the kitchen around a single oak fire: whole fish from the morning boats, bread baked to order, and vegetables blistered over coals. Nothing is rushed, and nothing leaves the kitchen cold.</p>
+    <p class="fiction">Noor Castellan is a fictional chef written for this concept. There is no photo of a real person.</p>
+  </div>
+</section>
+
+<style>
+  .room { display: grid; gap: 2.5rem; align-items: center; background: radial-gradient(40% 60% at 90% 70%, color-mix(in srgb, var(--hot) 16%, transparent), transparent), var(--bg); }
+  .room-photo { aspect-ratio: 3 / 4; max-height: 560px; }
+  .details { display: grid; gap: 0; margin-top: 2rem; max-width: 34rem; }
+  .details li { display: grid; grid-template-columns: minmax(9rem, auto) 1fr; gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--line); font-size: .92rem; }
+  .details b { font-family: var(--font-display); font-stretch: var(--display-stretch); text-transform: var(--display-case); font-weight: 700; font-size: .85rem; letter-spacing: .02em; }
+  .chef { display: grid; gap: 2.5rem; align-items: center; background: var(--panel); }
+  .chef-photo { aspect-ratio: 4 / 3; }
+  .fiction { margin-top: 1.25rem; font-size: .78rem; color: var(--hot-2); }
+  html[data-theme="riviera"] .fiction { color: var(--accent-lo); }
+  @media (min-width: 64rem) {
+    .room { grid-template-columns: minmax(280px, 26rem) 1fr; gap: 5rem; }
+    .chef { grid-template-columns: 1fr 1fr; gap: 5rem; }
+    .chef-photo { order: 2; }
+  }
+</style>

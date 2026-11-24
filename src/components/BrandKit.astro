@@ -1,0 +1,187 @@
+---
+// The designer's brand sheet. It keeps its own fixed cream "paper" colours so it reads the same in every theme.
+import { Picture } from 'astro:assets';
+import vault from '../assets/photos/vault-room.jpg';
+import { themes, typeSpecimens, contrastPairs } from '../data/themes';
+import ThemeSwitcher from './ThemeSwitcher.astro';
+interface Props { full?: boolean; headingLevel?: 'h1' | 'h2' }
+const { full = false, headingLevel = 'h2' } = Astro.props;
+const H = headingLevel;
+const night = themes[0];
+---
+<section class="kit" id="brand-kit" aria-labelledby="kit-title">
+  <div class="kit-head reveal">
+    <div>
+      <p class="num kit-num">{full ? 'Brand kit' : 'N° 08'} · Designed by Ayla Basha</p>
+      <H id="kit-title" class="disp kit-h">Brand <span class="it">kit</span></H>
+    </div>
+    <p class="kit-intro">Every site I build starts with a small system of colours, type, logo and components. Here is Malachite's, plus two other directions for the same restaurant, to show how one brand can be tailored. Switch themes to re-skin this whole demo.</p>
+  </div>
+
+  <div class="kgrid">
+    <div class="kcard reveal">
+      <h3 class="kh">Colour · Night gold</h3>
+      <ul class="sw" role="list">
+        {night.swatches.map((s) => (
+          <li><i style={`background:${s.gradient ?? s.hex}`} aria-hidden="true"></i><b>{s.name}</b><span>{s.hex} · {s.role}</span></li>
+        ))}
+        <li><i class="ratio" aria-hidden="true">AAA</i><b>Contrast</b><span>Cream on night {contrastPairs(night)[0].ratio}:1</span></li>
+      </ul>
+      <h3 class="kh mt-8">Logo</h3>
+      <div class="logos">
+        <div class="lg-dark"><i class="gem" aria-hidden="true"></i><span>MALACHITE</span></div>
+        <div class="lg-light"><span class="mono-m">M<span class="it">a</span></span><i class="gem" aria-hidden="true"></i></div>
+      </div>
+    </div>
+    <div class="kcard reveal">
+      <h3 class="kh">Type</h3>
+      <ul role="list">
+        {typeSpecimens.map((t) => (
+          <li class="tspec"><span class:list={['aa', t.className]} aria-hidden="true">{t.sample}</span><div><b>{t.family}</b><span>{t.role}</span></div></li>
+        ))}
+      </ul>
+      <h3 class="kh mt-6">Components</h3>
+      <div class="comps">
+        <span class="c-btn gold">Reserve</span>
+        <span class="c-btn line">Menu</span>
+        <span class="c-slot">7:30</span>
+        <span class="c-slot on">8:00</span>
+        <span class="c-tag">0%</span>
+        <span class="c-live">Open till 1 am</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="kh mt-12">Themes · one restaurant, three directions</h3>
+  <ul class="themes" role="list">
+    {themes.map((t) => (
+      <li class="th reveal">
+        <div class:list={['mini', `mini-${t.id}`]} aria-hidden="true">
+          {t.id === 'night' && <Picture src={vault} formats={['avif', 'webp']} widths={[480]} alt="" class="mini-bg" loading="lazy" />}
+          <p class="mini-h">Coastal fire,<br /><span class="it">slow</span> table.</p>
+        </div>
+        <div class="meta">
+          <b>{t.name}{t.id === 'night' && ' · this site'}</b>
+          <p>{t.summary}</p>
+          <div class="chips" aria-hidden="true">{t.swatches.map((s) => <i style={`background:${s.gradient ?? s.hex}`}></i>)}</div>
+          <button type="button" class="try" data-apply-theme={t.id}>Try {t.name} →</button>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  {full && (
+    <>
+      <h3 class="kh mt-12">Contrast checks (WCAG 2.x, calculated at build time)</h3>
+      <div class="ctable-wrap">
+        <table class="ctable">
+          <thead><tr><th scope="col">Theme</th>{contrastPairs(themes[0]).map((p) => <th scope="col">{p.label}</th>)}</tr></thead>
+          <tbody>
+            {themes.map((t) => (
+              <tr><th scope="row">{t.name}</th>{contrastPairs(t).map((p) => <td><span class="cdot" style={`background:${p.bg};color:${p.fg}`}>Aa</span> {p.ratio}:1 {p.ratio >= 7 ? 'AAA' : p.ratio >= 4.5 ? 'AA' : p.ratio >= 3 ? 'AA large' : 'Fail'}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="kgrid mt-12">
+        <div class="kcard">
+          <h3 class="kh">Voice</h3>
+          <ul class="voice" role="list">
+            <li><b>Warm, short, a little late-night.</b> "Dinner comes off the oak, and the bar stays lit long after."</li>
+            <li><b>One soft word per headline.</b> Bold caps carry the line, and a single italic word gives it warmth: "Book <em>the fire</em>."</li>
+            <li><b>Plain about the practical.</b> Hours, prices and policies are written as plain facts, without flourish.</li>
+          </ul>
+        </div>
+        <div class="kcard">
+          <h3 class="kh">Photography direction</h3>
+          <ul class="voice" role="list">
+            <li><b>Low, warm light.</b> Candle and fire as the key light, gold reflections, deep blacks.</li>
+            <li><b>Close and candid.</b> Hands, glasses and food in focus, with faces often soft or turned away.</li>
+            <li><b>Green against gold.</b> Palms and olive leaves to cool the warmth.</li>
+            <li><b>For a real client:</b> a half-day shoot replaces the AI-generated placeholders used in this concept.</li>
+          </ul>
+        </div>
+      </div>
+    </>
+  )}
+
+  <div class="kit-foot">
+    <ThemeSwitcher />
+    {!full && <a href="/brand" class="kit-link">Open the full brand kit →</a>}
+  </div>
+</section>
+
+<style>
+  .kit { --paper: #F4EEE3; --ink: #0A0907; --gold-ink: #765A22; position: relative; padding: clamp(4.5rem, 9vw, 7.5rem) var(--gutter); background: var(--paper); color: var(--ink); }
+  .kit .disp { font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 800; text-transform: uppercase; letter-spacing: -.025em; }
+  .kit .it { color: var(--gold-ink); }
+  .kit-num { color: var(--gold-ink); }
+  .kit-num::after { background: rgba(10,9,7,.15); }
+  .kit-head { display: grid; gap: 1.5rem; align-items: end; }
+  .kit-h { font-size: clamp(3.2rem, 9vw, 7rem); }
+  .kit-intro { max-width: 30rem; font-size: 1rem; line-height: 1.65; color: rgba(10,9,7,.78); }
+  .kgrid { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
+  .kcard { background: #fff; border: 1px solid rgba(10,9,7,.1); padding: 1.4rem; }
+  .kh { font-size: .66rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-ink); font-weight: 700; margin-bottom: 1rem; }
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .75rem; }
+  .sw i { display: grid; place-items: center; height: 72px; border: 1px solid rgba(10,9,7,.08); font-style: normal; font-weight: 700; font-size: .8rem; }
+  .sw .ratio { background: #0A0907; color: #F4EEE3; }
+  .sw b { display: block; font-size: .85rem; margin-top: .5rem; }
+  .sw span { display: block; font: .66rem/1.4 var(--font-mono); color: rgba(10,9,7,.68); }
+  .logos { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .logos > div { height: 96px; display: flex; align-items: center; justify-content: center; gap: .7rem; }
+  .lg-dark { background: #0A0907; color: #F4EEE3; font-family: var(--font-serif); letter-spacing: .5em; font-size: 1.05rem; }
+  .lg-light { border: 1px solid rgba(10,9,7,.12); }
+  .mono-m { font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 800; font-size: 2.6rem; line-height: 1; }
+  .kit .gem { background: linear-gradient(135deg, #5cc9a4, #1E7A5E 45%, #0F3D2F); box-shadow: 0 0 0 1px #C9A55B; }
+  .tspec { display: grid; grid-template-columns: 84px 1fr; gap: 1rem; align-items: center; padding: .8rem 0; border-bottom: 1px solid rgba(10,9,7,.08); }
+  .tspec:last-child { border: 0; }
+  .aa { font-size: 3.4rem; line-height: 1; }
+  .aa.display { font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 800; }
+  .aa.accent { font-family: var(--font-serif); font-style: italic; font-weight: 300; color: var(--gold-ink); }
+  .aa.body { font-family: var(--font-sans); }
+  .tspec div b { display: block; font-size: .9rem; }
+  .tspec div span { font-size: .78rem; color: rgba(10,9,7,.68); }
+  .comps { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+  .c-btn { padding: .7rem 1rem; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 700; }
+  .c-btn.gold { background: linear-gradient(100deg, #8A6A2E, #F1D597 45%, #C9A55B); color: #0A0907; }
+  .c-btn.line { box-shadow: inset 0 0 0 1px #0A0907; }
+  .c-slot { border: 1px solid rgba(10,9,7,.3); padding: .5rem .9rem; font-size: .85rem; }
+  .c-slot.on { background: linear-gradient(100deg, #8A6A2E, #F1D597 50%, #C9A55B); border-color: transparent; font-weight: 700; }
+  .c-tag { font: .62rem var(--font-mono); padding: .2rem .35rem; border: 1px solid #1E7A5E; color: #155a45; background: rgba(30,122,94,.1); }
+  .c-live { font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: #9a3d12; display: inline-flex; gap: .4rem; align-items: center; }
+  .c-live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #E2622B; }
+  .themes { display: grid; gap: 1rem; }
+  .th { background: #fff; border: 1px solid rgba(10,9,7,.12); }
+  .mini { position: relative; height: 180px; overflow: hidden; padding: 1rem; display: flex; align-items: flex-end; }
+  .mini :global(.mini-bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .mini-night::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,9,7,.15), #0A0907); }
+  .mini-h { position: relative; z-index: 1; font-size: 1.7rem; line-height: .95; }
+  .mini-night .mini-h { font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 800; text-transform: uppercase; color: #F4EEE3; font-size: 1.5rem; }
+  .mini-night .mini-h .it { color: #F1D597; }
+  .mini-emerald { background: repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 2px, transparent 2px 30px, rgba(0,0,0,.14) 30px 54px, transparent 54px 80px), linear-gradient(#0f4a3a, #0b3a2e); }
+  .mini-emerald .mini-h { font-family: var(--font-serif); font-weight: 300; color: #F4EEE3; }
+  .mini-emerald .mini-h .it { color: #D4B46E; }
+  .mini-riviera { background: radial-gradient(60% 80% at 80% 20%, #f3c9a2, transparent), #F6EFE4; }
+  .mini-riviera .mini-h { font-family: "Archivo", sans-serif; font-weight: 600; letter-spacing: -.03em; color: #2E2119; }
+  .mini-riviera .mini-h .it { color: #9A4724; }
+  .meta { padding: 1rem 1.1rem 1.2rem; }
+  .meta b { font-size: .95rem; }
+  .meta p { font-size: .8rem; color: rgba(10,9,7,.68); margin-top: .2rem; }
+  .chips { display: flex; gap: .3rem; margin-top: .7rem; }
+  .chips i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); }
+  .try { margin-top: .8rem; background: none; border: 0; padding: .4rem 0; min-height: 40px; color: var(--ink); font: 500 .75rem var(--font-sans); letter-spacing: .08em; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #C9A55B; cursor: pointer; }
+  .kit-foot { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; margin-top: 2.5rem; }
+  .kit-foot :global(.chip) { color: var(--ink); border-color: rgba(10,9,7,.2); }
+  .kit-foot :global(input:checked + .chip) { border-color: var(--ink); background: rgba(201,165,91,.2); }
+  .kit-link { color: var(--ink); font-weight: 500; text-underline-offset: 4px; text-decoration-color: #C9A55B; }
+  .ctable-wrap { overflow-x: auto; background: #fff; border: 1px solid rgba(10,9,7,.1); }
+  .ctable { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 640px; }
+  .ctable th, .ctable td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid rgba(10,9,7,.08); }
+  .ctable thead th { font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(10,9,7,.68); font-weight: 500; }
+  .cdot { display: inline-grid; place-items: center; width: 30px; height: 22px; font-size: .7rem; font-weight: 700; margin-right: .35rem; border: 1px solid rgba(0,0,0,.1); }
+  .voice { display: grid; gap: .8rem; font-size: .9rem; color: rgba(10,9,7,.8); }
+  .voice b { color: var(--ink); }
+  @media (min-width: 48rem) { .themes { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 64rem) { .kit-head { grid-template-columns: 1fr auto; } .kgrid { grid-template-columns: 1.2fr 1fr; } }
+</style>

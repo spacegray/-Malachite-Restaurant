@@ -1,0 +1,205 @@
+---
+// DEMO host stand: shows how reservations could be tracked. Unlinked from the main nav and not indexed.
+import Base from '../layouts/Base.astro';
+---
+<Base title="Host stand (demo) · Malachite" description="Demo host view for the Malachite concept: sample bookings plus bookings made in this browser." noindex>
+  <section class="host sec" aria-labelledby="host-title">
+    <div class="host-top">
+      <div>
+        <p class="num">Host stand · demo · sample data</p>
+        <h1 id="host-title" class="disp sec-h">Tonight's <span class="it goldtext">book.</span></h1>
+        <p class="muted mt-4 max-w-2xl">This page mixes seeded <b>sample</b> bookings with the ones you made in this browser. Status changes, export and reset all happen on this device only. Nothing leaves it.</p>
+      </div>
+      <div class="controls">
+        <div class="daynav" role="group" aria-label="Choose day">
+          <button type="button" class="nav-b" data-day="-1" aria-label="Previous day">‹</button>
+          <p class="day-label" aria-live="polite" data-day-label>—</p>
+          <button type="button" class="nav-b" data-day="1" aria-label="Next day">›</button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="btn btn-line btn-sm" data-today>Today</button>
+          <button type="button" class="btn btn-line btn-sm" data-export>Export CSV</button>
+          <button type="button" class="btn btn-line btn-sm" data-reset>Reset demo</button>
+          <button type="button" class="btn btn-gold btn-sm" data-reserve>New booking</button>
+        </div>
+      </div>
+    </div>
+
+    <dl class="kpis" data-kpis></dl>
+
+    <figure class="chart">
+      <figcaption class="eyebrow">Covers by time (booked + seated)</figcaption>
+      <div class="bars" data-bars role="img"></div>
+    </figure>
+
+    <div class="table-wrap">
+      <table class="rs">
+        <caption class="sr-only">Reservations for the selected day</caption>
+        <thead><tr><th scope="col">Time</th><th scope="col">Guest</th><th scope="col">Party</th><th scope="col">Seating</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead>
+        <tbody data-rows></tbody>
+      </table>
+    </div>
+    <p class="muted text-sm mt-6" data-empty hidden>Closed on this day. Try another date.</p>
+
+    <aside class="plan">
+      <h2 class="eyebrow mb-4">How this works, now and later</h2>
+      <div class="plan-grid">
+        <div>
+          <h3>In this demo</h3>
+          <ol>
+            <li><b>Availability</b> comes from the opening hours in <code>site.ts</code> plus seeded "booked" slots per date, so it is consistent on every visit.</li>
+            <li><b>Bookings</b> are saved in <code>localStorage</code>: reference, date, time, party and seating. The email is never stored.</li>
+            <li><b>Guests</b> can view and cancel under "My bookings", and download a real .ics file.</li>
+            <li><b>Hosts</b> see covers by time, change statuses, export a CSV and reset, all on this page.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>For a real restaurant</h3>
+          <ul>
+            <li><b>Path A, a booking platform:</b> OpenTable, Resy, Tock or SevenRooms through their widget or API. They handle tables, reminders, no-shows and Reserve with Google.</li>
+            <li><b>Path B, custom:</b> Astro server routes and Postgres (Supabase or Neon), email confirmations (Resend), SMS reminders (Twilio), a staff login for this page, and deposits for large parties (Stripe).</li>
+            <li><b>Measure:</b> bookings by day and source, covers per shift, no-show and cancellation rates, and private-dining conversion.</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </section>
+</Base>
+
+<style>
+  .host { background: var(--bg); }
+  .host-top { display: grid; gap: 2rem; align-items: end; }
+  .controls { display: grid; gap: 1rem; justify-items: start; }
+  .daynav { display: flex; align-items: center; gap: .5rem; }
+  .nav-b { width: 44px; height: 44px; border: 1px solid var(--line); background: none; color: var(--accent); font-size: 1.3rem; cursor: pointer; }
+  .day-label { min-width: 12rem; text-align: center; font-family: var(--font-display); font-stretch: calc(var(--display-stretch) - 12%); text-transform: var(--display-case); font-weight: 700; }
+  .kpis { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--line); margin-top: 2.5rem; }
+  .kpis :global(div) { padding: 1.1rem 1.3rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .kpis :global(dd) { font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 800; font-size: 2rem; line-height: 1; order: -1; }
+  .kpis :global(dt) { font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: .4rem; }
+  .kpis :global(div) { display: flex; flex-direction: column; }
+  .kpis :global(.mine dd) { color: var(--accent-hi); }
+  .kpis :global(.ns dd) { color: var(--hot-2); }
+  .chart { margin: 2rem 0 0; }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 120px; margin-top: 1rem; border-bottom: 1px solid var(--line); }
+  .bars :global(.bar) { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+  .bars :global(.bar i) { display: block; width: 100%; background: linear-gradient(180deg, var(--accent-hi), var(--accent-lo)); min-height: 2px; }
+  .bars :global(.bar.late i) { background: linear-gradient(180deg, var(--hot-2), color-mix(in srgb, var(--hot) 60%, black)); }
+  .bars :global(.bar span) { font: .58rem var(--font-mono); color: var(--muted); margin-top: .35rem; transform: translateY(100%); height: 0; white-space: nowrap; }
+  .table-wrap { overflow-x: auto; margin-top: 2.5rem; border: 1px solid var(--line); }
+  .rs { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 640px; }
+  .rs th { font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); text-align: left; padding: .8rem 1rem; font-weight: 500; border-bottom: 1px solid var(--line); }
+  .rs :global(td) { padding: .7rem 1rem; border-bottom: 1px solid color-mix(in srgb, var(--text) 7%, transparent); }
+  .rs :global(tr.mine td) { color: var(--accent-hi); }
+  .rs :global(select) { background: var(--panel); color: var(--text); border: 1px solid var(--line); padding: .35rem .5rem; min-height: 36px; font: inherit; font-size: .82rem; }
+  .rs :global(.src) { font: .7rem var(--font-mono); color: var(--muted); }
+  .plan { margin-top: 4rem; border-top: 1px solid var(--line); padding-top: 2.5rem; }
+  .plan-grid { display: grid; gap: 2.5rem; }
+  .plan h3 { font-family: var(--font-display); font-stretch: calc(var(--display-stretch) - 12%); text-transform: var(--display-case); font-weight: 700; margin-bottom: 1rem; }
+  .plan ol, .plan ul { display: grid; gap: .8rem; font-size: .92rem; color: var(--muted); }
+  .plan ol { list-style: decimal; padding-left: 1.2rem; }
+  .plan b { color: var(--text); }
+  .plan code { font-family: var(--font-mono); font-size: .8rem; }
+  @media (min-width: 48rem) { .kpis { grid-template-columns: repeat(4, 1fr); } .plan-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 64rem) { .host-top { grid-template-columns: 1fr auto; } .controls { justify-items: end; } }
+</style>
+
+<script>
+  import { formatTime } from '../data/site';
+  import { areaLabels, dateKey, parseKey, restaurantMinutes, restaurantToday, isOpenDay, slotTimes } from '../lib/availability';
+  import { listBookings, sampleBookings, setStatus, resetDemo, type Booking, type Status } from '../lib/bookings';
+
+  const today = restaurantToday();
+  let current = new Date(today);
+  const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+  const statuses: Status[] = ['booked', 'seated', 'no-show', 'cancelled'];
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  function rowsFor(key: string): Booking[] {
+    const mine = listBookings().filter((b) => b.date === key);
+    return [...sampleBookings(key, today, restaurantMinutes()), ...mine].sort((a, b) => a.time - b.time || a.area.localeCompare(b.area));
+  }
+
+  function render() {
+    const key = dateKey(current);
+    const label = current.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+    $('[data-day-label]').textContent = key === dateKey(today) ? `Today · ${label}` : label;
+    const open = isOpenDay(key);
+    const rows = open ? rowsFor(key) : [];
+    $('[data-empty]').hidden = open;
+
+    const live = rows.filter((r) => r.status === 'booked' || r.status === 'seated');
+    const covers = live.reduce((n, r) => n + r.party, 0);
+    const mine = rows.filter((r) => r.source === 'this-browser' && r.status !== 'cancelled').length;
+    const noShows = rows.filter((r) => r.status === 'no-show').length;
+    $('[data-kpis]').innerHTML = `
+      <div><dt>Covers</dt><dd>${covers}</dd></div>
+      <div><dt>Reservations</dt><dd>${live.length}</dd></div>
+      <div class="mine"><dt>Made in this browser</dt><dd>${mine}</dd></div>
+      <div class="ns"><dt>No-shows</dt><dd>${noShows}</dd></div>`;
+
+    const times = [...new Set(slotTimes(key).map((s) => s.time))];
+    const byTime = times.map((t) => ({ t, covers: live.filter((r) => r.time === t).reduce((n, r) => n + r.party, 0) }));
+    const max = Math.max(4, ...byTime.map((b) => b.covers));
+    const bars = $('[data-bars]');
+    bars.innerHTML = byTime
+      .map((b) => `<div class="bar ${b.t >= 22 * 60 + 30 ? 'late' : ''}"><i style="height:${(b.covers / max) * 100}%"></i><span>${formatTime(b.t).replace(/ (am|pm)/, '')}</span></div>`)
+      .join('');
+    bars.setAttribute('aria-label', byTime.length ? `Covers by time: ${byTime.map((b) => `${formatTime(b.t)} ${b.covers}`).join(', ')}` : 'Closed');
+
+    $('[data-rows]').innerHTML = rows
+      .map(
+        (r) => `<tr class="${r.source === 'this-browser' ? 'mine' : ''}">
+          <td>${formatTime(r.time)}</td>
+          <td>${esc(r.name)}${r.source === 'this-browser' ? ' (you)' : ''}</td>
+          <td>${r.party}</td>
+          <td>${areaLabels[r.area]}</td>
+          <td><label class="sr-only" for="st-${r.ref}">Status for ${esc(r.name)} at ${formatTime(r.time)}</label>
+            <select id="st-${r.ref}" data-ref="${r.ref}">${statuses.map((s) => `<option value="${s}" ${s === r.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+          <td class="src">${r.source === 'this-browser' ? 'This browser' : 'Sample'} · ${r.ref}</td>
+        </tr>`,
+      )
+      .join('');
+  }
+
+  $('[data-rows]').addEventListener('change', (e) => {
+    const sel = e.target as HTMLSelectElement;
+    setStatus(sel.dataset.ref!, sel.value as Status);
+    render();
+    document.getElementById(`st-${sel.dataset.ref}`)?.focus();
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-day]').forEach((b) =>
+    b.addEventListener('click', () => {
+      current.setDate(current.getDate() + Number(b.dataset.day));
+      render();
+    }),
+  );
+  $('[data-today]').addEventListener('click', () => {
+    current = new Date(today);
+    render();
+  });
+  $('[data-reset]').addEventListener('click', () => {
+    if (confirm('Reset the demo? This removes bookings and status changes saved in this browser.')) {
+      resetDemo();
+      document.dispatchEvent(new CustomEvent('malachite:bookings-changed'));
+      render();
+    }
+  });
+  $('[data-export]').addEventListener('click', () => {
+    const key = dateKey(current);
+    const rows = rowsFor(key);
+    const csv = [['ref', 'date', 'time', 'guest', 'party', 'seating', 'status', 'source'].join(',')]
+      .concat(rows.map((r) => [r.ref, r.date, formatTime(r.time), `"${r.name.replace(/"/g, '""')}"`, r.party, areaLabels[r.area], r.status, r.source].join(',')))
+      .join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = `malachite-host-${key}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  document.addEventListener('malachite:bookings-changed', render);
+  // Open on the date of your most recent booking if you have one, otherwise today.
+  const latest = listBookings().filter((b) => parseKey(b.date) >= today)[0];
+  if (latest) current = parseKey(latest.date);
+  render();
+</script>

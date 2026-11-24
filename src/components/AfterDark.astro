@@ -1,0 +1,75 @@
+---
+import { Picture } from 'astro:assets';
+import { events } from '../data/events';
+import groupFocus from '../assets/photos/group-focus.jpg';
+import couple from '../assets/photos/couple-flutes.jpg';
+import hands from '../assets/photos/hands-cheers.jpg';
+import bar from '../assets/photos/bar-crystal.jpg';
+
+const tiles = [
+  { src: groupFocus, cls: 'tall big', cap: 'The lounge · Friday', alt: 'Four friends laughing over martinis, a coupe and champagne in a candlelit leather booth; two in focus, two softly blurred.' },
+  { src: couple, cls: 'tall', cap: 'Champagne by the glass', alt: 'A couple toasting with champagne flutes, faces softly out of focus behind the glasses.' },
+  { src: hands, cls: '', cap: 'Ember old fashioned', alt: 'Two hands clinking cut-crystal glasses of amber cocktails over a black bar.' },
+  { src: bar, cls: '', cap: 'The crystal bar', alt: 'A black stone bar with gold stools, backlit bottle shelves, a glowing quartz crystal and a brass ring chandelier, framed by palm leaves.' },
+];
+const actionLabel = { reserve: 'Reserve', 'walk-in': 'Walk in', free: 'Free' };
+---
+<section class="dark sec" id="after-dark" aria-labelledby="dark-title">
+  <div class="dark-head">
+    <div class="reveal">
+      <p class="num">N° 04 · After dark</p>
+      <h2 id="dark-title" class="disp dark-h">After<br /><span class="outline-text">dark</span><span class="neon" aria-hidden="true">late</span></h2>
+    </div>
+    <div class="nights reveal">
+      <h3 class="eyebrow">Nights <span class="muted">(sample dates)</span></h3>
+      <ul role="list">
+        {events.map((e) => (
+          <li>
+            <span class="when mono">{e.when}</span>
+            <span class="what"><b>{e.title}</b><span class="muted">{e.description}</span></span>
+            {e.action === 'reserve' && e.date ? (
+              <button type="button" class="act" data-reserve data-date={e.date} aria-label={`Reserve for ${e.title}`}>{e.soldOut ? 'Waitlist' : 'Reserve'} →</button>
+            ) : (
+              <span class="act static">{actionLabel[e.action]}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="bento">
+    {tiles.map((t) => (
+      <figure class:list={['photo gf reveal', t.cls]}>
+        <Picture src={t.src} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 64rem) 36vw, 92vw" alt={t.alt} loading="lazy" />
+        <figcaption class="cap">{t.cap}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<style>
+  .dark { background: var(--bg); }
+  .dark-head { display: grid; gap: 2.5rem; align-items: end; }
+  .dark-h { font-size: clamp(3.6rem, 12vw, 10rem); line-height: .82; }
+  .neon { font-size: .5em; margin-left: .2em; vertical-align: top; }
+  .nights ul { margin-top: .5rem; }
+  .nights li { display: grid; grid-template-columns: 6.2rem 1fr auto; gap: 1rem; align-items: center; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+  .when { font-size: .68rem; color: var(--accent); text-transform: uppercase; }
+  html[data-theme="riviera"] .when { color: var(--accent-lo); }
+  .what { display: grid; }
+  .what b { font-family: var(--font-display); font-stretch: calc(var(--display-stretch) - 12%); text-transform: var(--display-case); font-weight: 700; font-size: .92rem; }
+  .what span { font-size: .8rem; }
+  .act { font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--hot-2); font-weight: 500; }
+  html[data-theme="riviera"] .act { color: var(--accent-lo); }
+  button.act { background: none; border: 1px solid color-mix(in srgb, var(--hot-2) 50%, transparent); min-height: 40px; padding: 0 .8rem; cursor: pointer; }
+  button.act:hover { border-color: var(--hot-2); }
+  .bento { display: grid; gap: .9rem; margin-top: 3rem; }
+  .bento .photo { margin: 0; aspect-ratio: 4 / 3; }
+  .bento .tall { aspect-ratio: 3 / 4; }
+  @media (min-width: 48rem) {
+    .bento { grid-template-columns: 1.25fr .8fr .95fr; grid-template-rows: repeat(2, minmax(220px, 300px)); }
+    .bento .photo { aspect-ratio: auto; }
+    .bento .tall { grid-row: 1 / 3; }
+  }
+  @media (min-width: 64rem) { .dark-head { grid-template-columns: 1fr minmax(320px, 27rem); } }
+</style>

@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import BrandKit from '../components/BrandKit.astro';
+---
+<Base title="Brand kit · Malachite (concept demo)" description="The brand system behind the Malachite concept demo: colour, type, logo, components and three themes, designed by Ayla Basha.">
+  <div class="back"><a href="/">← Back to Malachite</a></div>
+  <BrandKit full headingLevel="h1" />
+</Base>
+
+<style>
+  .back { padding: 1.5rem var(--gutter) 0; background: #F4EEE3; }
+  .back a { color: #0A0907; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; text-underline-offset: 4px; }
+</style>

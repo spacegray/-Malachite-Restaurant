@@ -1,0 +1,79 @@
+---
+import { Picture } from 'astro:assets';
+import group from '../assets/photos/group-booth.jpg';
+import { site } from '../data/site';
+const { min, max, name } = site.privateRoom;
+---
+<section class="private" id="private" aria-labelledby="private-title">
+  <div class="private-bg" aria-hidden="true">
+    <Picture src={group} formats={['avif', 'webp']} widths={[768, 1280, 2048]} sizes="100vw" alt="" loading="lazy" />
+  </div>
+  <div class="private-shade" aria-hidden="true"></div>
+  <div class="box reveal">
+    <p class="num">N° 06 · Private dining</p>
+    <h2 id="private-title" class="disp sec-h">The <span class="it goldtext">vault</span> room</h2>
+    <p class="muted mt-4 mb-6">{name} seats {min}–{max} for birthdays, rehearsal dinners and launches, with set menus from the fire and a private bar.</p>
+
+    <form class="grid gap-4 sm:grid-cols-2" novalidate data-inquiry>
+      <div class="field"><label for="pd-name">Name</label><input id="pd-name" name="name" autocomplete="name" required aria-describedby="pd-name-err" /><p class="err" id="pd-name-err"></p></div>
+      <div class="field"><label for="pd-email">Email</label><input id="pd-email" name="email" type="email" autocomplete="email" required aria-describedby="pd-email-err" /><p class="err" id="pd-email-err"></p></div>
+      <div class="field"><label for="pd-guests">Guests ({min}–{max})</label><input id="pd-guests" name="guests" type="number" inputmode="numeric" min={min} max={max} required aria-describedby="pd-guests-err" /><p class="err" id="pd-guests-err"></p></div>
+      <div class="field"><label for="pd-date">Preferred date</label><input id="pd-date" name="date" type="date" required aria-describedby="pd-date-err" /><p class="err" id="pd-date-err"></p></div>
+      <div class="field sm:col-span-2"><label for="pd-occasion">Occasion</label>
+        <select id="pd-occasion" name="occasion"><option>Birthday</option><option>Rehearsal dinner</option><option>Company dinner</option><option>Launch or party</option><option>Other</option></select>
+      </div>
+      <div class="field sm:col-span-2"><label for="pd-notes">Anything we should know? (optional)</label><textarea id="pd-notes" name="notes" rows="3"></textarea></div>
+      <div class="sm:col-span-2 flex flex-wrap items-center gap-4">
+        <button type="submit" class="btn btn-gold">Send inquiry (demo)</button>
+        <p class="text-xs muted">Demo: nothing is sent.</p>
+      </div>
+      <p class="success sm:col-span-2" role="status" data-inquiry-status></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .private { position: relative; isolation: isolate; padding: clamp(4.5rem, 9vw, 7rem) var(--gutter); min-height: 640px; display: flex; justify-content: flex-end; align-items: center; }
+  .private-bg { position: absolute; inset: 0; z-index: -2; }
+  .private-bg :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 30% 30%; }
+  .private-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(var(--photo-shade), .55), rgba(var(--photo-shade), .94) 45%); }
+  .box { width: 100%; max-width: 34rem; }
+  .success { color: var(--accent-hi); font-size: .95rem; min-height: 1.2em; }
+  html[data-theme="riviera"] .success { color: var(--accent-lo); }
+  @media (min-width: 64rem) {
+    .private-shade { background: linear-gradient(90deg, rgba(var(--photo-shade), .1) 25%, rgba(var(--photo-shade), .93) 58%); }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-inquiry]')!;
+  const status = document.querySelector<HTMLElement>('[data-inquiry-status]')!;
+  const dateInput = form.elements.namedItem('date') as HTMLInputElement;
+  dateInput.min = new Date().toISOString().slice(0, 10);
+  const check = (el: HTMLInputElement, msg: string) => {
+    form.querySelector(`#${el.id}-err`)!.textContent = msg;
+    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    return !msg;
+  };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    status.textContent = '';
+    const f = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    const g = Number(f('guests').value);
+    const min = Number(f('guests').min);
+    const max = Number(f('guests').max);
+    const results = [
+      check(f('name'), f('name').value.trim().length < 2 ? 'Please enter your name.' : ''),
+      check(f('email'), /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f('email').value.trim()) ? '' : 'Please enter a valid email, like name@example.com.'),
+      check(f('guests'), g >= min && g <= max ? '' : `The room seats ${min} to ${max} guests.`),
+      check(f('date'), f('date').value && f('date').value >= dateInput.min ? '' : 'Please choose a date from today on.'),
+    ];
+    const firstBad = ['name', 'email', 'guests', 'date'][results.indexOf(false)];
+    if (firstBad) {
+      f(firstBad).focus();
+      return;
+    }
+    status.textContent = `Thank you, ${f('name').value.trim().split(' ')[0]}. In a real site, the events team would reply within a day. This is a demo, so nothing was sent.`;
+    form.reset();
+  });
+</script>

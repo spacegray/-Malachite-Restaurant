@@ -1,0 +1,44 @@
+---
+import { themes } from '../data/themes';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<fieldset class:list={['theme-switch', compact && 'compact']} data-theme-switch>
+  <legend class="sr-only">Site theme</legend>
+  {themes.map((t) => (
+    <label>
+      <input type="radio" name={compact ? 'theme-footer' : 'theme-main'} value={t.id} checked={t.id === 'night'} />
+      <span class="chip">
+        <span class="dots" aria-hidden="true">{t.swatches.slice(0, 3).map((s) => <i style={`background:${s.gradient ?? s.hex}`}></i>)}</span>
+        {t.name}
+      </span>
+    </label>
+  ))}
+</fieldset>
+
+<style>
+  .theme-switch { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .theme-switch label { cursor: pointer; }
+  .theme-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chip { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: .5rem .9rem; border: 1px solid var(--line); font-size: .78rem; color: var(--text); transition: border-color .2s, background .2s; }
+  .dots { display: inline-flex; }
+  .dots i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(127,127,127,.35); margin-left: -4px; }
+  .dots i:first-child { margin-left: 0; }
+  input:checked + .chip { border-color: var(--accent-hi); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  input:focus-visible + .chip { outline: 2px solid var(--accent-hi); outline-offset: 2px; }
+  .compact .chip { font-size: .72rem; }
+</style>
+
+<script>
+  const apply = (id: string) => {
+    document.documentElement.dataset.theme = id;
+    try { localStorage.setItem('malachite.theme', id); } catch {}
+    document.querySelectorAll<HTMLInputElement>('[data-theme-switch] input').forEach((i) => (i.checked = i.value === id));
+  };
+  const current = document.documentElement.dataset.theme || 'night';
+  document.querySelectorAll<HTMLInputElement>('[data-theme-switch] input').forEach((input) => {
+    input.checked = input.value === current;
+    input.addEventListener('change', () => input.checked && apply(input.value));
+  });
+  document.querySelectorAll<HTMLElement>('[data-apply-theme]').forEach((b) => b.addEventListener('click', () => apply(b.dataset.applyTheme!)));
+</script>

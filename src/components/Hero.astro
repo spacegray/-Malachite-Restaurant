@@ -1,0 +1,124 @@
+---
+import { Picture } from 'astro:assets';
+import vault from '../assets/photos/vault-room.jpg';
+const ticker = [
+  ['disp', 'Whole fish over oak'],
+  ['it', 'late kitchen Fri–Sat'],
+  ['disp', 'Hearth bread at the bar'],
+  ['it', 'vinyl in the lounge'],
+  ['disp', 'The vault room'],
+  ['it', 'amaro after midnight'],
+];
+const sparks = [
+  [18, 22, 0], [34, 12, 1.4], [62, 18, 2.2], [78, 30, .6], [52, 40, 3], [88, 14, 1.9], [26, 46, 2.7],
+];
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg">
+    <Picture
+      src={vault}
+      formats={['avif', 'webp']}
+      widths={[640, 1024, 1440, 2048]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      alt="A barrel-vaulted dining room lined with glowing gold mosaic tile, a crystal chandelier, olive trees and a wood-fired oven at the far end."
+    />
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="sparks" aria-hidden="true">
+    {sparks.map(([x, y, d]) => <i style={`left:${x}%;top:${y}%;animation-delay:${d}s`}></i>)}
+  </div>
+
+  <div class="hero-inner">
+    <aside class="rescard" aria-label="Tonight">
+      <p class="eyebrow" data-tonight-day>Tonight</p>
+      <dl>
+        <div><dt>Kitchen</dt><dd data-tonight-kitchen>5 pm – 10 pm</dd></div>
+        <div><dt>Bar</dt><dd data-tonight-bar>till 11 pm</dd></div>
+        <div><dt>Next table</dt><dd class="hi" data-tonight-next>See times</dd></div>
+      </dl>
+      <button type="button" class="btn btn-gold w-full" data-reserve data-tonight-btn>Reserve a table</button>
+    </aside>
+    <div class="hero-copy">
+      <p class="eyebrow">Wood-fired kitchen · Cocktail bar · Little Italy, San Diego</p>
+      <h1 id="hero-title" class="disp">Coastal fire,<br /><span class="it goldtext">slow</span> table.</h1>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-label="Highlights">
+  {[0, 1].map((n) => (
+    <div class="ticker-track" aria-hidden={n === 1 ? 'true' : undefined}>
+      {ticker.map(([cls, text]) => <><span class={cls}>{text}</span><i aria-hidden="true"></i></>)}
+    </div>
+  ))}
+</div>
+
+<style>
+  .hero { position: relative; min-height: min(100svh, 900px); margin-top: calc(-1 * var(--nav-h, 70px)); display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
+  .hero-bg { position: absolute; inset: 0; z-index: -2; }
+  .hero-bg :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; animation: settle 2.6s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes settle { from { transform: scale(1.08); } }
+  @supports (animation-timeline: view()) {
+    .hero-bg :global(picture) { display: block; height: 100%; animation: push linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    @keyframes push { to { transform: scale(1.12) translateY(4%); } }
+  }
+  .hero-shade { position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(var(--photo-shade), .78) 0, rgba(var(--photo-shade), .05) 24%, rgba(var(--photo-shade), .12) 48%, rgba(var(--photo-shade), .9) 82%, var(--bg)); }
+  .sparks i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff3d6; box-shadow: 0 0 8px 2px rgba(241,213,151,.9); opacity: 0; animation: twinkle 4.5s ease-in-out infinite; }
+  @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.6); } 50% { opacity: .9; transform: scale(1); } }
+  .hero-inner { position: relative; width: 100%; padding: calc(var(--nav-h, 70px) + 2rem) clamp(1.25rem, 4vw, 3.5rem) clamp(3rem, 7vw, 5rem); display: grid; gap: 2rem; }
+  .hero-copy .eyebrow { margin-bottom: 1.25rem; }
+  h1 { font-size: clamp(3rem, 8.2vw, 8.6rem); }
+  h1 .it { font-size: 1.12em; line-height: .8; }
+  .rescard { order: 2; border: 1px solid color-mix(in srgb, var(--accent-hi) 55%, transparent); background: color-mix(in srgb, var(--bg) 58%, transparent); backdrop-filter: blur(12px); padding: 1.25rem; max-width: 340px; }
+  .rescard dl { margin: .5rem 0 1rem; }
+  .rescard dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent); font-size: .9rem; }
+  .rescard dl div:last-child { border: 0; }
+  .rescard dt { font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); padding-top: .2rem; }
+  .rescard .hi { color: var(--accent-hi); }
+  html[data-theme="riviera"] .rescard .hi { color: var(--accent); }
+  @media (max-width: 47.99rem) { .rescard { display: none; } }
+  @media (min-width: 64rem) {
+    .hero-inner { grid-template-columns: 1fr; position: static; }
+    .rescard { position: absolute; right: clamp(1.25rem, 4vw, 3.5rem); top: calc(var(--nav-h, 70px) + 3.5rem); width: 300px; }
+  }
+  @media (min-width: 48rem) and (max-width: 63.99rem) { .rescard { order: 0; } }
+</style>
+
+<script>
+  import { hours, formatTime, dayNames } from '../data/site';
+  import { dateKey, restaurantMinutes, restaurantToday, slotsFor, isOpenDay } from '../lib/availability';
+  import { takenKeys } from '../lib/bookings';
+
+  function fill() {
+    const today = restaurantToday();
+    const now = restaurantMinutes();
+    const set = (sel: string, text: string) => {
+      const el = document.querySelector<HTMLElement>(sel);
+      if (el) el.textContent = text;
+    };
+    const h = hours[today.getDay()];
+    const open = h && isOpenDay(dateKey(today));
+    set('[data-tonight-day]', open ? 'Tonight' : `Today · ${dayNames[today.getDay()]}`);
+    set('[data-tonight-kitchen]', open ? `${formatTime(h!.kitchen[0])} – ${formatTime(h!.kitchen[1])}` : 'Closed today');
+    set('[data-tonight-bar]', open ? `till ${formatTime(h!.bar)}` : '—');
+    // Next available table for two, within the next week.
+    const d = new Date(today);
+    for (let i = 0; i < 8; i++) {
+      const key = dateKey(d);
+      const slot = slotsFor(key, 2, takenKeys()).find((s) => s.available && s.area !== 'bar' && (i > 0 || s.time > now + 30));
+      if (slot) {
+        const day = i === 0 ? 'Tonight' : i === 1 ? 'Tomorrow' : d.toLocaleDateString('en-US', { weekday: 'short' });
+        set('[data-tonight-next]', `${day} ${formatTime(slot.time)} · 2`);
+        document.querySelector<HTMLElement>('[data-tonight-btn]')!.dataset.date = key;
+        return;
+      }
+      d.setDate(d.getDate() + 1);
+    }
+  }
+  fill();
+  document.addEventListener('malachite:bookings-changed', fill);
+</script>

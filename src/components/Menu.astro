@@ -1,0 +1,127 @@
+---
+import { Picture } from 'astro:assets';
+import { menu, tagLabels } from '../data/menu';
+import hearth from '../assets/photos/hearth-branzino.jpg';
+import cocktails from '../assets/photos/cocktails.jpg';
+import couple from '../assets/photos/couple-flutes.jpg';
+import crystal from '../assets/photos/crystal-cocktails.jpg';
+
+const photos = { 'hearth-branzino': hearth, cocktails, 'couple-flutes': couple, 'crystal-cocktails': crystal };
+const alts: Record<string, string> = {
+  'hearth-branzino': "A whole charred branzino on a black plate in front of the wood-fired oven.",
+  cocktails: 'An old fashioned, a gold sour in a coupe and a ruby spritz on a black marble bar with candlelight.',
+  'couple-flutes': 'Two hands toasting with champagne flutes at a candlelit table.',
+  'crystal-cocktails': 'An Old Fashioned in a cut-crystal rocks glass, a whiskey sour in a coupe and a dry martini on a black marble bar, in front of backlit quartz and citrine crystals, a brass candlestick and palm leaves.',
+};
+const price = (p: number | string | [number, number]) => (Array.isArray(p) ? `${p[0]} / ${p[1]}` : String(p));
+---
+<section class="menu sec" id="menu" aria-labelledby="menu-title">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="menu-head reveal">
+    <p class="num">N° 03 · The menu <span class="opacity-70">(sample menu)</span></p>
+    <h2 id="menu-title" class="sr-only">Menu</h2>
+    <div role="tablist" aria-label="Menu" class="tabs" data-tabs>
+      {menu.map((tab, i) => (
+        <button type="button" role="tab" id={`tab-${tab.id}`} aria-controls={`panel-${tab.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{tab.label}</button>
+      ))}
+    </div>
+  </div>
+
+  {menu.map((tab, i) => (
+    <div role="tabpanel" id={`panel-${tab.id}`} aria-labelledby={`tab-${tab.id}`} class="panel" data-panel data-first={i === 0 ? '' : undefined} tabindex="0">
+      <div>
+        <p class="disp panel-h" aria-hidden="true">{tab.headline[0]} <span class="it goldtext">{tab.headline[1]}</span></p>
+        {tab.intro && <p class="muted text-sm mb-4">{tab.intro}</p>}
+        <div class="cols">
+          {tab.sections.map((s) => (
+            <div class:list={['col', s.late && 'late']}>
+              <h3>{s.title}</h3>
+              {s.note && <p class="col-note">{s.note}</p>}
+              <ul role="list">
+                {s.items.map((item) => (
+                  <li class="item">
+                    <p class="t">
+                      <span class="name">
+                        {item.name}
+                        {item.tags?.map((t) => <abbr class="tag" title={tagLabels[t]}>{t}</abbr>)}
+                      </span>
+                      <span class="price"><span class="sr-only">Price: </span>{price(item.price)}</span>
+                    </p>
+                    {item.description && <p class="d">{item.description}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="photo gf menu-photo">
+        <Picture src={photos[tab.photo]} formats={['avif', 'webp']} widths={[480, 800]} sizes="(min-width: 64rem) 26vw, 92vw" alt={alts[tab.photo]} loading="lazy" />
+        <span class="cap" aria-hidden="true">{tab.photoCaption}</span>
+      </div>
+    </div>
+  ))}
+  <p class="legend-tags muted">V vegetarian · VG vegan · GF gluten-free · 0% zero proof. Sample dishes and prices; edit them in <code>src/data/menu.ts</code>.</p>
+</section>
+
+<style>
+  .menu { background: var(--panel); }
+  .menu > * { position: relative; z-index: 3; }
+  .tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); margin-bottom: 2.5rem; }
+  .tabs button { flex: none; min-height: 48px; padding: .8rem 1.3rem; background: none; border: 0; color: var(--muted); font: 500 .7rem/1 var(--font-sans); letter-spacing: .26em; text-transform: uppercase; cursor: pointer; }
+  .tabs button:hover { color: var(--text); }
+  .tabs button[aria-selected="true"] { color: var(--on-accent); background: linear-gradient(100deg, var(--accent-lo), var(--accent-hi) 50%, var(--accent)); }
+  .panel { display: grid; gap: 2.5rem; }
+  .panel:focus-visible { outline-offset: 8px; }
+  html.js .panel[hidden] { display: none; }
+  .panel-h { font-size: clamp(2.6rem, 6.4vw, 5.4rem); margin-bottom: 2rem; }
+  .cols { display: grid; gap: 2.25rem; }
+  .col h3 { font-size: .68rem; letter-spacing: .3em; text-transform: uppercase; color: var(--hot-2); font-weight: 500; margin-bottom: .4rem; }
+  html[data-theme="riviera"] .col h3 { color: var(--accent-lo); }
+  .col-note { font-size: .75rem; color: var(--muted); margin-bottom: .2rem; }
+  .col.late { border-left: 1px solid color-mix(in srgb, var(--hot) 45%, transparent); padding-left: 1.1rem; }
+  .item { padding: .85rem 0; border-bottom: 1px solid color-mix(in srgb, var(--text) 9%, transparent); }
+  .t { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; }
+  .name { font-family: var(--font-display); font-stretch: calc(var(--display-stretch) - 12%); text-transform: var(--display-case); font-weight: 700; font-size: .95rem; letter-spacing: .01em; }
+  html[data-theme="emerald"] .name { font-size: 1.2rem; font-weight: 400; }
+  .price { color: var(--accent-hi); font-size: .9rem; white-space: nowrap; }
+  html[data-theme="riviera"] .price { color: var(--accent); }
+  .d { font-size: .82rem; color: var(--muted); margin-top: .3rem; line-height: 1.45; }
+  abbr.tag { text-decoration: none; cursor: help; }
+  .menu-photo { aspect-ratio: 3 / 4; max-height: 620px; }
+  .legend-tags { font-size: .75rem; margin-top: 2.5rem; }
+  .legend-tags code { font-family: var(--font-mono); font-size: .72rem; }
+  @media (min-width: 48rem) { .cols { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+  @media (min-width: 64rem) { .panel { grid-template-columns: 1fr minmax(260px, 24rem); gap: 3.5rem; align-items: start; } }
+  @media (max-width: 63.99rem) { .menu-photo { aspect-ratio: 16 / 10; } }
+</style>
+
+<script>
+  const list = document.querySelector<HTMLElement>('[data-tabs]')!;
+  const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+  const select = (i: number, focus = false) => {
+    tabs.forEach((t, j) => {
+      t.setAttribute('aria-selected', String(i === j));
+      t.tabIndex = i === j ? 0 : -1;
+    });
+    panels.forEach((p, j) => (p.hidden = i !== j));
+    if (focus) {
+      tabs[i].focus();
+      // keep the active tab visible inside the horizontally scrolling tab row (never scroll the page)
+      const t = tabs[i];
+      if (t.offsetLeft < list.scrollLeft || t.offsetLeft + t.offsetWidth > list.scrollLeft + list.clientWidth) list.scrollTo({ left: t.offsetLeft - 16 });
+    }
+  };
+  select(0);
+  tabs.forEach((t, i) => t.addEventListener('click', () => select(i)));
+  list.addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
+    if (i < 0) return;
+    const map: Record<string, number> = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 };
+    if (e.key in map) {
+      e.preventDefault();
+      select(map[e.key], true);
+    }
+  });
+</script>

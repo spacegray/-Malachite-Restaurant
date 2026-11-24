@@ -1,0 +1,210 @@
+---
+// The DEMO reservation flow. Used twice: inline in the Reservations section, and inside the Reserve dialog.
+// Wide containers show date · time · details side by side; narrow ones (dialog, phones) show one step at a time.
+interface Props { id: string; variant?: 'inline' | 'dialog' }
+const { id, variant = 'inline' } = Astro.props;
+const p = id;
+---
+<div class="bw" data-booking data-variant={variant} data-step="1" data-view="book" id={p}>
+  <ol class="bw-steps" aria-label="Booking steps">
+    <li data-s="1">01 Date</li><li data-s="2">02 Time</li><li data-s="3">03 Details</li><li data-s="4">04 Confirmed</li>
+  </ol>
+  <p class="sr-only" aria-live="polite" data-announce></p>
+
+  <div class="bw-panels">
+    <!-- 1 · DATE -->
+    <section class="bw-panel p-date" aria-labelledby={`${p}-h1`}>
+      <h3 id={`${p}-h1`} class="bw-h" tabindex="-1">Pick a date</h3>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="field">
+          <label for={`${p}-party`}>Guests</label>
+          <select id={`${p}-party`} data-party>
+            {[1, 2, 3, 4, 5, 6].map((n) => <option value={n} selected={n === 2}>{n} {n === 1 ? 'guest' : 'guests'}</option>)}
+            <option value="7">7 or more</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for={`${p}-seating`}>Seating</label>
+          <select id={`${p}-seating`} data-seating>
+            <option value="any">Any</option>
+            <option value="dining">Dining room</option>
+            <option value="counter">Hearth counter</option>
+            <option value="bar">Bar (late)</option>
+          </select>
+        </div>
+      </div>
+      <p class="bw-private" hidden data-private-note>
+        For 7 or more guests, book <a href="/#private" data-close-dialog>the vault room</a>: private dining for 12–30, or we'll find you a long table.
+      </p>
+      <div class="cal-head">
+        <h4 class="disp cal-title" id={`${p}-month`} aria-live="polite">Month</h4>
+        <div class="flex gap-2">
+          <button type="button" class="cal-nav" data-prev aria-label="Previous month">←</button>
+          <button type="button" class="cal-nav" data-next aria-label="Next month">→</button>
+        </div>
+      </div>
+      <div data-cal><p class="muted text-sm">Loading the calendar…</p></div>
+      <p class="legend" aria-hidden="true"><span><i class="dot"></i>Open</span><span><i class="dot few"></i>Few left</span><span class="full">Full</span><span><b>✦</b> Event</span><span class="muted">Mon–Tue closed</span></p>
+      <p class="sr-only">Use the arrow keys to move between days, Page Up and Page Down to change month, and Enter to choose a date.</p>
+      <div class="bw-actions step-only">
+        <button type="button" class="btn btn-gold w-full" data-to="2" data-date-cta>Choose a date</button>
+      </div>
+    </section>
+
+    <!-- 2 · TIME -->
+    <section class="bw-panel p-time" aria-labelledby={`${p}-h2`}>
+      <p class="eyebrow" data-date-label>—</p>
+      <h3 id={`${p}-h2`} class="bw-h" tabindex="-1">Pick a time</h3>
+      <fieldset class="slots-wrap">
+        <legend class="sr-only">Available times</legend>
+        <div class="slots" data-slots></div>
+      </fieldset>
+      <p class="err" data-slot-err></p>
+      <p class="note">Times from 10:30 pm are bar seats. Slots are simulated for this demo and stay the same on every visit.</p>
+      <div class="bw-actions step-only">
+        <button type="button" class="btn btn-line" data-to="1">Back</button>
+        <button type="button" class="btn btn-gold" data-to="3">Continue</button>
+      </div>
+    </section>
+
+    <!-- 3 · DETAILS -->
+    <section class="bw-panel p-details" aria-labelledby={`${p}-h3`}>
+      <h3 id={`${p}-h3`} class="bw-h" tabindex="-1">Your details</h3>
+      <p class="summary" data-summary>Choose a date and time.</p>
+      <form class="grid gap-4" novalidate data-form>
+        <div class="field">
+          <label for={`${p}-name`}>Name</label>
+          <input id={`${p}-name`} name="name" autocomplete="name" required aria-describedby={`${p}-name-err`} />
+          <p class="err" id={`${p}-name-err`}></p>
+        </div>
+        <div class="field">
+          <label for={`${p}-email`}>Email</label>
+          <input id={`${p}-email`} name="email" type="email" autocomplete="email" required aria-describedby={`${p}-email-err ${p}-email-hint`} />
+          <p class="note" id={`${p}-email-hint`}>Checked for format only. It is never stored or sent.</p>
+          <p class="err" id={`${p}-email-err`}></p>
+        </div>
+        <div class="field">
+          <label for={`${p}-occasion`}>Occasion (optional)</label>
+          <select id={`${p}-occasion`} name="occasion">
+            <option value="">None</option><option>Birthday</option><option>Anniversary</option><option>Date night</option><option>Business</option><option>Celebration</option>
+          </select>
+        </div>
+        <div class="bw-actions">
+          <button type="button" class="btn btn-line step-only" data-to="2">Back</button>
+          <button type="submit" class="btn btn-gold">Confirm (demo)</button>
+        </div>
+        <p class="note">Demo: nothing is sent to a restaurant. The booking is saved in this browser only.</p>
+      </form>
+    </section>
+
+    <!-- 4 · CONFIRMED -->
+    <section class="bw-panel p-done" aria-labelledby={`${p}-h4`}>
+      <div class="ticket">
+        <p class="eyebrow">Your table · demo booking</p>
+        <h3 id={`${p}-h4`} class="disp ticket-h" tabindex="-1">See you<br /><span class="it goldtext">by the fire.</span></h3>
+        <dl data-ticket></dl>
+        <div class="flex flex-wrap gap-2 mt-5">
+          <button type="button" class="btn btn-gold btn-sm" data-ics>Add to calendar</button>
+          <button type="button" class="btn btn-line btn-sm" data-show-mine>My bookings</button>
+          <button type="button" class="btn btn-line btn-sm" data-again>Book another</button>
+        </div>
+        <p class="note mt-4"><b style="color:var(--hot-2)">Demo:</b> no booking was made and nothing was sent. "Add to calendar" downloads a real .ics file. "My bookings" lists bookings saved in this browser.</p>
+      </div>
+    </section>
+
+    <!-- MY BOOKINGS -->
+    <section class="bw-panel p-mine" aria-labelledby={`${p}-h5`}>
+      <h3 id={`${p}-h5`} class="bw-h" tabindex="-1">My bookings</h3>
+      <p class="note">Saved in this browser only. Clearing site data removes them.</p>
+      <ul class="mine" role="list" data-mine></ul>
+      <div class="bw-actions"><button type="button" class="btn btn-gold" data-back-book>Book a table</button></div>
+    </section>
+  </div>
+</div>
+
+<style is:global>
+  .bw { container-type: inline-size; color: var(--text); }
+  .bw-steps { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-bottom: 1.5rem; font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; color: color-mix(in srgb, var(--text) 45%, transparent); font-weight: 500; }
+  .bw-steps li.done { color: var(--text); }
+  .bw-steps li.done::after { content: ' ✓'; color: var(--accent); }
+  .bw-steps li[aria-current="step"] { color: var(--accent-hi); }
+  html[data-theme="riviera"] .bw-steps li[aria-current="step"] { color: var(--accent); }
+  .bw[data-view="mine"] .bw-steps { display: none; }
+  .bw-panels { display: grid; gap: 1.25rem; }
+  .bw-panel { display: none; border: 1px solid var(--line); padding: clamp(1rem, 3vw, 1.5rem); background: color-mix(in srgb, var(--bg) 55%, transparent); }
+  .bw-h { font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: var(--display-weight); text-transform: var(--display-case); letter-spacing: var(--display-track); font-size: 1.35rem; margin: .35rem 0 1rem; line-height: 1; }
+  .bw-h:focus { outline: none; }
+  /* one step at a time (narrow) */
+  .bw[data-view="book"][data-step="1"] .p-date,
+  .bw[data-view="book"][data-step="2"] .p-time,
+  .bw[data-view="book"][data-step="3"] .p-details,
+  .bw[data-view="book"][data-step="4"] .p-done,
+  .bw[data-view="mine"] .p-mine { display: block; }
+  /* wide: date · time · details side by side */
+  @container (min-width: 900px) {
+    .bw[data-view="book"] .bw-panels { grid-template-columns: 1.1fr 1fr .95fr; align-items: start; }
+    .bw[data-view="book"] .p-date, .bw[data-view="book"] .p-time, .bw[data-view="book"] .p-details { display: block; }
+    .bw[data-view="book"][data-step="4"] .p-details { display: none; }
+    .bw[data-view="book"][data-step="4"] .p-done { display: block; }
+    .bw .step-only { display: none !important; }
+  }
+  .bw-actions { display: flex; gap: .5rem; margin-top: 1.25rem; flex-wrap: wrap; }
+  .bw-actions .btn { flex: 1; }
+  .bw-private { margin-top: 1rem; padding: .9rem 1rem; border: 1px solid color-mix(in srgb, var(--hot-2) 50%, transparent); font-size: .9rem; }
+  .bw-private a { color: var(--accent-hi); }
+  html[data-theme="riviera"] .bw-private a { color: var(--accent); }
+  .cal-head { display: flex; justify-content: space-between; align-items: center; margin: 1.4rem 0 .8rem; }
+  .cal-title { font-size: 1.2rem; letter-spacing: 0; line-height: 1; }
+  .cal-nav { width: 44px; height: 44px; border: 1px solid var(--line); background: none; color: var(--accent); cursor: pointer; font-size: 1rem; }
+  .cal-nav:disabled { opacity: .3; cursor: default; }
+  .cal { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; margin: 0 -4px; width: calc(100% + 8px); }
+  .cal th { font-size: .6rem; letter-spacing: .16em; font-weight: 500; color: var(--muted); padding: .2rem 0 .4rem; }
+  .cal td { padding: 0; }
+  .day { position: relative; width: 100%; height: 46px; display: grid; place-items: center; background: none; color: var(--text); border: 1px solid color-mix(in srgb, var(--text) 9%, transparent); font: inherit; font-size: .95rem; cursor: pointer; }
+  .day::after { content: ''; position: absolute; bottom: 6px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--accent); }
+  .day.few::after { background: var(--hot-2); box-shadow: 0 0 6px var(--hot-2); }
+  .day.full { color: color-mix(in srgb, var(--text) 40%, transparent); text-decoration: line-through; cursor: not-allowed; }
+  .day.full::after, .day.closed::after, .day.past::after { display: none; }
+  .day.closed, .day.past { color: color-mix(in srgb, var(--text) 26%, transparent); border-color: transparent; cursor: not-allowed; }
+  .day.ev::before { content: '✦'; position: absolute; top: 2px; right: 5px; font-size: .55rem; color: var(--hot-2); }
+  .day:hover:not([aria-disabled="true"]) { border-color: var(--accent-hi); }
+  .day[aria-selected="true"], td[aria-selected="true"] .day { background: linear-gradient(135deg, var(--accent-lo), var(--accent-hi) 50%, var(--accent)); color: var(--on-accent); font-weight: 700; border-color: transparent; }
+  .day[aria-selected="true"]::after { background: var(--on-accent); box-shadow: none; }
+  .day.today { box-shadow: inset 0 0 0 1px var(--accent); }
+  .legend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .9rem; font-size: .72rem; color: var(--muted); }
+  .legend .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: .4rem; vertical-align: middle; }
+  .legend .dot.few { background: var(--hot-2); }
+  .legend .full { text-decoration: line-through; }
+  .legend b { color: var(--hot-2); font-weight: 400; }
+  .slots-wrap { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+  .slot { position: relative; }
+  .slot input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .slot span { display: block; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); padding: .6rem 0; text-align: center; font-size: .9rem; min-height: 48px; }
+  .slot small { display: block; font-size: .56rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+  .slot.bar span { border-color: color-mix(in srgb, var(--hot-2) 55%, transparent); color: var(--hot-2); }
+  .slot input:checked + span { background: linear-gradient(100deg, var(--accent-lo), var(--accent-hi) 50%, var(--accent)); color: var(--on-accent); font-weight: 700; border-color: transparent; }
+  .slot input:checked + span small { color: color-mix(in srgb, var(--on-accent) 70%, transparent); }
+  .slot input:disabled { cursor: not-allowed; }
+  .slot input:disabled + span { opacity: .3; text-decoration: line-through; }
+  .slot input:focus-visible + span { outline: 2px solid var(--accent-hi); outline-offset: 2px; }
+  .note { font-size: .76rem; color: var(--muted); line-height: 1.55; }
+  .summary { font-size: .95rem; margin-bottom: 1rem; color: var(--accent-hi); }
+  html[data-theme="riviera"] .summary { color: var(--accent); }
+  .ticket { border: 1px solid var(--accent-hi); padding: 1.4rem; background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 14%, transparent), transparent); }
+  .ticket-h { font-size: 1.9rem; margin: .7rem 0 0; }
+  .ticket-h .it { font-size: 2.2rem; }
+  .ticket-h:focus { outline: none; }
+  .ticket dl { display: grid; grid-template-columns: auto 1fr; gap: .55rem 1.1rem; margin-top: 1.1rem; font-size: .95rem; }
+  .ticket dt { font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); padding-top: .25rem; }
+  .ticket dd.ref { font-family: var(--font-mono); color: var(--accent-hi); }
+  .mine { display: grid; gap: .5rem; margin-top: 1rem; }
+  .mine li { display: flex; justify-content: space-between; gap: 1rem; align-items: center; border: 1px solid var(--line); padding: .8rem 1rem; }
+  .mine .st { font: .62rem var(--font-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent-hi); }
+  .mine .st.cancelled { color: var(--muted); }
+</style>
+
+<script>
+  import { initBookingWidgets } from '../lib/booking-widget';
+  initBookingWidgets();
+</script>
