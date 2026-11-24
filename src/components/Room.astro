@@ -3,9 +3,10 @@ import { Picture } from 'astro:assets';
 import crystal from '../assets/photos/crystal-cocktails.jpg';
 import hearth from '../assets/photos/hearth-branzino.jpg';
 const details = [
-  ['Gold-tile vault', 'Thousands of small tiles that catch the oven light.'],
-  ['One oak fire', 'Bread, fish and lamb all come off the same hearth.'],
-  ['The crystal bar', 'Backlit quartz and citrine over black stone, palms on either side.'],
+  ['Pinpoint ceiling', 'Starlight over curved walnut, chrome and burgundy leather.'],
+  ['The aging room', 'Cuts aged in-house behind glass, carved at the table.'],
+  ['Pasta by hand', 'Rolled every afternoon, finished with butter, uni or black truffle.'],
+  ['The crystal bar', 'Backlit quartz over black marble. Martinis stirred ice-cold.'],
 ];
 ---
 <section class="room sec" id="room" aria-labelledby="room-title">
@@ -15,8 +16,8 @@ const details = [
   </div>
   <div class="reveal">
     <p class="num">N° 01 · The room</p>
-    <h2 id="room-title" class="disp sec-h">A room built<br />around <span class="it goldtext">the fire.</span></h2>
-    <p class="lead muted">Gold tile that catches the oven light, palms against black stone, and a backlit crystal over the bar. Dinner comes off the oak, and the bar stays lit long after.</p>
+    <h2 id="room-title" class="disp sec-h">Dressed for<br /><span class="it goldtext">a long night.</span></h2>
+    <p class="lead muted">Chrome curves, burgundy booths and a ceiling of tiny stars over a black marble bar. Hand-rolled pasta and dry-aged cuts come off the same oak fire, the martinis arrive cold enough to fog the glass, and the room only gets better after ten.</p>
     <ul class="details" role="list">
       {details.map(([t, d]) => <li><b>{t}</b><span class="muted">{d}</span></li>)}
     </ul>
