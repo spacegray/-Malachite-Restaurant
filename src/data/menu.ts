@@ -5,6 +5,10 @@
 //   price: a number (shown as-is), a string like 'MP' (market price), or a pair for glass / bottle wines.
 //   tags:  any of 'V' (vegetarian), 'VG' (vegan), 'GF' (gluten-free), '0%' (zero proof).
 //   note:  optional small line shown under the section title.
+//   spot:  optional. Links a drink to its cutout in the spotlight photo (see src/data/spotlight.ts).
+//          Hovering, focusing or tapping the name dims the photo and lights up that drink.
+//   photos: optional on a tab. Two or more photo keys turn the tab photo into a slideshow;
+//          the first one is the photo the spotlight uses.
 
 export type Tag = 'V' | 'VG' | 'GF' | '0%';
 
@@ -13,7 +17,11 @@ export type MenuItem = {
   description?: string;
   price: number | string | [number, number];
   tags?: Tag[];
+  spot?: SpotKey;
 };
+
+export type PhotoKey = 'hearth-branzino' | 'cocktails' | 'couple-flutes' | 'crystal-cocktails' | 'lounge-cocktails';
+export type SpotKey = 'rose' | 'martini' | 'violet' | 'boulevardier';
 
 export type MenuSection = { title: string; note?: string; late?: boolean; items: MenuItem[] };
 
@@ -22,7 +30,8 @@ export type MenuTab = {
   label: string;
   headline: [string, string]; // [bold words, italic accent word]
   intro?: string;
-  photo: 'hearth-branzino' | 'cocktails' | 'couple-flutes' | 'crystal-cocktails';
+  photo: PhotoKey;
+  photos?: PhotoKey[];
   photoCaption: string;
   sections: MenuSection[];
 };
@@ -70,21 +79,24 @@ export const menu: MenuTab[] = [
     id: 'cocktails',
     label: 'Cocktails',
     headline: ["Tonight's", 'pour.'],
-    photo: 'cocktails',
-    photoCaption: 'Signatures · after 5 pm',
+    photo: 'lounge-cocktails',
+    photos: ['lounge-cocktails', 'cocktails', 'crystal-cocktails'],
+    photoCaption: 'The crystal bar',
     sections: [
       {
-        title: 'Signatures',
+        title: 'The crystal bar',
+        note: 'Hover or tap a drink to find it in the photo',
         items: [
-          { name: 'Malachite gimlet', description: 'Gin, green chartreuse, lime, basil', price: 17 },
-          { name: 'Ember old fashioned', description: 'Oak-smoked bourbon, demerara, orange', price: 18 },
-          { name: 'Saffron sour', description: 'Mezcal, saffron honey, lemon, egg white', price: 17 },
+          { name: 'Black rose sour', description: 'Gin, hibiscus, rose, lemon, egg white', price: 18, spot: 'rose' },
+          { name: 'Dirty olive martini', description: 'Gin or vodka, dry vermouth, olive brine, three olives', price: 19, spot: 'martini' },
+          { name: 'Violet highball', description: 'Gin, butterfly pea, lemon, mint, soda', price: 16, spot: 'violet' },
+          { name: 'Ember boulevardier', description: 'Bourbon, bitter red aperitivo, sweet vermouth, orange', price: 18, spot: 'boulevardier' },
         ],
       },
       {
         title: 'Classics, our way',
         items: [
-          { name: 'Gold leaf martini', description: 'Gin or vodka, dry vermouth, olive brine', price: 19 },
+          { name: 'Saffron sour', description: 'Mezcal, saffron honey, lemon, egg white', price: 17 },
           { name: 'Spritz rosso', description: 'Bitter red aperitivo, prosecco, blood orange', price: 15 },
           { name: 'Negroni bianco', description: 'Gin, bianco vermouth, gentian', price: 16 },
         ],

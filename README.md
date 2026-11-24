@@ -52,6 +52,15 @@ Everything in the menu tabs comes from `src/data/menu.ts`: tabs, then sections, 
 - **New tab:** add an object to `menu` with an `id`, `label`, `headline: ['Bold words', 'italic.']`, `photo` (one of the four keys listed in the type) and `sections`.
 - Run `npm run dev` and the page updates as you save.
 
+### Cocktail slideshow and drink spotlight
+
+The Cocktails tab shows a slideshow instead of one photo. In `menu.ts`, `photos: ['lounge-cocktails', 'cocktails', 'crystal-cocktails']` lists the slides, and the first slide is the spotlight photo.
+
+- The slides crossfade every 5 seconds. They pause while the pointer is on the photo, when the pause button is pressed, or for visitors who prefer reduced motion.
+- Drinks with `spot: 'rose' | 'martini' | 'violet' | 'boulevardier'` are linked to the photo. Hovering, focusing or tapping one dims the photo and fades that drink back in, with a gold name-and-price label. Tapping again or pressing Esc clears it.
+- The cutouts are hand-traced SVG shapes in `src/data/spotlight.ts`, in the photo's own pixel coordinates (1536 × 2048). If you swap the photo, retrace them.
+- On phones, the slideshow sits above the list and stays in view while you scroll the drinks.
+
 ## Edit hours, contact details and events
 
 - **Hours** are in `src/data/site.ts` → `hours`. There's one entry per weekday (Sunday first). Times are minutes after midnight, so `h(17)` is 5 pm and `h(25)` is 1 am the next morning. `null` means closed. The same data drives:

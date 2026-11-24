@@ -1,19 +1,34 @@
 ---
-import { Picture } from 'astro:assets';
-import { menu, tagLabels } from '../data/menu';
+import { Picture, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { menu, tagLabels, type PhotoKey } from '../data/menu';
+import { spots, spotPhoto } from '../data/spotlight';
 import hearth from '../assets/photos/hearth-branzino.jpg';
 import cocktails from '../assets/photos/cocktails.jpg';
 import couple from '../assets/photos/couple-flutes.jpg';
 import crystal from '../assets/photos/crystal-cocktails.jpg';
+import lounge from '../assets/photos/lounge-cocktails.jpg';
 
-const photos = { 'hearth-branzino': hearth, cocktails, 'couple-flutes': couple, 'crystal-cocktails': crystal };
-const alts: Record<string, string> = {
+const photos: Record<PhotoKey, ImageMetadata> = {
+  'hearth-branzino': hearth,
+  cocktails,
+  'couple-flutes': couple,
+  'crystal-cocktails': crystal,
+  'lounge-cocktails': lounge,
+};
+const alts: Record<PhotoKey, string> = {
   'hearth-branzino': "A whole charred branzino on a black plate in front of the wood-fired oven.",
   cocktails: 'An old fashioned, a gold sour in a coupe and a ruby spritz on a black marble bar with candlelight.',
   'couple-flutes': 'Two hands toasting with champagne flutes at a candlelit table.',
   'crystal-cocktails': 'An Old Fashioned in a cut-crystal rocks glass, a whiskey sour in a coupe and a dry martini on a black marble bar, in front of backlit quartz and citrine crystals, a brass candlestick and palm leaves.',
+  'lounge-cocktails': 'Four cocktails on black marble: a burgundy sour in a cut-crystal coupe with rose petals, a dirty martini with three green olives, a violet highball with mint and a wine-red drink over ice with an orange twist, in front of smoky quartz, black tourmaline and an amethyst geode under pinpoint lights.',
 };
 const price = (p: number | string | [number, number]) => (Array.isArray(p) ? `${p[0]} / ${p[1]}` : String(p));
+
+// The spotlight layer re-uses the first slideshow photo as an SVG image, cut out per drink.
+const spotSrc = (await getImage({ src: lounge, width: 1024, format: 'webp' })).src;
+const spotLabels: Record<string, string> = {};
+for (const tab of menu) for (const s of tab.sections) for (const item of s.items) if (item.spot) spotLabels[item.spot] = `${item.name} · ${price(item.price)}`;
 ---
 <section class="menu sec" id="menu" aria-labelledby="menu-title">
   <div class="grain" aria-hidden="true"></div>
@@ -39,10 +54,12 @@ const price = (p: number | string | [number, number]) => (Array.isArray(p) ? `${
               {s.note && <p class="col-note">{s.note}</p>}
               <ul role="list">
                 {s.items.map((item) => (
-                  <li class="item">
+                  <li class:list={['item', item.spot && 'spot-item']} data-spot={item.spot}>
                     <p class="t">
                       <span class="name">
-                        {item.name}
+                        {item.spot ? (
+                          <button type="button" class="spot-btn" data-spot-btn={item.spot} aria-pressed="false">{item.name}<span class="sr-only">, highlight in the photo</span></button>
+                        ) : item.name}
                         {item.tags?.map((t) => <abbr class="tag" title={tagLabels[t]}>{t}</abbr>)}
                       </span>
                       <span class="price"><span class="sr-only">Price: </span>{price(item.price)}</span>
@@ -55,10 +72,39 @@ const price = (p: number | string | [number, number]) => (Array.isArray(p) ? `${
           ))}
         </div>
       </div>
-      <div class="photo gf menu-photo">
-        <Picture src={photos[tab.photo]} formats={['avif', 'webp']} widths={[480, 800]} sizes="(min-width: 64rem) 26vw, 92vw" alt={alts[tab.photo]} loading="lazy" />
-        <span class="cap" aria-hidden="true">{tab.photoCaption}</span>
-      </div>
+
+      {tab.photos && tab.photos.length > 1 ? (
+        <div class="photo gf menu-photo carousel" data-carousel role="group" aria-roledescription="slideshow" aria-label={`${tab.label} photos`}>
+          {tab.photos.map((key, j) => (
+            <div class="slide" data-slide data-active={j === 0 ? '' : undefined} aria-hidden={j === 0 ? 'false' : 'true'}>
+              <Picture src={photos[key]} formats={['avif', 'webp']} widths={[480, 800, 1024]} sizes="(min-width: 64rem) 26vw, 92vw" alt={alts[key]} loading="lazy" />
+            </div>
+          ))}
+          <svg class="spot" viewBox={`0 0 ${spotPhoto.width} ${spotPhoto.height}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              {Object.entries(spots).map(([key, s]) => (
+                <clipPath id={`spot-${key}`}>{s.shapes.map((d) => <path d={d} />)}</clipPath>
+              ))}
+            </defs>
+            <rect class="spot-dim" width={spotPhoto.width} height={spotPhoto.height} />
+            {Object.keys(spots).map((key) => (
+              <image class="spot-cut" data-cut={key} data-href={spotSrc} width={spotPhoto.width} height={spotPhoto.height} clip-path={`url(#spot-${key})`} />
+            ))}
+          </svg>
+          <p class="spot-tag" data-spot-tag aria-hidden="true" data-labels={JSON.stringify(spotLabels)}></p>
+          <span class="car-dots" aria-hidden="true">{tab.photos.map((_, j) => <i class:list={[j === 0 && 'on']} data-dot></i>)}</span>
+          <button type="button" class="car-pause" data-pause aria-pressed="false" aria-label="Pause slideshow">
+            <svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" /><rect x="7.4" y="1.5" width="2.6" height="9" /></svg>
+            <svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5 L10.5 6 L3 10.5 Z" /></svg>
+          </button>
+          <span class="cap" aria-hidden="true">{tab.photoCaption}</span>
+        </div>
+      ) : (
+        <div class="photo gf menu-photo">
+          <Picture src={photos[tab.photo]} formats={['avif', 'webp']} widths={[480, 800]} sizes="(min-width: 64rem) 26vw, 92vw" alt={alts[tab.photo]} loading="lazy" />
+          <span class="cap" aria-hidden="true">{tab.photoCaption}</span>
+        </div>
+      )}
     </div>
   ))}
   <p class="legend-tags muted">V vegetarian · VG vegan · GF gluten-free · 0% zero proof. Sample dishes and prices; edit them in <code>src/data/menu.ts</code>.</p>
@@ -91,9 +137,47 @@ const price = (p: number | string | [number, number]) => (Array.isArray(p) ? `${
   .menu-photo { aspect-ratio: 3 / 4; max-height: 620px; }
   .legend-tags { font-size: .75rem; margin-top: 2.5rem; }
   .legend-tags code { font-family: var(--font-mono); font-size: .72rem; }
+
+  /* Drinks linked to the spotlight photo */
+  .spot-item { margin: 0 -.6rem; padding-inline: .6rem; transition: background-color .35s ease; }
+  .spot-btn { all: unset; cursor: pointer; display: inline-flex; align-items: baseline; gap: .55rem; min-height: 24px; }
+  .spot-btn::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--accent); transform: translateY(-1px); transition: background-color .3s, box-shadow .3s; }
+  .spot-btn:focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 4px; }
+  .spot-item[data-on] { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, transparent), transparent 85%); }
+  .spot-item[data-on] .spot-btn { color: var(--accent-hi); }
+  .spot-item[data-on] .spot-btn::before { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+  html[data-theme="riviera"] .spot-item[data-on] .spot-btn { color: var(--accent); }
+
+  /* Slideshow */
+  .carousel .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+  .carousel .slide[data-active] { opacity: 1; }
+  .carousel .slide :global(picture), .carousel .slide :global(img) { display: block; width: 100%; height: 100%; }
+  .carousel:hover :global(img) { transform: none; }
+  .spot { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+  .spot-dim { fill: #050403; opacity: 0; transition: opacity .5s ease; }
+  .carousel[data-spotting] .spot-dim { opacity: .74; }
+  .spot-cut { opacity: 0; transition: opacity .55s ease .08s; }
+  .spot-cut[data-on] { opacity: 1; }
+  .spot-tag { position: absolute; left: 44px; top: 14px; z-index: 6; margin: 0; padding: .42rem .6rem; background: var(--accent-hi); color: #17120a; font: 500 .62rem/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; opacity: 0; transform: translateY(-4px); transition: opacity .35s ease, transform .35s ease; }
+  .carousel[data-spotting] .spot-tag { opacity: 1; transform: none; }
+  .car-dots { position: absolute; right: 46px; bottom: 15px; z-index: 6; display: flex; gap: 6px; align-items: center; }
+  .car-dots i { width: 6px; height: 6px; border-radius: 3px; background: rgb(244 238 227 / .4); transition: width .4s ease, background-color .4s ease; }
+  .car-dots i.on { width: 18px; background: #F1D597; }
+  .car-pause { position: absolute; top: 6px; right: 6px; z-index: 6; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; cursor: pointer; color: #F4EEE3; }
+  .car-pause::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; border: 1px solid rgb(244 238 227 / .45); background: rgb(10 9 7 / .55); }
+  .car-pause svg { position: relative; width: 11px; height: 11px; fill: currentColor; }
+  .car-pause .i-play, .car-pause[aria-pressed="true"] .i-pause { display: none; }
+  .car-pause[aria-pressed="true"] .i-play { display: block; }
+  .car-pause:hover::before { border-color: #F1D597; }
+
   @media (min-width: 48rem) { .cols { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
   @media (min-width: 64rem) { .panel { grid-template-columns: 1fr minmax(260px, 24rem); gap: 3.5rem; align-items: start; } }
-  @media (max-width: 63.99rem) { .menu-photo { aspect-ratio: 16 / 10; } }
+  @media (max-width: 63.99rem) {
+    .menu-photo { aspect-ratio: 16 / 10; }
+    /* On phones and tablets the slideshow sits above the list and stays in view,
+       so tapping a drink lights it up where you can see it. */
+    .menu-photo.carousel { order: -1; position: sticky; top: calc(var(--nav-h) + .5rem); z-index: 4; aspect-ratio: 1 / 1; max-height: 44vh; box-shadow: 0 18px 30px -18px #000; }
+  }
 </style>
 
 <script>
@@ -123,5 +207,111 @@ const price = (p: number | string | [number, number]) => (Array.isArray(p) ? `${
       e.preventDefault();
       select(map[e.key], true);
     }
+  });
+
+  // Slideshow + drink spotlight
+  const INTERVAL = 5000;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((car) => {
+    const panel = car.closest<HTMLElement>('[data-panel]')!;
+    const slides = [...car.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...car.querySelectorAll<HTMLElement>('[data-dot]')];
+    const cuts = [...car.querySelectorAll<SVGImageElement>('[data-cut]')];
+    const tag = car.querySelector<HTMLElement>('[data-spot-tag]')!;
+    const labels: Record<string, string> = JSON.parse(tag.dataset.labels || '{}');
+    const pause = car.querySelector<HTMLButtonElement>('[data-pause]')!;
+    const items = [...panel.querySelectorAll<HTMLElement>('[data-spot]')];
+    const buttons = [...panel.querySelectorAll<HTMLButtonElement>('[data-spot-btn]')];
+
+    let index = 0;
+    let userPaused = reduce.matches;
+    let overPhoto = false;
+    let active: string | null = null;
+    let pinned: string | null = null;
+    let timer = 0;
+
+    const setPaused = (p: boolean) => {
+      userPaused = p;
+      pause.setAttribute('aria-pressed', String(p));
+      pause.setAttribute('aria-label', p ? 'Play slideshow' : 'Pause slideshow');
+    };
+    setPaused(userPaused);
+
+    const show = (n: number) => {
+      index = (n + slides.length) % slides.length;
+      slides.forEach((s, j) => {
+        s.toggleAttribute('data-active', j === index);
+        s.setAttribute('aria-hidden', String(j !== index));
+      });
+      dots.forEach((d, j) => d.classList.toggle('on', j === index));
+    };
+    const running = () => !userPaused && !overPhoto && !active && !panel.hidden && !document.hidden;
+    const tick = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (running()) show(index + 1);
+        tick();
+      }, INTERVAL);
+    };
+    tick();
+
+    // Load the cutout layer only once the slideshow is on screen.
+    const loadCuts = () => cuts.forEach((c) => c.dataset.href && !c.getAttribute('href') && c.setAttribute('href', c.dataset.href));
+    new IntersectionObserver((entries, io) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        loadCuts();
+        io.disconnect();
+      }
+    }).observe(car);
+
+    const spot = (key: string | null) => {
+      active = key;
+      if (key) {
+        loadCuts();
+        show(0);
+        tag.textContent = labels[key] || '';
+      }
+      car.toggleAttribute('data-spotting', !!key);
+      cuts.forEach((c) => c.toggleAttribute('data-on', c.dataset.cut === key));
+      items.forEach((li) => li.toggleAttribute('data-on', li.dataset.spot === key));
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.spotBtn === pinned)));
+      if (!key) tick(); // give the current photo a full turn before rotating again
+    };
+
+    items.forEach((li) => {
+      const key = li.dataset.spot!;
+      li.addEventListener('mouseenter', () => spot(key));
+      li.addEventListener('mouseleave', () => spot(pinned));
+    });
+    buttons.forEach((b) => {
+      const key = b.dataset.spotBtn!;
+      b.addEventListener('focus', () => spot(key));
+      b.addEventListener('blur', () => spot(pinned));
+      b.addEventListener('click', () => {
+        pinned = pinned === key ? null : key;
+        spot(pinned);
+      });
+    });
+    panel.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && (pinned || active)) {
+        pinned = null;
+        spot(null);
+      }
+    });
+
+    car.addEventListener('mouseenter', () => (overPhoto = true));
+    car.addEventListener('mouseleave', () => (overPhoto = false));
+    pause.addEventListener('click', () => {
+      setPaused(!userPaused);
+      if (!userPaused) tick();
+    });
+
+    // Leaving the tab clears any highlight.
+    new MutationObserver(() => {
+      if (panel.hidden) {
+        pinned = null;
+        spot(null);
+      }
+    }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
   });
 </script>

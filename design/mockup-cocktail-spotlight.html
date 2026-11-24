@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockup: cocktail tab carousel + spotlight</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:ital,wght@1,400;1,600&family=Space+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0A0907; --panel:#13110D; --text:#F4EEE3; --muted:#A69C8A; --gold:#C9A55B; --gold-hi:#E7CD8E; --flame:#F39A3D; --line:rgba(244,238,227,.12); }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #050403; color: var(--text); font-family: 'Space Grotesk', sans-serif; padding: 36px 40px; width: 1680px; }
+  h1 { font: 500 12px/1 'JetBrains Mono', monospace; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; }
+  .frames { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .frame { background: var(--panel); border: 1px solid var(--line); padding: 26px 28px 30px; }
+  .label { font: 500 11px/1 'JetBrains Mono', monospace; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; display: flex; gap: 10px; align-items: center; }
+  .label b { color: var(--flame); font-weight: 500; }
+  .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+  .tabs span { padding: 12px 16px; font: 500 10px/1 'Space Grotesk'; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
+  .tabs .on { color: #1a1408; background: linear-gradient(100deg,#9C7A35,#E7CD8E 50%,#C9A55B); }
+  .body { display: grid; grid-template-columns: 1fr 300px; gap: 26px; align-items: start; }
+  .headline { font-family: 'Archivo'; font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 40px; line-height: .95; margin-bottom: 16px; }
+  .headline i { font-family: 'Fraunces'; font-weight: 400; text-transform: none; font-stretch: 100%; color: var(--gold-hi); }
+  h3 { font: 500 10px/1 'Space Grotesk'; letter-spacing: .3em; text-transform: uppercase; color: var(--flame); margin: 4px 0 6px; }
+  .hint { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  ul { list-style: none; padding: 0; }
+  li { padding: 9px 10px; margin: 0 -10px; border-bottom: 1px solid rgba(244,238,227,.08); display: grid; grid-template-columns: 14px 1fr auto; gap: 8px; align-items: baseline; transition: background .3s; }
+  li .dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--gold); align-self: center; }
+  li .n { font-family: 'Archivo'; font-stretch: 112%; font-weight: 700; text-transform: uppercase; font-size: 13px; }
+  li .d { grid-column: 2 / 4; font-size: 11px; color: var(--muted); }
+  li .p { color: var(--gold-hi); font-size: 13px; }
+  li.hot { background: linear-gradient(90deg, rgba(201,165,91,.16), transparent); }
+  li.hot .n { color: var(--gold-hi); }
+  li.hot .dot { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .more li .dot { visibility: hidden; }
+  .photo { position: relative; aspect-ratio: 3/4; overflow: hidden; border: 1px solid var(--line); }
+  .photo svg, .photo img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .corner { position: absolute; width: 22px; height: 22px; border: 1px solid var(--gold-hi); }
+  .c1 { top: 10px; left: 10px; border-right: 0; border-bottom: 0; } .c2 { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
+  .cap { position: absolute; left: 14px; bottom: 14px; font: 400 9px/1 'JetBrains Mono'; letter-spacing: .25em; text-transform: uppercase; color: var(--gold-hi); }
+  .dots { position: absolute; right: 14px; bottom: 40px; display: flex; gap: 6px; align-items: center; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(244,238,227,.35); }
+  .dots i.on { width: 18px; border-radius: 3px; background: var(--gold-hi); }
+  .pause { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(244,238,227,.4); background: rgba(10,9,7,.55); display: grid; place-items: center; font-size: 10px; color: var(--text); letter-spacing: 1px; }
+  .tag { position: absolute; font: 500 10px/1 'JetBrains Mono'; letter-spacing: .18em; text-transform: uppercase; color: #1a1408; background: var(--gold-hi); padding: 6px 8px; }
+  .note { margin-top: 14px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .note b { color: var(--text); font-weight: 500; }
+  .strip { display: flex; gap: 6px; margin-top: 12px; }
+  .strip img { width: 64px; height: 84px; object-fit: cover; opacity: .55; border: 1px solid var(--line); }
+  .strip img.on { opacity: 1; border-color: var(--gold-hi); }
+</style>
+</head>
+<body>
+<h1>Malachite · Cocktails tab · carousel + drink spotlight (mockup)</h1>
+<div class="frames">
+
+  <!-- STATE A -->
+  <section class="frame">
+    <p class="label"><b>A</b> Default · photos rotate every 5 s</p>
+    <div class="tabs"><span>Dinner</span><span class="on">Cocktails</span><span>Wine</span><span>Dessert</span></div>
+    <div class="body">
+      <div>
+        <p class="headline">Tonight's <i>pour.</i></p>
+        <div class="cols">
+          <div>
+            <h3>The crystal bar</h3>
+            <p class="hint">Hover a drink to find it in the photo</p>
+            <ul>
+              <li><span class="dot"></span><span class="n">Black rose sour</span><span class="p">18</span><span class="d">Gin, hibiscus, rose, lemon, egg white</span></li>
+              <li><span class="dot"></span><span class="n">Dirty olive martini</span><span class="p">19</span><span class="d">Gin or vodka, olive brine, three olives</span></li>
+              <li><span class="dot"></span><span class="n">Violet highball</span><span class="p">16</span><span class="d">Gin, butterfly pea, lemon, mint, soda</span></li>
+              <li><span class="dot"></span><span class="n">Ember boulevardier</span><span class="p">18</span><span class="d">Bourbon, red aperitivo, vermouth, orange</span></li>
+            </ul>
+          </div>
+          <div class="more">
+            <h3>Classics, our way</h3>
+            <ul>
+              <li><span class="dot"></span><span class="n">Saffron sour</span><span class="p">17</span><span class="d">Mezcal, saffron honey, lemon</span></li>
+              <li><span class="dot"></span><span class="n">Spritz rosso</span><span class="p">15</span><span class="d">Red aperitivo, prosecco, blood orange</span></li>
+              <li><span class="dot"></span><span class="n">Negroni bianco</span><span class="p">16</span><span class="d">Gin, bianco vermouth, gentian</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="photo">
+          <img src="photos/lounge-cocktails.jpg" alt="">
+          <span class="corner c1"></span><span class="corner c2"></span>
+          <span class="pause">II</span>
+          <span class="dots"><i class="on"></i><i></i><i></i></span>
+          <span class="cap">The crystal bar</span>
+        </div>
+        <div class="strip"><img class="on" src="photos/lounge-cocktails.jpg" alt=""><img src="photos/cocktails.jpg" alt=""><img src="photos/crystal-cocktails.jpg" alt=""></div>
+        <p class="note"><b>Crossfades</b> through 3 photos. <b>Pauses</b> on hover, on keyboard focus, or with the pause button. Reduced-motion users get a still photo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATE B -->
+  <section class="frame">
+    <p class="label"><b>B</b> Hover or focus “Dirty olive martini”</p>
+    <div class="tabs"><span>Dinner</span><span class="on">Cocktails</span><span>Wine</span><span>Dessert</span></div>
+    <div class="body">
+      <div>
+        <p class="headline">Tonight's <i>pour.</i></p>
+        <div class="cols">
+          <div>
+            <h3>The crystal bar</h3>
+            <p class="hint">Hover a drink to find it in the photo</p>
+            <ul>
+              <li><span class="dot"></span><span class="n">Black rose sour</span><span class="p">18</span><span class="d">Gin, hibiscus, rose, lemon, egg white</span></li>
+              <li class="hot"><span class="dot"></span><span class="n">Dirty olive martini</span><span class="p">19</span><span class="d">Gin or vodka, olive brine, three olives</span></li>
+              <li><span class="dot"></span><span class="n">Violet highball</span><span class="p">16</span><span class="d">Gin, butterfly pea, lemon, mint, soda</span></li>
+              <li><span class="dot"></span><span class="n">Ember boulevardier</span><span class="p">18</span><span class="d">Bourbon, red aperitivo, vermouth, orange</span></li>
+            </ul>
+          </div>
+          <div class="more">
+            <h3>Classics, our way</h3>
+            <ul>
+              <li><span class="dot"></span><span class="n">Saffron sour</span><span class="p">17</span><span class="d">Mezcal, saffron honey, lemon</span></li>
+              <li><span class="dot"></span><span class="n">Spritz rosso</span><span class="p">15</span><span class="d">Red aperitivo, prosecco, blood orange</span></li>
+              <li><span class="dot"></span><span class="n">Negroni bianco</span><span class="p">16</span><span class="d">Gin, bianco vermouth, gentian</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="photo">
+          <svg viewBox="0 0 1536 2048" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <clipPath id="martini">
+                <path d="M520,992 C520,960 864,960 864,992 C860,1100 762,1186 706,1202 L700,1520 C782,1530 842,1546 842,1566 C842,1608 553,1608 553,1566 C553,1546 610,1530 664,1520 L668,1202 C610,1186 524,1100 520,992 Z"/>
+                <ellipse cx="588" cy="985" rx="66" ry="76"/>
+                <circle cx="474" cy="872" r="30"/>
+                <path d="M462,886 L486,872 L612,1004 L590,1018 Z"/>
+              </clipPath>
+              <radialGradient id="glow" cx="45%" cy="62%" r="30%"><stop offset="0" stop-color="#E7CD8E" stop-opacity=".22"/><stop offset="1" stop-color="#E7CD8E" stop-opacity="0"/></radialGradient>
+            </defs>
+            <image href="photos/lounge-cocktails.jpg" width="1536" height="2048"/>
+            <rect width="1536" height="2048" fill="#050403" opacity=".74"/>
+            <rect width="1536" height="2048" fill="url(#glow)"/>
+            <image href="photos/lounge-cocktails.jpg" width="1536" height="2048" clip-path="url(#martini)"/>
+          </svg>
+          <span class="corner c1"></span><span class="corner c2"></span>
+          <span class="pause">▶</span>
+          <span class="tag" style="left:14px; top:14px;">Dirty olive martini · 19</span>
+          <span class="cap">The crystal bar</span>
+        </div>
+        <p class="note"><b>Carousel jumps to this photo and holds.</b> A dark overlay settles over it, and the martini fades back in at full brightness. Leaving the name fades it out and the rotation resumes.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
