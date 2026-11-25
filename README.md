@@ -1,171 +1,221 @@
-# Malachite: concept restaurant demo
+# Malachite
 
-A one-page site for **Malachite**, a fictional wood-fired Mediterranean kitchen and cocktail bar in Little Italy, San Diego. Designed and built by Ayla Basha as a portfolio demo for the hospitality niche.
+**A restaurant website that does the work of a host stand, a menu board and a brand book.**
+Concept, art direction, copy, design and front end by **Ayla Basha**.
 
-> **This is a concept demo.** Malachite does not exist. The address, phone, email, hours, chef, menu, prices and events are all sample data. The photos are AI-generated and show no real people or venue. No reservation or inquiry is sent anywhere. The site says this in the top ribbon, the footer and the structured data.
+**[View the live site →](https://malachite-demo-sigma.vercel.app)** · [Brand kit](https://malachite-demo-sigma.vercel.app/brand/) · [Handbook for developers](docs/HANDBOOK.md)
 
-Built with Astro 7 and Tailwind 4. The output is fully static, and there is no backend.
+![Malachite home page: a gold-tiled vaulted dining room with a fireplace, the headline "Dinner by firelight. Drinks till late." and a Tonight card showing kitchen hours, bar hours and the next free table](docs/screenshots/hero-desktop.jpg)
 
-## Run it
+> **Malachite is a fictional restaurant.** I created it to show what I design and build for hospitality and local businesses. The address, phone number, menu, prices, chef and events are sample content, the photos are AI-generated placeholders, and no booking or inquiry is sent anywhere. The site says so on every page.
+
+## Contents
+
+- [The brief](#the-brief)
+- [What this could do for your business](#what-this-could-do-for-your-business)
+- [Feature tour](#feature-tour)
+- [Style direction](#style-direction)
+- [How it was made](#how-it-was-made)
+- [What this project shows](#what-this-project-shows)
+- [For developers](#for-developers)
+- [Accessibility and performance](#accessibility-and-performance)
+- [Credits and honesty notes](#credits-and-honesty-notes)
+
+## The brief
+
+Malachite is a wood-fired kitchen and late-night cocktail lounge in Little Italy, San Diego. Dinner comes off one oak fire, and after ten the room turns into a lounge with vinyl, bottle service and a crystal bar.
+
+Most restaurant sites are a PDF menu, a hero photo and a booking button that sends guests somewhere else. I wanted to show the opposite: a site that sells the evening, answers the questions guests actually have (are you open, is there a table, what does that dish look like), and gives the owner something they can update without calling a developer.
+
+## What this could do for your business
+
+If you run a restaurant, bar, café, salon, studio or shop, these are the parts of Malachite I can build for you, in your style and with your content.
+
+| Your guests want to know | What the site does |
+|---|---|
+| Are you open right now? | Shows a live "Open till 1 am" status from your real hours, in your time zone, and handles holidays and late nights. |
+| Can I get a table tonight? | Shows the next free slot on the home page and opens a booking flow in one tap. It can connect to OpenTable, Resy, Tock or SevenRooms, or to a booking system you own. |
+| What does that dish look like? | Hover or tap a dish and it lights up in the photo with its name and price. Your menu photos start selling the food. |
+| What's on this week? | An events list where each night has its own Reserve button that opens the calendar on that date. |
+| Can I book the room for a party? | A private dining inquiry form that checks itself before it's sent and sends large parties there automatically. |
+| How do I find you? | Hours, map, address and contact details, plus structured data so Google can show your hours and location in search. |
+
+**What you get as the owner**
+
+- **Content you can edit in one place.** The menu, hours, events and contact details each live in one plain file, so a price change is a one-line edit and the whole site updates.
+- **A site that works on every phone.** Most guests will find you on a phone, often standing outside. The layout was checked on screens from a small phone (320 px) to a large desktop monitor (2560 px), with a sticky Reserve and Menu bar on phones.
+- **A brand kit, not just a website.** Colours, type, logo, voice and photography rules on one page, ready for your menus, signage and social posts.
+- **Fast and cheap to host.** The site is built ahead of time as plain files, with no server to run or patch, so it loads quickly and costs very little to keep online.
+- **A plan for real bookings.** The demo stores bookings in the browser, and the handbook lays out two production paths: plug into the booking platform you already use, or own your guest data with a custom system.
+
+The same building blocks fit other local businesses: the menu becomes a service and price list, reservations become appointments, and the events list becomes classes, tastings or trunk shows.
+
+## Feature tour
+
+### 1. A hero that answers "are you open?"
+
+The first screen pairs the headline with a live **Tonight** card: kitchen hours, bar hours and the next free table, all calculated from the opening hours. On phones held upright the hero switches to a separate tall photo and the card becomes a single status line, so the headline and photo keep the whole screen.
+
+<p>
+  <img src="docs/screenshots/hero-phone.jpg" alt="The Malachite home page on a phone: a tall photo of the gold vault and chandelier, the headline Dinner by firelight, Drinks till late, and an Opens 5 pm today status line" width="300">
+</p>
+
+### 2. Copy that sells the evening, not the decor
+
+Each section is written around what a guest does and feels, not a list of materials. The Room section reads "Settle in. The night is yours." and talks about a second round that arrives just as you were about to ask.
+
+![The Room section: a photo of a woman twirling spaghetti at a banquette under a gold mosaic arch, beside the heading Settle in, The night is yours, and three short details](docs/screenshots/room-desktop.jpg)
+
+### 3. A menu where the dishes light up in the photo
+
+The menu has four tabs: Dinner, Cocktails, Wine and Dessert. Dinner and Cocktails each have a slideshow with one photo per column. Hover, focus or tap a dish and the photo switches to the right shot, dims everything else, and brings that plate back into the light with a gold name-and-price tag. All 20 dishes and drinks are traced by hand, so the highlight follows the shape of the plate or glass, not a rectangle.
+
+![The Dinner tab with Charred octopus highlighted: the octopus plate glows in the photo with a gold label reading Charred octopus, 24](docs/screenshots/menu-dinner-spotlight.jpg)
+
+![The Cocktails tab with Dirty olive martini highlighted: only the martini stays lit in a photo of four cocktails in front of glowing quartz](docs/screenshots/menu-cocktails-spotlight.jpg)
+
+On phones the photo sits above the list and stays in view while you scroll, and a tap does what a hover does.
+
+<p>
+  <img src="docs/screenshots/menu-phone.jpg" alt="The menu on a phone, with the Pizza bianca highlighted in the photo above the dish list" width="300">
+</p>
+
+### 4. After dark: a lounge with a pulse
+
+A bold "After dark" section switches the tone for the late crowd. It has an events list with sample dates, a photo grid, and a lounge carousel that moves between friends in a booth, bottle service with a sparkler, and a DJ cueing a record. The carousel pauses when you hover or tab to it, stops while it's off screen, and stays still for visitors who prefer less motion.
+
+![The After dark section: a carousel showing a server bringing a sparkler-topped bottle to an emerald velvet booth, next to photos of champagne flutes, crystal tumblers and the backlit bar](docs/screenshots/after-dark-desktop.jpg)
+
+### 5. A booking flow that feels like a real one
+
+The reservation flow has four steps: date, time, details, confirmed. It opens as a full-screen sheet on phones and sits inline on desktop. Availability follows the opening hours, busy times fill up first, and every visitor sees the same slots for the same night. After confirming, guests can add the booking to their calendar with a real `.ics` file, or cancel it from "My bookings". The calendar works fully from the keyboard.
+
+![The reservation section: a November calendar, a grid of dinner and counter times, and a guest details form with a Confirm button](docs/screenshots/reserve-desktop.jpg)
+
+A hidden **host stand** page (`/host`) shows the restaurant's side: covers by time, status changes (seated, no-show, cancelled) and a CSV export.
+
+### 6. Private dining, Visit, and a brand kit you can switch
+
+- **Private dining:** an inquiry form for the vault room that checks each field as you go.
+- **Visit:** hours, a live open or closed status, the sample address and an illustrated map.
+- **Brand kit:** colours, type, logo, components, voice and photography direction, with contrast ratios worked out from the real colour values. Three themes re-skin the whole site with one click.
+
+![The brand kit page: colour swatches for Night, Charcoal, Gold, Cream, Ember, Flame and Malachite, type specimens and button components](docs/screenshots/brand-desktop.jpg)
+
+## Style direction
+
+**The idea:** dinner by firelight, then a lounge that runs late. The site should feel like the room at 9 pm: warm, low-lit and a little glamorous, with the clarity of a good host.
+
+### Palette: Night gold
+
+| Swatch | Hex | Used for |
+|---|---|---|
+| Night | `#0A0907` | Background |
+| Charcoal | `#14110D` | Panels |
+| Gold | `#C9A55B` | Accents and buttons, drawn as a metallic gradient |
+| Cream | `#F4EEE3` | Text |
+| Ember | `#E2622B` | Late-night details |
+| Flame | `#F39A3D` | Live status |
+| Malachite | `#1E7A5E` | The gem in the logo, leaves |
+
+Two other directions use the same structure, to show how one brand can flex. **Emerald velvet** is candlelit and classic, with serif headlines, velvet green and oxblood. **Riviera day** is a light, airy look for brunch.
+
+### Type
+
+- **Archivo Expanded, ExtraBold, all caps:** headlines that say plainly what something is.
+- **Fraunces Light Italic in gold:** a short, softer phrase after the headline ("Dinner by firelight. *Drinks till late.*").
+- **Space Grotesk:** body copy and the booking interface.
+- **JetBrains Mono, tracked caps:** small labels, captions and section numbers (N° 01, N° 02).
+
+### Photography
+
+- Low, warm light, with candle and fire as the main light source, gold reflections and deep blacks.
+- Close and candid: hands, glasses and food in focus, with faces often soft or turned away.
+- Green against gold: palms and olive leaves cool the warmth.
+- Every photo appears in exactly one place on the site. For a real client, a half-day shoot replaces the AI-generated placeholders.
+
+### Voice
+
+- **Show the evening, not the decor.** "Pull up a stool after dinner. The light softens and the pours get more interesting."
+- **Plain first, then one soft phrase.** Bold caps for the fact, italic gold for the feeling.
+- **Plain about the practical.** Hours, prices and policies are stated as facts, without flourish.
+
+### Motion
+
+Motion is slow and purposeful: a gentle push-in on photos, crossfades instead of slides, sections that rise into view, and a flicker on the neon "lounge" sign. Everything is switched off for visitors who ask their device for reduced motion.
+
+## How it was made
+
+1. **Research.** I read the sites of well-reviewed restaurants and lounges for structure, tone and what guests look for first, then gathered mood references. No names, logos, layouts or photos from real venues were used.
+2. **Mockups first.** Three full-page directions (emerald velvet, then two rounds of night gold) were designed and approved as static mockups before any code. Each later feature, such as the dish spotlight, the cocktail columns, the phone hero and the lounge carousel, also started as a mockup.
+3. **Build.** The site was built as a static Astro site with content in plain data files, so the design and the content can change independently.
+4. **Copy review.** A brand review pass rewrote vague, decor-led headlines into lines a restaurant would actually want on its site.
+5. **Art direction.** Photos were generated and edited against a written brief: matching light, palette and props across every shot, and no real people, venues or brand labels. Shots that missed the brief, such as one with a recognisable champagne label, were thrown out and redone.
+6. **Testing.** Layout checks at eight screen widths plus a phone turned sideways, keyboard-only use of the menu and booking flow, and colour-contrast checks in every theme.
+
+## What this project shows
+
+For hiring managers and recruiters, here is what went into it:
+
+- **Product thinking:** starting from what a guest needs at each moment (open now, a table tonight, what the food looks like) and what an owner needs to keep it current.
+- **Visual and brand design:** a full identity with palette, type system, logo, voice and photography direction, plus two alternate themes built on the same tokens.
+- **Front-end engineering:** a component-based static site, an interactive menu with SVG masks, a multi-step booking flow, a responsive art-directed hero and a carousel built for accessibility.
+- **Accessibility:** keyboard support throughout, ARIA patterns for tabs, dialogs and carousels, visible focus, live announcements and reduced-motion support.
+- **Copywriting:** every headline, menu description and microcopy line was written for this brand.
+- **Responsible AI use:** generated imagery directed to a brief, labelled as AI on the site, and kept clear of real people and brands.
+
+## For developers
+
+**Stack:** Astro 7, Tailwind CSS 4, TypeScript and `astro:assets` for images. Static output, no backend, deployed on Vercel.
+
+**Highlights worth a look**
+
+- **Content as data.** `src/data/` holds the menu, events, hours, contact details and themes. Components only render it. The opening hours drive the hours table, the live status, the booking slots and the JSON-LD from one source.
+- **The dish spotlight** (`src/components/Menu.astro`, `src/data/spotlight.ts`). Each dish is a set of SVG paths traced in its photo's own pixel coordinates and used as a `clipPath` over a dimmed copy of the photo. `preserveAspectRatio="xMidYMid slice"` keeps the mask aligned with `object-fit: cover` at any frame size. Photos wider than their frame pan to the highlighted drink using container query units.
+- **Art-directed hero** (`src/components/Hero.astro`). A hand-built `<picture>` uses `getImage` to serve a separate tall photo to upright phones, in AVIF and WebP at several widths, loaded eagerly with `fetchpriority="high"`.
+- **Seeded availability** (`src/lib/availability.ts`). A seeded random number per date and time means every visitor sees the same booked slots without a server.
+- **A carousel timed by CSS** (`src/components/AfterDark.astro`). The active progress bar's CSS animation is the timer, so pausing on hover, focus, off-screen or reduced motion is a single `animation-play-state` change.
+- **Build-time contrast checks.** The brand kit works out WCAG contrast ratios from the theme tokens when the site is built, so the table can't drift from the real colours.
+- **Theming with custom properties.** Each theme is a set of CSS variables on `<html data-theme>`, and the choice is saved in `localStorage`.
+
+**Run it locally** (Node 24)
 
 ```bash
-export PATH="$HOME/.local/node/bin:$PATH"   # Node 22+ (this machine keeps it here)
 npm install
-npm run dev        # http://localhost:4321
-npm run build      # outputs dist/
-npm run preview    # serves dist/ locally
+npm run dev
 ```
 
-## What's on the page
+Then open http://localhost:4321. `npm run build` writes the static site to `dist/`.
 
-| # | Section | Edit in |
-|---|---|---|
-| Hero | Full-bleed "vault" photo, headline, a live "Tonight" card (hours, next free table) and a ticker | `src/components/Hero.astro` |
-| 01 | The room | `src/components/Room.astro` |
-| 02 | The chef (fictional, labeled) | `src/components/Room.astro` |
-| 03 | Menu: Dinner / Cocktails / Wine / Dessert tabs | **`src/data/menu.ts`** |
-| 04 | After dark: nights list, a lounge photo carousel and photo grid | **`src/data/events.ts`**; carousel photos in the `lounge` list in `src/components/AfterDark.astro` |
-| 05 | Reservations: calendar, times, details, confirmation (demo) | `src/lib/availability.ts`, `src/lib/booking-widget.ts` |
-| 06 | Private dining inquiry (validated, demo) | `src/components/PrivateDining.astro` |
-| 07 | Visit: hours, live open/closed status, sample address, illustrated map | **`src/data/site.ts`** |
-| 08 | Brand kit: colour, type, logo, components, three themes | **`src/data/themes.ts`** |
+**Project structure**
 
-Two more pages:
-- `/brand`: the full brand kit, with contrast checks calculated at build time, voice and photography direction.
-- `/host`: the "host stand" tracking demo (see below). It isn't linked in the nav, it's marked `noindex`, and it's left out of the sitemap.
-
-## Edit the menu
-
-Everything in the menu tabs comes from `src/data/menu.ts`: tabs, then sections, then items.
-
-```ts
-{
-  name: 'Whole branzino',
-  description: 'Fennel, citrus, green olive',
-  price: 38,             // a number, 'MP' (market price), or [glass, bottle] for wine: [16, 64]
-  tags: ['GF'],          // 'V' | 'VG' | 'GF' | '0%'
-}
+```
+src/data/          menu, spotlight shapes, events, hours and contact, themes
+src/lib/           availability, bookings (.ics, local storage), booking widget, UI helpers
+src/components/    Hero, Room, Menu, AfterDark, reservations, PrivateDining, Visit, BrandKit, Nav, Footer
+src/pages/         index (the site), brand (full brand kit), host (host stand demo)
+src/assets/photos/ AI-generated photos, each used once
+design/            approved mockups and the original build plan
+docs/              this project's handbook and the README screenshots
 ```
 
-- **Change a dish:** edit its line. **Add one:** copy an item into the same `items` array. **Remove one:** delete it.
-- **New section in a tab:** add `{ title: 'Raw bar', items: [...] }` to that tab's `sections`. Three sections fit the desktop layout best. Add `late: true` to give a section the ember "late night" style.
-- **New tab:** add an object to `menu` with an `id`, `label`, `headline: ['Bold words', 'italic.']`, `photo` (one of the four keys listed in the type) and `sections`.
-- Run `npm run dev` and the page updates as you save.
-
-### Menu slideshows and the dish spotlight
-
-The Dinner and Cocktails tabs show a slideshow instead of one photo, with one photo per column. In `menu.ts`, `photos: [...]` lists the slides in column order, and each slide is captioned with its column's title. Wine and Dessert have one photo each.
-
-- The slides crossfade every 5 seconds. They pause while the pointer is on the photo, when the pause button is pressed, or for visitors who prefer reduced motion.
-- A dish or drink with a `spot` key is linked to its photo. Hovering, focusing or tapping one switches to that photo, dims it and fades the item back in, with a gold name-and-price label. Tapping again or pressing Esc clears it. Columns with linked items show a short "Hover or tap" hint automatically.
-- `src/data/spotlight.ts` lists each linked photo's pixel size and each item's hand-traced SVG shapes in that photo's coordinates (`oval()` is a shortcut for plates). If you swap a photo, retrace its items.
-- **Every photo appears in one place only.** When you add a section photo, use a new image rather than one shown elsewhere on the page.
-- A photo wider than its frame (marked `wide`) slides sideways to the highlighted drink: `pan: 0` for the left edge, `0.5` for the centre, `1` for the right.
-- On phones, the slideshow sits above the list and stays in view while you scroll the drinks.
-
-### After dark lounge carousel
-
-The large lounge photo rotates through three photos (the lounge, bottle service, the DJ), crossfading every 6.5 seconds with a slow push-in. It pauses on hover or keyboard focus and while off screen, and stays on the first photo for visitors who have turned on reduced motion. Visitors can use the gold bars, the arrows, the arrow keys or a swipe. To change the photos or captions, edit the `lounge` list at the top of `src/components/AfterDark.astro`; `pos` sets which part of each photo stays in frame.
-
-## Edit hours, contact details and events
-
-- **Hours** are in `src/data/site.ts` → `hours`. There's one entry per weekday (Sunday first). Times are minutes after midnight, so `h(17)` is 5 pm and `h(25)` is 1 am the next morning. `null` means closed. The same data drives:
-  - the hours table
-  - the live "Open till 1 am" status (in the restaurant's time zone)
-  - the reservation time slots
-  - the `openingHoursSpecification` in the JSON-LD
-- **Closed dates** (holidays): `closedDates` in the same file.
-- **Address, phone, email:** `site` in the same file. They're clearly fake now (a `555` number and `example.com`). For a real client, put the real details here and remove the "sample" wording in `Visit.astro`, `Footer.astro` and `Base.astro`.
-- **Events:** `src/data/events.ts`. Give an event a `date` (YYYY-MM-DD) and its "Reserve" button opens the calendar on that night, which is then marked ✦. `soldOut: true` shows the night as full.
-
-## Themes and the brand kit
-
-`src/data/themes.ts` defines three themes as CSS custom properties:
-
-- **Night gold:** the design as shipped.
-- **Emerald velvet:** the first mockup direction.
-- **Riviera day:** a light brunch look.
-
-The switcher in the footer and the brand kit re-skins the whole site and remembers the choice in `localStorage`. To add a theme, add an entry with the same `vars` keys and check its contrast on `/brand`. The table there is calculated from the real colour values at build time.
-
-## Reservations: what the demo does, and the long-term plan
-
-**In the demo (no backend):**
-1. **Availability:** `availability.ts` builds dinner slots from the opening hours, and late bar slots on Friday and Saturday. A seeded random number per date and time marks some slots as "booked", so the same date looks the same on every visit and device. Peak times, the counter and event nights fill up faster.
-2. **Booking:** a native `<dialog>` (full-screen on phones) and an inline version in section 05. They share one component, `BookingWidget.astro`, with four steps: date, time, details, confirmed.
-   - The calendar works with the keyboard: arrows move by day or week, Page Up/Down change the month, Home/End jump to the start or end of the week.
-   - Parties of 7 or more are sent to private dining.
-3. **Storage:** confirmed bookings go to `localStorage` under the key `malachite.bookings.v1` (reference, date, time, party, seating, name and occasion). **The email is checked for format but never stored.**
-4. **Guest tools:** "Add to calendar" downloads a real `.ics` file, and "My bookings" lists bookings with a cancel button.
-5. **Host view, `/host`:** seeded sample bookings plus yours, with covers by time, status changes (booked, seated, no-show, cancelled), CSV export and "Reset demo".
-
-**For a real restaurant:**
-- **Path A, a booking platform (recommended for most):** connect OpenTable, Resy, Tock or SevenRooms through their widget or API, and keep this site's design around it. The platform handles tables, reminders, no-shows and Reserve with Google. Tag the outbound links with UTM parameters so bookings by source show up in analytics.
-- **Path B, custom and owned by the restaurant:**
-  - Astro server routes on Vercel with Postgres (Supabase or Neon), using tables, shifts, reservations and guests
-  - confirmation emails (Resend) and SMS reminders (Twilio)
-  - a staff login protecting `/host`
-  - Stripe deposits for large parties
-  - calendar and CSV exports
-  - a written data-retention policy
-
-  Choose this path when the client wants to own their guest data or avoid per-cover fees.
-- **What to measure either way:** bookings by day and source, covers per shift, no-show and cancellation rates, and private-dining inquiry-to-event conversion.
-
-## Deploy
-
-The site is static, so any static host works.
-
-1. In `astro.config.mjs`, set `site` to the final URL. It's used for canonical links, Open Graph tags, the sitemap and the JSON-LD. Also update the `Sitemap:` line in `public/robots.txt`.
-2. **Vercel:** import the folder or repo. The framework preset is Astro, the build command is `npm run build` and the output is `dist`. Or use the CLI:
-
-   ```bash
-   npx vercel        # preview
-   npx vercel --prod
-   ```
-
-3. **Netlify:** the build command is `npm run build` and the publish directory is `dist`. Or use the CLI:
-
-   ```bash
-   npx netlify deploy --prod --dir=dist
-   ```
-
-4. **Any other host:** upload the contents of `dist/`.
-
-## Screen sizes
-
-- **Phones held upright** get a tall photo of the vault room (`vault-room-tall.jpg`) with the text on its dark lower part, and today's status as one line. The Tonight card is hidden. Phones turned sideways get the same treatment with a smaller headline.
-- **Tablets** show the Tonight card above the headline.
-- **Laptops (1024 px and up)** put the headline on the left and the Tonight card beside it at the bottom right. The top-bar status and Brand kit link appear from 1280 px, so the bar never wraps.
-- **Very wide screens:** `--gutter` in `global.css` grows so text, menus and grids stay in a centred 1440 px column, while photos and backgrounds still run edge to edge.
-- Checked at 320, 390, 768, 1024, 1280, 1440, 1920 and 2560 px wide and on a phone in landscape (844 × 390).
+The [handbook](docs/HANDBOOK.md) covers editing the menu, hours and events, adding a theme, deploying to any static host, and the two production paths for real reservations.
 
 ## Accessibility and performance
 
-- There's a skip link, and the page uses landmarks with one `h1`. The menu tabs follow the ARIA tablist pattern, and the calendar is a keyboard grid. The dialog uses native `<dialog>` focus handling, closes with Esc, and returns focus to the button that opened it.
-- Forms have visible labels, inline errors (`aria-invalid` plus `aria-describedby`) and polite live announcements.
-- Tap targets are at least 44px, and phones get a sticky Reserve/Menu bar.
-- Colour contrast is AA or better in every theme. See the `/brand` table.
-- `prefers-reduced-motion` turns off the hero push-in, sparks, ticker, reveals, neon flicker and hover zooms.
-- Photos go through `astro:assets`, which serves responsive AVIF and WebP. The hero loads eagerly with `fetchpriority="high"`, and everything else is lazy-loaded.
-- The home page has `Restaurant` JSON-LD with the sample address, hours, cuisine and price range. Its name and description say it's a concept demo.
+- Skip link, landmarks and a single `h1`. The menu tabs follow the ARIA tablist pattern and the booking calendar is a keyboard grid.
+- The booking dialog uses the native `<dialog>` element, closes with Esc, and returns focus to the button that opened it.
+- Forms have visible labels, inline errors and polite screen reader announcements.
+- Tap targets are at least 44 px. Text and controls meet WCAG AA contrast in all three themes.
+- All motion respects `prefers-reduced-motion`.
+- Images are served as responsive AVIF and WebP. Only the hero loads eagerly, and everything else is lazy-loaded.
+- `Restaurant` structured data covers the sample address, hours, cuisine and price range, and states that it's a concept demo.
 
-## Files
+## Credits and honesty notes
 
-```
-src/data/        menu.ts · events.ts · site.ts (hours, contact) · themes.ts (brand kit, themes, contrast)
-src/lib/         availability.ts (seeded slots) · bookings.ts (localStorage, .ics, sample host data)
-                 booking-widget.ts (calendar + flow) · ui.ts (reveal, live status)
-src/components/  Hero · Room (room + chef) · Menu · AfterDark · ReserveSection · BookingWidget · ReserveDialog
-                 PrivateDining · Visit · BrandKit · ThemeSwitcher · Nav · Footer
-src/pages/       index.astro · brand.astro · host.astro
-src/assets/photos/   AI-generated photos, each used once (see credits)
-design/          approved mockups (v1 emerald, v2, v3) and the build plan; not part of the site
-```
+- **Concept, design, copy and build:** Ayla Basha.
+- **Photography:** AI-generated for this concept with FLUX.2 Pro through Cloudinary, and art-directed to the brief above. No real people, venues or brand labels are shown.
+- **Fonts:** Archivo, Fraunces, Space Grotesk and JetBrains Mono, from Google Fonts.
+- **Everything about Malachite is fictional,** including the chef, the menu, the prices and the events. Nothing on the site takes real bookings or payments.
 
-## Credits
-
-- **Design and build:** Ayla Basha.
-- **Photography:** AI-generated for this concept with FLUX.2 Pro through Cloudinary's image generation. The photos show no real people or venue.
-- **Mood references:** the mood was informed by San Diego dining rooms, but no names, logos, layouts, menus or photos were used.
-- **Fonts:** Archivo, Fraunces, Space Grotesk and JetBrains Mono, all from Google Fonts.
+Want something like this for your business, or to talk about a role? Ayla Basha designs and builds websites for restaurants, bars and local businesses.

@@ -4,3 +4,6 @@ dist
 .DS_Store
 .vercel
 .env*
+
+# Reference photos of real venues: kept locally for mood only, never published
+design/inspo/
