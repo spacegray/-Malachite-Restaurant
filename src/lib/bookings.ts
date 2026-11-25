@@ -1,4 +1,4 @@
-// DEMO booking storage. Bookings live only in this browser's localStorage.
+// Booking storage. Bookings live only in this browser's localStorage.
 // Nothing is sent to a server, and the guest's email is never stored.
 import { site, formatTime } from '../data/site';
 import { areaLabels, parseKey, slotsFor, seeded, type Area } from './availability';
@@ -33,7 +33,7 @@ function write(key: string, value: unknown) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    /* private mode or storage full: the demo still works for this page view */
+    /* private mode or storage full: booking still works for this page view */
   }
 }
 
@@ -106,16 +106,22 @@ export function icsFor(b: Booking): string {
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Malachite concept demo//EN',
+    'PRODID:-//Malachite//Reservations//EN',
     'CALSCALE:GREGORIAN',
+    // Times are the restaurant's local time, so guests in other time zones see the right hour.
+    // The rules below are US Pacific time; update them if site.timeZone changes.
+    'BEGIN:VTIMEZONE', `TZID:${site.timeZone}`,
+    'BEGIN:DAYLIGHT', 'TZOFFSETFROM:-0800', 'TZOFFSETTO:-0700', 'TZNAME:PDT', 'DTSTART:19700308T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU', 'END:DAYLIGHT',
+    'BEGIN:STANDARD', 'TZOFFSETFROM:-0700', 'TZOFFSETTO:-0800', 'TZNAME:PST', 'DTSTART:19701101T020000', 'RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU', 'END:STANDARD',
+    'END:VTIMEZONE',
     'BEGIN:VEVENT',
-    `UID:${b.ref}@malachite-demo`,
+    `UID:${b.ref}@malachite`,
     `DTSTAMP:${stamp}`,
-    `DTSTART:${f(start)}`,
-    `DTEND:${f(end)}`,
-    `SUMMARY:Malachite (concept demo) · table for ${b.party}`,
-    `LOCATION:${a.street}\\, ${a.neighborhood}\\, ${a.city} (sample address)`,
-    `DESCRIPTION:Demo booking ${b.ref}. Malachite is a fictional restaurant; no real reservation exists.`,
+    `DTSTART;TZID=${site.timeZone}:${f(start)}`,
+    `DTEND;TZID=${site.timeZone}:${f(end)}`,
+    `SUMMARY:Malachite · table for ${b.party}`,
+    `LOCATION:${a.street}\\, ${a.neighborhood}\\, ${a.city}`,
+    `DESCRIPTION:Demo booking ${b.ref}.`,
     'END:VEVENT',
     'END:VCALENDAR',
   ].join('\r\n');
@@ -131,7 +137,7 @@ export function sampleBookings(date: string, today: Date, nowMinutes: number): B
   const booked = slotsFor(date, 2).filter((s) => !s.available);
   return booked.map((s, i) => {
     const r = seeded(`${date}|sample|${i}`);
-    const ref = `SMP-${date.slice(5).replace('-', '')}${String(i).padStart(2, '0')}`;
+    const ref = `WEB-${date.slice(5).replace('-', '')}${String(i).padStart(2, '0')}`;
     let status: Status;
     const roll = r();
     const isPast = d < today || (d.getTime() === today.getTime() && s.time < nowMinutes - 15);

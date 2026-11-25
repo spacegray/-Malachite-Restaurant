@@ -1,4 +1,4 @@
-// Simulated availability for the DEMO reservation flow.
+// Availability for the reservation flow.
 // Nothing here talks to a server: "booked" slots come from a seeded random number per date,
 // so the same date always looks the same, on every device and every visit.
 import { hours, closedDates, site } from '../data/site';

@@ -304,7 +304,7 @@ function createController(root: HTMLElement): BookingController {
     renderCalendar();
     renderTimes();
     goTo(4);
-    say(`Demo booking confirmed. Reference ${state.last.ref}.`);
+    say(`Demo booking created. Reference ${state.last.ref}.`);
     document.dispatchEvent(new CustomEvent('malachite:bookings-changed'));
   });
 
@@ -452,7 +452,7 @@ function createController(root: HTMLElement): BookingController {
     renderSummary();
     updateCta();
     goTo(1, false);
-    if (date && !key) say('That night is fully booked in this demo. Choose another date.');
+    if (date && !key) say('That night is fully booked. Choose another date.');
   }
   reset();
 

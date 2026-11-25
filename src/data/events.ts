@@ -1,4 +1,4 @@
-// NIGHTS / EVENTS. Sample events for a fictional restaurant. Edit freely.
+// NIGHTS / EVENTS. Edit freely.
 //   when:   the label shown on the left (keep it short).
 //   date:   optional YYYY-MM-DD. If set, "Reserve" opens the booking calendar on that date,
 //           and the calendar marks the day with a ✦.

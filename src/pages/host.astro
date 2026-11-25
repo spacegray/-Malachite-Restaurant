@@ -2,13 +2,13 @@
 // DEMO host stand: shows how reservations could be tracked. Unlinked from the main nav and not indexed.
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Host stand (demo) · Malachite" description="Demo host view for the Malachite concept: sample bookings plus bookings made in this browser." noindex>
+<Base title="Host stand · Malachite" description="The Malachite host stand: tonight's bookings, covers by time and guest status." noindex>
   <section class="host sec" aria-labelledby="host-title">
     <div class="host-top">
       <div>
-        <p class="num">Host stand · demo · sample data</p>
+        <p class="num">Host stand</p>
         <h1 id="host-title" class="disp sec-h">Tonight's <span class="it goldtext">book.</span></h1>
-        <p class="muted mt-4 max-w-2xl">This page mixes seeded <b>sample</b> bookings with the ones you made in this browser. Status changes, export and reset all happen on this device only. Nothing leaves it.</p>
+        <p class="muted mt-4 max-w-2xl">Bookings for the night, with covers by time. Mark guests seated or no-show, and export the list as CSV. Bookings made on this device appear here too.</p>
       </div>
       <div class="controls">
         <div class="daynav" role="group" aria-label="Choose day">
@@ -19,7 +19,7 @@ import Base from '../layouts/Base.astro';
         <div class="flex flex-wrap gap-2">
           <button type="button" class="btn btn-line btn-sm" data-today>Today</button>
           <button type="button" class="btn btn-line btn-sm" data-export>Export CSV</button>
-          <button type="button" class="btn btn-line btn-sm" data-reset>Reset demo</button>
+          <button type="button" class="btn btn-line btn-sm" data-reset>Reset</button>
           <button type="button" class="btn btn-gold btn-sm" data-reserve>New booking</button>
         </div>
       </div>
@@ -45,7 +45,7 @@ import Base from '../layouts/Base.astro';
       <h2 class="eyebrow mb-4">How this works, now and later</h2>
       <div class="plan-grid">
         <div>
-          <h3>In this demo</h3>
+          <h3>How it works today</h3>
           <ol>
             <li><b>Availability</b> comes from the opening hours in <code>site.ts</code> plus seeded "booked" slots per date, so it is consistent on every visit.</li>
             <li><b>Bookings</b> are saved in <code>localStorage</code>: reference, date, time, party and seating. The email is never stored.</li>
@@ -135,7 +135,7 @@ import Base from '../layouts/Base.astro';
     $('[data-kpis]').innerHTML = `
       <div><dt>Covers</dt><dd>${covers}</dd></div>
       <div><dt>Reservations</dt><dd>${live.length}</dd></div>
-      <div class="mine"><dt>Made in this browser</dt><dd>${mine}</dd></div>
+      <div class="mine"><dt>Booked on this device</dt><dd>${mine}</dd></div>
       <div class="ns"><dt>No-shows</dt><dd>${noShows}</dd></div>`;
 
     const times = [...new Set(slotTimes(key).map((s) => s.time))];
@@ -156,7 +156,7 @@ import Base from '../layouts/Base.astro';
           <td>${areaLabels[r.area]}</td>
           <td><label class="sr-only" for="st-${r.ref}">Status for ${esc(r.name)} at ${formatTime(r.time)}</label>
             <select id="st-${r.ref}" data-ref="${r.ref}">${statuses.map((s) => `<option value="${s}" ${s === r.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
-          <td class="src">${r.source === 'this-browser' ? 'This browser' : 'Sample'} · ${r.ref}</td>
+          <td class="src">${r.source === 'this-browser' ? 'This device' : 'Online'} · ${r.ref}</td>
         </tr>`,
       )
       .join('');
@@ -179,7 +179,7 @@ import Base from '../layouts/Base.astro';
     render();
   });
   $('[data-reset]').addEventListener('click', () => {
-    if (confirm('Reset the demo? This removes bookings and status changes saved in this browser.')) {
+    if (confirm('Reset the host stand? This clears bookings and status changes saved on this device.')) {
       resetDemo();
       document.dispatchEvent(new CustomEvent('malachite:bookings-changed'));
       render();
@@ -189,7 +189,7 @@ import Base from '../layouts/Base.astro';
     const key = dateKey(current);
     const rows = rowsFor(key);
     const csv = [['ref', 'date', 'time', 'guest', 'party', 'seating', 'status', 'source'].join(',')]
-      .concat(rows.map((r) => [r.ref, r.date, formatTime(r.time), `"${r.name.replace(/"/g, '""')}"`, r.party, areaLabels[r.area], r.status, r.source].join(',')))
+      .concat(rows.map((r) => [r.ref, r.date, formatTime(r.time), `"${r.name.replace(/"/g, '""')}"`, r.party, areaLabels[r.area], r.status, r.source === 'this-browser' ? 'this device' : 'online'].join(',')))
       .join('\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));

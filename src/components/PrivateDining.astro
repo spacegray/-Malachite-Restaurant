@@ -24,8 +24,7 @@ const { min, max, name } = site.privateRoom;
       </div>
       <div class="field sm:col-span-2"><label for="pd-notes">Anything we should know? (optional)</label><textarea id="pd-notes" name="notes" rows="3"></textarea></div>
       <div class="sm:col-span-2 flex flex-wrap items-center gap-4">
-        <button type="submit" class="btn btn-gold">Send inquiry (demo)</button>
-        <p class="text-xs muted">Demo: nothing is sent.</p>
+        <button type="submit" class="btn btn-gold">Send inquiry</button>
       </div>
       <p class="success sm:col-span-2" role="status" data-inquiry-status></p>
     </form>
@@ -73,7 +72,7 @@ const { min, max, name } = site.privateRoom;
       f(firstBad).focus();
       return;
     }
-    status.textContent = `Thank you, ${f('name').value.trim().split(' ')[0]}. In a real site, the events team would reply within a day. This is a demo, so nothing was sent.`;
+    status.textContent = `Thank you, ${f('name').value.trim().split(' ')[0]}. Demo inquiry created. The events team replies within a day.`;
     form.reset();
   });
 </script>

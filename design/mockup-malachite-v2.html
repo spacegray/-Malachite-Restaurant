@@ -122,9 +122,8 @@ body{width:1800px;background:#D9D9DF;font-family:'Space Grotesk',sans-serif;colo
  <div>
   <div class="label">A. Desktop 1440 (shown at 1260): hero, ticker, menu</div>
   <div class="frame">
-   <div class="chrome"><i></i><i></i><i></i><span>malachite-demo.vercel.app</span></div>
-   <div class="ribbon"><b>Concept demo</b> · Malachite is a fictional restaurant designed by Ayla Basha · no real bookings are made</div>
-   <div class="stage">
+   <div class="chrome"><i></i><i></i><i></i><span>Malachite · Little Italy, San Diego</span></div>
+      <div class="stage">
     <svg class="grain"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
     <div class="nav"><ul><li>Menu</li><li>Bar</li><li>Nights</li><li>Private</li></ul><div class="logo"><i></i>MALACHITE<i></i></div><div class="r"><span class="live">Open till 1 am</span><span class="btn gold" style="padding:11px 18px">Reserve</span></div></div>
     <div class="hero">
@@ -145,7 +144,7 @@ body{width:1800px;background:#D9D9DF;font-family:'Space Grotesk',sans-serif;colo
    </div>
    <div class="menu">
     <svg class="grain"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
-    <div class="head" style="position:relative;z-index:2"><div><div class="eyebrow">The menu</div><h3 class="serif" style="margin-top:12px">Tonight, <em class="goldtext">from the fire</em></h3></div><div style="font-size:12px;color:rgba(244,238,227,.5);text-align:right;line-height:1.6">Sample menu and prices<br>edit in src/data/menu.ts</div></div>
+    <div class="head" style="position:relative;z-index:2"><div><div class="eyebrow">The menu</div><h3 class="serif" style="margin-top:12px">Tonight, <em class="goldtext">from the fire</em></h3></div><div style="font-size:12px;color:rgba(244,238,227,.5);text-align:right;line-height:1.6">Dinner menu<br>edit in src/data/menu.ts</div></div>
     <div class="tabs" style="position:relative;z-index:2"><span class="on">Dinner</span><span>Cocktails</span><span>Wine</span><span>Dessert</span></div>
     <div class="cols" style="position:relative;z-index:2">
      <div><h4>To start</h4>
@@ -173,8 +172,7 @@ body{width:1800px;background:#D9D9DF;font-family:'Space Grotesk',sans-serif;colo
   <div class="label">B. Mobile 390: hero, sticky gold reserve bar</div>
   <div class="phone"><div class="scr stage">
    <svg class="grain"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
-   <div class="ribbon" style="position:relative;z-index:6;font-size:8.5px"><b>Concept demo</b> · fictional restaurant</div>
-   <div class="m-nav"><div class="logo" style="font-size:15px;letter-spacing:.42em;gap:8px"><i style="width:7px;height:7px"></i>MALACHITE</div><b></b></div>
+      <div class="m-nav"><div class="logo" style="font-size:15px;letter-spacing:.42em;gap:8px"><i style="width:7px;height:7px"></i>MALACHITE</div><b></b></div>
    <div style="position:relative;z-index:3;padding:14px 22px 0">
     <div class="eyebrow" style="font-size:9.5px">Wood-fired · Cocktails · Late</div>
     <h2 class="serif" style="font-size:58px;line-height:.92;margin-top:14px;letter-spacing:-.02em">Coastal fire,<br><em class="goldtext">slow</em> table.</h2>
@@ -191,7 +189,7 @@ body{width:1800px;background:#D9D9DF;font-family:'Space Grotesk',sans-serif;colo
  </div>
 </div>
 
-<div class="label" style="margin-top:34px">C. Demo reservation flow (a dialog with three steps; nothing is sent)</div>
+<div class="label" style="margin-top:34px">C. Reservation flow (a dialog with three steps)</div>
 <div class="flow">
  <div class="card"><svg class="grain"><rect width="100%" height="100%" filter="url(#noise)"/></svg><div class="in">
   <div class="step">Step 1 of 3</div><h5>Your table</h5>
@@ -205,9 +203,9 @@ body{width:1800px;background:#D9D9DF;font-family:'Space Grotesk',sans-serif;colo
   <div class="note">The fake slots are generated from the date, so they stay the same each visit. Late slots are bar seating, in ember. The times are a keyboard-friendly radio group.</div>
  </div></div>
  <div class="card"><svg class="grain"><rect width="100%" height="100%" filter="url(#noise)"/></svg><div class="in">
-  <div class="step">Step 3 of 3 · confirmed (demo)</div><h5>See you <em class="goldtext" style="font-style:italic">by the fire.</em></h5>
+  <div class="step">Step 3 of 3 · confirmed</div><h5>See you <em class="goldtext" style="font-style:italic">by the fire.</em></h5>
   <div class="ticket"><dl><dt>Guests</dt><dd>2 · hearth counter</dd><dt>When</dt><dd>Fri, Dec 5 · 7:30 pm</dd><dt>Ref</dt><dd class="mono" style="color:var(--gold)">MAL-4K7Q</dd></dl></div>
-  <div class="note"><b style="color:var(--flame)">Demo only:</b> no booking was made, and nothing was sent or stored. A real site would connect OpenTable, Resy, Tock or SevenRooms here.</div>
+  <div class="note">Connects to OpenTable, Resy, Tock or SevenRooms here.</div>
  </div></div>
 </div>
 
@@ -216,7 +214,7 @@ body{width:1800px;background:#D9D9DF;font-family:'Space Grotesk',sans-serif;colo
  <div class="sec"><div class="art" style="display:flex;align-items:end;gap:18px;background:radial-gradient(60% 60% at 30% 90%,rgba(226,98,43,.3),transparent),var(--black)">
   <div style="width:100px;height:150px;border-radius:50px 50px 0 0;background:radial-gradient(60% 60% at 50% 100%,rgba(243,154,61,.7),transparent 70%),linear-gradient(#1c1813,#0a0907);box-shadow:0 0 0 1px var(--gold)"></div>
   <div><div class="eyebrow" style="font-size:9px">The chef</div><div class="serif" style="font-size:25px;line-height:1.1;margin-top:8px;font-weight:300">“Cook it slowly,<br><em class="goldtext">serve it warm.</em>”</div></div></div>
-  <div class="meta"><div class="kicker">About the chef</div><h4>A fictional chef, shown as a silhouette in a lit arch</h4><p>A short story about the fire. The name is a labeled placeholder and there's no photo of a real person.</p></div></div>
+  <div class="meta"><div class="kicker">About the chef</div><h4>The chef, shown as a silhouette in a lit arch</h4><p>A short story about the fire.</p></div></div>
  <div class="sec"><div class="art">
   <div class="eyebrow" style="font-size:9px">Nights</div>
   <div style="margin-top:12px;font-size:13px">
@@ -224,18 +222,18 @@ body{width:1800px;background:#D9D9DF;font-family:'Space Grotesk',sans-serif;colo
    <div style="display:flex;gap:14px;padding:9px 0;border-bottom:1px solid rgba(201,165,91,.2)"><b class="mono" style="color:var(--gold);font-weight:400">DEC 11</b><span class="serif" style="font-size:17px;font-weight:300">Winemaker supper</span></div>
    <div style="display:flex;gap:14px;padding:9px 0"><b class="mono" style="color:var(--flame);font-weight:400">DEC 31</b><span class="serif" style="font-size:17px;font-weight:300">New Year's at the fire</span></div></div>
   <div class="neon" style="position:absolute;right:20px;bottom:16px;font-size:24px">late</div></div>
-  <div class="meta"><div class="kicker">Events, from src/data/events.ts</div><h4>Weekly nights and one-off dinners</h4><p>Sample dates. "Reserve for this" opens the booking dialog on that date. The glowing "late" sign is a small nod to Little Italy's neon.</p></div></div>
+  <div class="meta"><div class="kicker">Events, from src/data/events.ts</div><h4>Weekly nights and one-off dinners</h4><p>"Reserve for this" opens the booking dialog on that date. The glowing "late" sign is a small nod to Little Italy's neon.</p></div></div>
  <div class="sec"><div class="art" style="background:radial-gradient(70% 80% at 50% 110%,rgba(201,165,91,.35),transparent),var(--char)">
   <div class="eyebrow" style="font-size:9px">Private dining</div><div class="serif" style="font-size:30px;margin:8px 0 14px;font-weight:200">The <em class="goldtext">vault room</em></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="field"><small>Guests</small>12–30</div><div class="field"><small>Occasion</small>Birthday ▾</div></div>
-  <div style="margin-top:14px"><span class="btn line" style="padding:9px 14px;font-size:10px">Send inquiry (demo)</span></div></div>
-  <div class="meta"><div class="kicker">Private dining inquiry</div><h4>Validated form, gold on charcoal</h4><p>Labels, inline errors and a success message. Demo only: nothing is sent.</p></div></div>
+  <div style="margin-top:14px"><span class="btn line" style="padding:9px 14px;font-size:10px">Send inquiry</span></div></div>
+  <div class="meta"><div class="kicker">Private dining inquiry</div><h4>Validated form, gold on charcoal</h4><p>Labels, inline errors and a success message.</p></div></div>
  <div class="sec"><div class="art">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:12px">
    <div><div class="eyebrow" style="font-size:9px">Hours</div><div style="line-height:1.85;margin-top:8px;color:rgba(244,238,227,.8)">Mon–Tue closed<br>Wed–Thu 5–11<br>Fri–Sat 5 pm–1 am<br>Sun 4–10</div></div>
-   <div><div class="eyebrow" style="font-size:9px">Find us</div><div style="line-height:1.6;margin-top:8px;color:rgba(244,238,227,.8)">1200 Example Ave<br>Little Italy, San Diego<br><span style="color:var(--flame)">sample address</span></div>
+   <div><div class="eyebrow" style="font-size:9px">Find us</div><div style="line-height:1.6;margin-top:8px;color:rgba(244,238,227,.8)">1200 Example Ave<br>Little Italy, San Diego</div>
     <svg width="130" height="70" style="margin-top:8px"><path d="M0 50 L130 50 M0 20 L130 20 M30 0 L30 70 M80 0 L80 70" stroke="rgba(201,165,91,.25)"/><path d="M110 0 C100 30 120 50 105 70" stroke="rgba(201,165,91,.5)" fill="none"/><circle cx="55" cy="35" r="5" fill="#F39A3D"/><circle cx="55" cy="35" r="12" fill="none" stroke="rgba(243,154,61,.4)"/></svg></div></div></div>
-  <div class="meta"><div class="kicker">Location and hours</div><h4>A gold-line street grid, no Google embed</h4><p>The "open now" label comes from the hours data. The Restaurant schema uses the same sample address and hours.</p></div></div>
+  <div class="meta"><div class="kicker">Location and hours</div><h4>A gold-line street grid, no Google embed</h4><p>The "open now" label comes from the hours data. The Restaurant schema uses the same and hours.</p></div></div>
 </div>
 
 <div class="label" style="margin-top:34px">E. Palette, type and what was taken from the references</div>

@@ -1,5 +1,5 @@
 ---
-// The DEMO reservation flow. Used twice: inline in the Reservations section, and inside the Reserve dialog.
+// The reservation flow. Used twice: inline in the Reservations section, and inside the Reserve dialog.
 // Wide containers show date · time · details side by side; narrow ones (dialog, phones) show one step at a time.
 interface Props { id: string; variant?: 'inline' | 'dialog' }
 const { id, variant = 'inline' } = Astro.props;
@@ -60,7 +60,7 @@ const p = id;
         <div class="slots" data-slots></div>
       </fieldset>
       <p class="err" data-slot-err></p>
-      <p class="note">Times from 10:30 pm are bar seats. Slots are simulated for this demo and stay the same on every visit.</p>
+      <p class="note">Times from 10:30 pm are bar seats.</p>
       <div class="bw-actions step-only">
         <button type="button" class="btn btn-line" data-to="1">Back</button>
         <button type="button" class="btn btn-gold" data-to="3">Continue</button>
@@ -80,7 +80,7 @@ const p = id;
         <div class="field">
           <label for={`${p}-email`}>Email</label>
           <input id={`${p}-email`} name="email" type="email" autocomplete="email" required aria-describedby={`${p}-email-err ${p}-email-hint`} />
-          <p class="note" id={`${p}-email-hint`}>Checked for format only. It is never stored or sent.</p>
+          <p class="note" id={`${p}-email-hint`}>Never stored or shared.</p>
           <p class="err" id={`${p}-email-err`}></p>
         </div>
         <div class="field">
@@ -91,16 +91,15 @@ const p = id;
         </div>
         <div class="bw-actions">
           <button type="button" class="btn btn-line step-only" data-to="2">Back</button>
-          <button type="submit" class="btn btn-gold">Confirm (demo)</button>
+          <button type="submit" class="btn btn-gold">Confirm reservation</button>
         </div>
-        <p class="note">Demo: nothing is sent to a restaurant. The booking is saved in this browser only.</p>
       </form>
     </section>
 
     <!-- 4 · CONFIRMED -->
     <section class="bw-panel p-done" aria-labelledby={`${p}-h4`}>
       <div class="ticket">
-        <p class="eyebrow">Your table · demo booking</p>
+        <p class="eyebrow">Demo booking created</p>
         <h3 id={`${p}-h4`} class="disp ticket-h" tabindex="-1">See you<br /><span class="it goldtext">by the fire.</span></h3>
         <dl data-ticket></dl>
         <div class="flex flex-wrap gap-2 mt-5">
@@ -108,7 +107,6 @@ const p = id;
           <button type="button" class="btn btn-line btn-sm" data-show-mine>My bookings</button>
           <button type="button" class="btn btn-line btn-sm" data-again>Book another</button>
         </div>
-        <p class="note mt-4"><b style="color:var(--hot-2)">Demo:</b> no booking was made and nothing was sent. "Add to calendar" downloads a real .ics file. "My bookings" lists bookings saved in this browser.</p>
       </div>
     </section>
 

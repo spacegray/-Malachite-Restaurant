@@ -1,15 +1,15 @@
-// Restaurant details. Everything here is SAMPLE data for a fictional concept restaurant.
+// Restaurant details: name, hours, contact and address.
 // It feeds the nav status, the Visit section, the footer, the reservation rules and the JSON-LD.
 
 export const site = {
   name: 'Malachite',
   tagline: 'Wood-fired kitchen and cocktail lounge in Little Italy, San Diego',
   description:
-    'Malachite is a concept demo: a fictional wood-fired Mediterranean kitchen and cocktail bar in Little Italy, San Diego, designed and built by Ayla Basha. Not a real restaurant; no real bookings are made.',
+    'Dinner by firelight, drinks till late. Whole fish, hearth bread and handmade pasta from one oak fire, then cocktails in the lounge in Little Italy, San Diego. A concept restaurant site designed and built by Ayla Basha.',
   cuisine: ['Mediterranean', 'Wood-fired', 'Cocktail bar'],
   priceRange: '$$$',
   timeZone: 'America/Los_Angeles',
-  // Clearly fake contact details (555 numbers and example.com are reserved for fiction and docs).
+  // 555 numbers and example.com are reserved for examples, so they never reach a real person.
   address: {
     street: '1200 Example Ave',
     neighborhood: 'Little Italy',

@@ -13,7 +13,7 @@ const a = site.address;
     <div>
       <h3 class="eyebrow mb-3">Hours</h3>
       <table class="hours">
-        <caption class="sr-only">Opening hours (sample)</caption>
+        <caption class="sr-only">Opening hours</caption>
         <thead class="sr-only"><tr><th scope="col">Days</th><th scope="col">Kitchen</th><th scope="col">Bar</th></tr></thead>
         <tbody>
           {rows.map((r) => (
@@ -21,7 +21,7 @@ const a = site.address;
           ))}
         </tbody>
       </table>
-      <p class="text-xs muted mt-3">Kitchen hours, then bar. Sample hours for a fictional restaurant.</p>
+      <p class="text-xs muted mt-3">Kitchen hours, then bar.</p>
     </div>
     <div>
       <h3 class="eyebrow mb-3">Find us</h3>
@@ -29,8 +29,7 @@ const a = site.address;
         {a.street}<br />{a.neighborhood}, {a.city}, {a.region} {a.postalCode}<br />
         <a href={`tel:${site.phoneE164}`}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a>
       </address>
-      <p class="sample">Sample address, phone and email. There is no real location.</p>
-      <svg class="map" viewBox="0 0 420 220" role="img" aria-label="Illustrated street grid with a glowing marker. Not a real map.">
+      <svg class="map" viewBox="0 0 420 220" role="img" aria-label="Illustrated street map of Little Italy with a marker at Malachite.">
         <defs>
           <radialGradient id="glow"><stop offset="0" stop-color="var(--hot-2)" stop-opacity=".55" /><stop offset="1" stop-color="var(--hot-2)" stop-opacity="0" /></radialGradient>
         </defs>
@@ -57,8 +56,6 @@ const a = site.address;
   .hours th, .hours td { text-align: left; padding: .7rem .5rem .7rem 0; border-bottom: 1px solid var(--line); font-weight: 400; }
   .hours th { font-family: var(--font-display); font-stretch: calc(var(--display-stretch) - 12%); text-transform: var(--display-case); font-weight: 700; font-size: .85rem; width: 7rem; }
   address a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
-  .sample { color: var(--hot-2); font-size: .8rem; margin-top: .5rem; }
-  html[data-theme="riviera"] .sample { color: var(--accent-lo); }
   .map { width: 100%; max-width: 460px; margin-top: 1.5rem; height: auto; }
   @media (min-width: 64rem) { .visit { grid-template-columns: .9fr 1.1fr; } .visit-grid { grid-template-columns: 1fr 1fr; } }
 </style>

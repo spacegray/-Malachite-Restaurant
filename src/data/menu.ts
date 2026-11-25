@@ -1,5 +1,5 @@
 // THE MENU. Edit this file to change what appears in the menu tabs.
-// Sample dishes and prices for a fictional restaurant.
+// Dishes and prices.
 //
 // Structure: tabs → sections → items.
 //   price: a number (shown as-is), a string like 'MP' (market price), or a pair for glass / bottle wines.

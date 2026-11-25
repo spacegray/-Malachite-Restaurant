@@ -8,14 +8,13 @@ const a = site.address;
     <div>
       <a href="/" class="inline-flex items-center gap-3 no-underline" style="font-family:var(--font-serif);letter-spacing:.5em;color:var(--text)"><i class="gem" aria-hidden="true"></i>MALACHITE</a>
       <p class="mt-4 text-sm muted">{a.street} · {a.neighborhood}, {a.city}<br />{site.phone} · {site.email}</p>
-      <p class="mt-2 text-sm" style="color:var(--hot-2)">Sample address, phone and email. This restaurant does not exist.</p>
     </div>
     <div>
-      <p class="eyebrow mb-3">Demo</p>
+      <p class="eyebrow mb-3">Guests</p>
       <ul class="grid gap-2 text-sm" role="list">
         <li><button type="button" class="link" data-reserve>Book a table</button></li>
-        <li><button type="button" class="link" data-my-bookings>My bookings (this browser)</button></li>
-        <li><a class="link" href="/host">Host stand: tracking demo</a></li>
+        <li><button type="button" class="link" data-my-bookings>My bookings</button></li>
+        <li><a class="link" href="/host">Host stand</a></li>
         <li><a class="link" href="/brand">Brand kit</a></li>
       </ul>
     </div>
@@ -26,8 +25,8 @@ const a = site.address;
   </div>
   <div class="hairline my-8"></div>
   <div class="flex flex-col gap-2 text-xs muted md:flex-row md:justify-between">
-    <p>Concept demo designed and built by <a class="link" href={site.designer.url}>{site.designer.name}</a>.</p>
-    <p>Photography AI-generated for this concept: no real people or venue.</p>
+    <p>Designed and built by <a class="link" href={site.designer.url}>{site.designer.name}</a>.</p>
+    <p>© Malachite · Little Italy, San Diego</p>
   </div>
 </footer>
 
