@@ -3,6 +3,8 @@
   "type": "module",
   "version": "0.1.0",
   "private": true,
+  "license": "UNLICENSED",
+  "author": "Ayla Basha",
   "description": "Malachite: a concept restaurant demo site by Ayla Basha. Fictional restaurant, no real bookings.",
   "scripts": {
     "dev": "astro dev",

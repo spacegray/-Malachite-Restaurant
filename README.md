@@ -195,4 +195,6 @@ Either way, the numbers worth tracking are bookings by day and source, covers pe
 
 Designed and built by **Ayla Basha**. Available for restaurant, hospitality and local business websites.
 
+<sub>© 2026 Ayla Basha. All rights reserved. The code and design are shared for portfolio review and are not licensed for reuse.</sub>
+
 </div>
